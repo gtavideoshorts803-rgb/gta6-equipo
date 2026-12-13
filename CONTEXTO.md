@@ -458,7 +458,7 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 ## Estilo de edición «Clip 3D» (11 de diciembre de 2026)
 - Nuevo estilo, aparte de la edición de los clips grabados: reel vertical animado por código, con un personaje de GTA 6 en 3D low-poly sobre un bloque de terreno flotante.
 - Es el formato «Diorama animal 3D» del kit `diorama-animal`, igual en todo, pero el personaje casi siempre es una persona (NPC, oficio o personaje) y a veces un animal.
-- Está en `.claude/skills/clip-3d/SKILL.md`. Se pide con «hazme un reel de estilo 3d sobre [tema]». El kit y Blender se instalan en la computadora de quien edita.
+- Está en `.claude/skills/clip-3d/SKILL.md`. Se pide con «hazme un reel de estilo 3d sobre [tema]». El kit está en el repo (`.claude/skills/clip-3d/kit/`, desde el 13 de diciembre de 2026, pedido del dueño). En la nube se prepara con `herramientas/preparar-nube.sh`.
 
 ## Agente de edición de clips crudos (11 de diciembre de 2026)
 

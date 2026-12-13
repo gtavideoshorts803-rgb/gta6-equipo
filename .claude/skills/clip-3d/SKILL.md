@@ -17,35 +17,23 @@ Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en 
 - Contéstame corto (máximo 5 líneas), en español y sin términos técnicos.
 - Si dejé algo entre corchetes [ ] sin llenar, decídelo tú. Si falta el tema, no hagas el video: dime en una línea que ya quedó todo listo y cómo pedírtelo.
 
-## PASO 1 · Instalar (solo la primera vez)
-- Si ya existe `~/.claude/skills/diorama-animal/instalado.json`, ya está instalado: sáltate este paso.
-- Busca el kit que descargué: la carpeta «diorama-animal» (dentro de «kit-diorama-animal», o el zip «kit-diorama-animal.zip»: si sigue comprimido, descomprímelo tú). Busca aquí, en Descargas y en el Escritorio.
-- Corre su instalador en segundo plano y espera a que diga LISTO. Instala solo Python, Blender y todo lo demás, sin contraseñas; la primera vez tarda de 10 a 30 minutos:
-  - Mac: `bash "<carpeta diorama-animal>/instalar/instalar.sh"`
-  - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File "<carpeta diorama-animal>\instalar\instalar.ps1"`
-- Si falla o se corta, lee el error, arréglalo tú y vuelve a correrlo (sigue donde se quedó).
-- Después lee completo `~/.claude/skills/diorama-animal/SKILL.md`. Sus reglas son obligatorias y mandan sobre tus gustos por defecto. Donde diga «animal», entiende «personaje de GTA 6» (persona, NPC o animal), como dice esta skill.
-- El kit no está en este repo: el repo es público y el kit es de quien lo compró. En la computadora de quien edita se instala con su instalador. En una sesión en la nube, sigue «En la nube (Linux)».
+## PASO 1 · Instalar (cada sesión nueva, unos 20 segundos)
+- **El kit ya está en este repo** (pedido del dueño, 13 de diciembre de 2026): `.claude/skills/clip-3d/kit/diorama-animal/`. No lo busques en Drive ni lo pidas.
+- **En la nube (Linux)**, corre un solo comando desde la raíz del repo y espera a que diga LISTO:
+  `bash .claude/skills/clip-3d/herramientas/preparar-nube.sh && source ~/.clip3d/env.sh`
+  Instala Python 3.11, Blender como módulo (`bpy` 4.5 LTS), las librerías, `espeak-ng` y los modelos de Kokoro. Deja `PY`, `BLENDER` (el `blender` falso de `herramientas/blender-nube.sh`), `KIT`, `KIT_MOTOR` y `KOKORO` (carpeta de los modelos de voz), y enlaza `~/.claude/skills/diorama-animal` al kit. Si algo falla, el detalle está en `~/.clip3d/preparar.log`; arréglalo tú y vuelve a correrlo (salta lo que ya está). numpy va fijo en menos de 2: con numpy 2, `bpy` falla al importar.
+- **En una Mac o Windows**, corre el instalador del kit en segundo plano y espera LISTO (la primera vez tarda de 10 a 30 minutos):
+  - Mac: `bash .claude/skills/clip-3d/kit/diorama-animal/instalar/instalar.sh`
+  - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File .claude\skills\clip-3d\kit\diorama-animal\instalar\instalar.ps1`
+- Después lee completo `$KIT/SKILL.md`. Sus reglas son obligatorias y mandan sobre tus gustos por defecto. Donde diga «animal», entiende «personaje de GTA 6» (persona, NPC o animal), como dice esta skill.
 
-### En la nube (Linux), probado el 11 de diciembre de 2026
-El instalador del kit solo sirve en Mac y Windows, y blender.org está bloqueado en la nube. Funciona así:
-1. Pide el zip `kit-diorama-animal.zip` (que lo suba al chat o a su Google Drive) y descomprímelo en una carpeta nueva del scratchpad.
-2. `uv venv -p 3.11 venv311` y, con `VIRTUAL_ENV` apuntando ahí, `uv pip install "bpy>=4.2,<5" skia-python numpy opencv-python-headless scipy soundfile uharfbuzz imageio-ffmpeg` (más `faster-whisper` para la voz). `bpy` es Blender como módulo de Python (4.5 LTS).
-3. `apt-get install -y libegl1 libegl-mesa0` (Eevee dibuja con la CPU por Mesa; los avisos `EGL_BAD_MATCH` no importan).
-4. Crea un `blender` falso que imite `blender -b … -P escena.py -- args`:
-   ```bash
-   #!/usr/bin/env bash
-   args=("$@"); esc=""; rest=()
-   for ((i=0;i<${#args[@]};i++)); do
-     case "${args[i]}" in -P) esc="${args[i+1]}"; i=$((i+1));; --) rest=("${args[@]:i}"); break;; esac
-   done
-   exec <venv311>/bin/python -c 'import sys,runpy,bpy; e=sys.argv[1]; sys.argv=[e]+sys.argv[2:]; runpy.run_path(e, run_name="__main__")' "$esc" "${rest[@]}"
-   ```
-5. Exporta `BLENDER=<ruta del blender falso>` y `KIT_MOTOR=<kit>/diorama-animal/motor`, y usa `PY=<venv311>/bin/python`.
-6. Prueba: copia `ejemplos/burro`, corre `capas --escala .5 --samples 6 --frames 30,600` y `prueba 1 20`. A media resolución tarda unos 4 s por cuadro.
-7. **Voz sin ElevenLabs (decisión del 11 de diciembre de 2026):** el equipo no usa ElevenLabs gratis porque no permite monetizar. La voz la genera Claude con Kokoro (licencia Apache 2.0, se puede usar en videos monetizados): `uv pip install kokoro-onnx`, `apt-get install -y espeak-ng` y los archivos `kokoro-v1.0.onnx` y `voices-v1.0.bin` de las releases de `thewh1teagle/kokoro-onnx` en GitHub. Voces en español: `em_alex` (la más clara), `em_santa` y `ef_dora`; `lang="es"`. Todo el guion en una sola toma. El `.wav` resultante entra al kit como voz grabada: `PY <kit>/instalar/voz_propia.py <proyecto> <archivo>`.
+### Notas de la nube (probado el 11 y el 13 de diciembre de 2026)
+1. blender.org está bloqueado en la nube: por eso se usa `bpy` desde PyPI y el `blender` falso.
+2. Eevee dibuja con la CPU por Mesa; los avisos `EGL_BAD_MATCH` y «Unable to initialise audio» no importan.
+3. Prueba rápida: copia `$KIT/ejemplos/burro`, corre `$PY $KIT_MOTOR/variantes/burro/motor.py <copia> capas --escala .5 --samples 6 --frames 30,300` y luego `prueba 1 10`. A media resolución tarda unos 10 s por cuadro.
+4. **Voz sin ElevenLabs (decisión del 11 de diciembre de 2026):** el equipo no usa ElevenLabs gratis porque no permite monetizar. La voz la genera Claude con Kokoro (licencia Apache 2.0, se puede usar en videos monetizados): `preparar-nube.sh` ya instala `kokoro-onnx`, `espeak-ng` y los modelos `kokoro-v1.0.onnx` y `voices-v1.0.bin` (releases de `thewh1teagle/kokoro-onnx`) en `$KOKORO`. Voces en español: `em_alex` (la más clara), `em_santa` y `ef_dora`; `lang="es"`. Todo el guion en una sola toma. El `.wav` resultante entra al kit como voz grabada: `PY <kit>/instalar/voz_propia.py <proyecto> <archivo>`.
    Whisper (verificador) baja su modelo de Hugging Face: corre con `HF_HUB_DISABLE_XET=1`. El entorno ya permite `huggingface.co` y sus servidores de descarga.
-8. La nube se borra al terminar la sesión: el video final se sube a Google Drive o se manda al chat antes de cerrar.
+5. La nube se borra al terminar la sesión: el video final se sube a Google Drive o se manda al chat antes de cerrar.
 
 ## PASO 2 · La voz (lo único que me preguntas, una sola vez)
 - Mientras se instala, pregúntame: «¿Quieres que tus videos lleven voz con IA (ElevenLabs)?»
