@@ -1,0 +1,4 @@
+# Las escenas propias viven en ../escenas/ y se copian aquí para renderizar; no se duplican en el repo.
+diorama-animal/motor/variantes/burro/escena_*.py
+!diorama-animal/motor/variantes/burro/escena_burro.py
+__pycache__/
