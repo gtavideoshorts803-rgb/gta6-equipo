@@ -30,7 +30,9 @@ Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en 
 ### Notas de la nube (probado el 11 y el 13 de diciembre de 2026)
 1. blender.org está bloqueado en la nube: por eso se usa `bpy` desde PyPI y el `blender` falso.
 2. Eevee dibuja con la CPU por Mesa; los avisos `EGL_BAD_MATCH` y «Unable to initialise audio» no importan.
-3. Prueba rápida: copia `$KIT/ejemplos/burro`, corre `$PY $KIT_MOTOR/variantes/burro/motor.py <copia> capas --escala .5 --samples 6 --frames 30,300` y luego `prueba 1 10`. A media resolución tarda unos 10 s por cuadro.
+3. **Voz:** Kokoro va en su propio Python (`$VOZPY`), porque pide numpy 2 y `bpy` pide numpy menor a 2.
+4. **Tiempos (4 procesadores):** a media resolución y 6 muestras, unos 4 s por cuadro (pruebas); el final a `--escala .75 --samples 10`, unos 6.5 s por cuadro (65 s de video ≈ 3.5 h). Un comando en segundo plano se corta a las 2 h: vuelve a correr `capas` **sin borrar** `capas/` y sigue donde se quedó.
+5. Prueba rápida: copia `$KIT/ejemplos/burro`, corre `$PY $KIT_MOTOR/variantes/burro/motor.py <copia> capas --escala .5 --samples 6 --frames 30,300` y luego `prueba 1 10`. A media resolución tarda unos 10 s por cuadro.
 4. **Voz sin ElevenLabs (decisión del 11 de diciembre de 2026):** el equipo no usa ElevenLabs gratis porque no permite monetizar. La voz la genera Claude con Kokoro (licencia Apache 2.0, se puede usar en videos monetizados): `preparar-nube.sh` ya instala `kokoro-onnx`, `espeak-ng` y los modelos `kokoro-v1.0.onnx` y `voices-v1.0.bin` (releases de `thewh1teagle/kokoro-onnx`) en `$KOKORO`. Voces en español: `em_alex` (la más clara), `em_santa` y `ef_dora`; `lang="es"`. Todo el guion en una sola toma. El `.wav` resultante entra al kit como voz grabada: `PY <kit>/instalar/voz_propia.py <proyecto> <archivo>`.
    Whisper (verificador) baja su modelo de Hugging Face: corre con `HF_HUB_DISABLE_XET=1`. El entorno ya permite `huggingface.co` y sus servidores de descarga.
 5. La nube se borra al terminar la sesión: el video final se sube a Google Drive o se manda al chat antes de cerrar.
@@ -65,9 +67,14 @@ Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en 
 
 ## Escenas y herramientas propias (en este repo)
 - `escenas/escena_pareja.py`: escena de personas (Vice City, los Cayos, gimnasio y cárcel) con `persona()`, `vestir()`, `auto()`, `palmera()`, `edificio()`. Cópiala a `<kit>/motor/variantes/burro/` y usa `"escena": "pareja"` en `guion.json`, o cópiala con otro nombre para un tema nuevo.
-- `herramientas/voz_kokoro.py <proyecto> <carpeta de modelos>`: lee `lineas.py` del proyecto (lista de `(voz, texto)`) y deja `voz-kokoro.wav` en una sola toma. Kokoro dice «Hasson»: en el audio, «Jason» se manda como «Yéison».
+- `escenas/escena_negocio.py`: escena de streamers y creadores (cuarto del streamer, Vice City en miniatura con multitud, estudio de clips, fábrica de contenido de noche y cierre con la ciudad de neón). Trae `mini()` (persona de multitud), `sentar()`, `boca()`, `pantalla()`, `billete()` y lluvia de billetes y de vistas. Cada bloque se oculta fuera de su toma y el cielo cambia por bloque (`CIELOS`).
+- `herramientas/voz_kokoro.py <proyecto> $KOKORO` (con `$VOZPY`): lee `lineas.py` del proyecto (lista de `(voz, texto)`) y deja `voz-kokoro.wav` en una sola toma. `REP` dice cómo pronunciar las palabras difíciles («Jason» → «Yéison», «IShowSpeed» → «Ai Shou Spid», «GTA 6» → «G T A seis»). Deja 50 ms antes de cada línea: con menos, Whisper oyó «Pistas» por «Vistas».
 - `herramientas/blender-nube.sh`: el `blender` falso de la nube (necesita `PY`).
 - `ejemplos/jason-lucia/`: el primer clip (guion, voces y descripción con fuentes).
+- `ejemplos/negocio-gta6/`: «¿Por qué hay gente ganando millones con GTA 6?» (13 de diciembre de 2026), con `escena_negocio.py`.
 
 ## Reglas aprendidas
-(Vacío por ahora. Cada corrección del equipo se agrega aquí, con fecha.)
+(Cada corrección del equipo se agrega aquí, con fecha.)
+- 13 de diciembre de 2026 (revisión propia): un personaje sentado frente a su computadora nunca va detrás de un monitor de frente; los monitores van a los lados, girados hacia él, para que la cámara le vea la cara. Igual con la tele del sillón.
+- 13 de diciembre de 2026: en un cuarto con paredes, revisa que la cámara no quede detrás de una pared (az 180 con muro atrás, o az grande hacia el muro lateral).
+- 13 de diciembre de 2026: «millones de vistas» no es «millones de dólares»; si el tema es dinero, dilo en el guion y muéstralo (tarjeta de vistas contra dólares).

@@ -459,6 +459,7 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Nuevo estilo, aparte de la edición de los clips grabados: reel vertical animado por código, con un personaje de GTA 6 en 3D low-poly sobre un bloque de terreno flotante.
 - Es el formato «Diorama animal 3D» del kit `diorama-animal`, igual en todo, pero el personaje casi siempre es una persona (NPC, oficio o personaje) y a veces un animal.
 - Está en `.claude/skills/clip-3d/SKILL.md`. Se pide con «hazme un reel de estilo 3d sobre [tema]». El kit está en el repo (`.claude/skills/clip-3d/kit/`, desde el 13 de diciembre de 2026, pedido del dueño). En la nube se prepara con `herramientas/preparar-nube.sh`.
+- 13 de diciembre de 2026: segundo clip, «¿Por qué hay gente ganando millones con GTA 6?», con guion y dirección del dueño. Claude ajustó el guion para no decir que todos ganan millones de dólares: separa vistas de dinero. Datos con fuente: 7.91 millones de espectadores al mismo tiempo en el lanzamiento y unos 65 millones de vistas del primer directo de IShowSpeed (Streams Charts). El streamer del video es un personaje genérico, no la persona real. Escena nueva `escena_negocio.py`; ejemplo en `ejemplos/negocio-gta6/`.
 
 ## Agente de edición de clips crudos (11 de diciembre de 2026)
 
