@@ -22,6 +22,9 @@ Se manda exactamente lo que se validó: info = el JSON de "post" y date = "date"
     ya_programados  lo que ya está programado en la marca (getScheduledPosts: solo da lo que todavía
                   no sale). Cada uno puede ser texto ("AAAA-MM-DDTHH:MM…") o el publicationDate
                   ({dateTime, timezone}) o el post entero. Va un clip por día, a las 8 p. m.
+    clip          el id del clip. El agente solo programa el clip del día en su día ("d-AAAA-MM-DD").
+                  El 3D va con "3d" y solo pasa en los días de FIESTAS. Lo demás no se programa
+                  todavía: queda editado y se reporta (docs/monetizacion.md, decisión 17).
 
 Las reglas salen de CLAUDE.md, CONTEXTO.md y docs/monetizacion.md (14 de diciembre de 2026).
 """
@@ -36,6 +39,10 @@ DESFASE = "-06:00"   # Ciudad de México no tiene horario de verano desde 2022
 LARGO_DESDE, LARGO_HASTA, LARGO_DIAS = "2026-12-12", "2027-01-02", (3, 5)   # date.weekday(): jueves 3, sábado 5
 LARGO_MIN, LARGO_MAX = 61, 70   # el guion del agente; el corte de 61 a 75 de la tarea tiktok75 es otra cosa
 CORTO_MIN, CORTO_MAX = 30, 40
+# Miércoles a sábado el equipo sube el clip del día (tarea «Publicar» de api/_plan.js, dias [3, 4, 5, 6]).
+DIAS_CLIP = (2, 3, 4, 5)   # date.weekday()
+# Días de fiesta sin clip del día: propuesta de docs/monetizacion.md (palanca 9). La decide la junta del 17.
+FIESTAS = {"2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-02"}
 
 # Sobre el texto sin acentos y en minúsculas.
 # Dicen que el video es de la historia: piden el aviso al inicio.
@@ -189,6 +196,24 @@ def revisar(d):
                     errores.append(f"Ya hay otro clip el {f.isoformat()} a las {HORA}: va uno por día.")
                 else:
                     avisos.append(f"Ese día ya sale otra cosa a las {h} (¿los cortos?). No cuenta como clip.")
+
+    # 7b. Qué clip es: un día de miércoles a sábado es del clip del día; lo demás todavía no se programa.
+    clip = meta.get("clip")
+    if f:
+        dia = f.isoformat()
+        if not isinstance(clip, str) or not clip.strip():
+            errores.append(f'Falta meta.clip (el id del clip; el del día es "d-{dia}").')
+        elif clip == f"d-{dia}":
+            if f.weekday() not in DIAS_CLIP:
+                avisos.append(f"{clip} no cae de miércoles a sábado: revisa que ese día sí tenga clip.")
+        elif clip == "3d" and dia in FIESTAS:
+            avisos.append(f"{dia} es de fiesta: el 3D sale solo si la junta aprobó las fiestas sin clip del día.")
+        elif clip == "3d":
+            errores.append(f"El 3D solo sale en los días de fiesta sin clip del día; el {dia} no es uno.")
+        elif re.fullmatch(r"d-\d{4}-\d{2}-\d{2}", clip):
+            errores.append(f"{clip} no es el clip de ese día ({dia}): un clip del día solo se programa en su día. Si ya pasó, queda editado y se reporta.")
+        else:
+            errores.append(f"«{clip}» no es el clip del día: todavía no se programa. Queda editado y se reporta (docs/monetizacion.md, decisión 17).")
 
     # 8. Título y hashtags.
     if "youtube" in redes:

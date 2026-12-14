@@ -4,7 +4,7 @@
 
 Vale para lo que programa el agente `editar-clips`, para el 3D y para lo que sube el equipo a mano. `validar.py` (en `.claude/skills/editar-clips/herramientas/`) revisa casi todo, pero solo del clip de las 8 p. m.: un corto de las 2 p. m. no pasa por él. Los crudos de cortos (`k-`) y del video largo (`v-`) no los edita el agente: los reporta.
 
-- El clip del día: una sola publicación para las cuatro redes, a las 8 p. m., y un clip por día como máximo. Los 3 cortos de la semana siguen a las 2 p. m. (`REDES`) hasta que la junta del 17 decida otra cosa (`docs/monetizacion.md`). El video largo, el domingo a la 1 p. m., en YouTube Studio.
+- El clip del día: una sola publicación para las cuatro redes, a las 8 p. m., y un clip por día como máximo. El agente solo programa el clip del día en su día; lo demás que edite queda en «Editados» hasta que la junta decida (decisión 17 de `docs/monetizacion.md`). Los 3 cortos de la semana siguen a las 2 p. m. (`REDES`) hasta que la junta del 17 decida otra cosa (`docs/monetizacion.md`). El video largo, el domingo a la 1 p. m., en YouTube Studio.
 - Jueves y sábado, del 12 de diciembre al 2 de enero: si el clip lo armó el agente, sale el mismo video de 61 a 70 s en las cuatro redes. Si se edita a mano, la tarea «Versión de TikTok de 61 a 75 segundos» saca los dos cortes (35 s y 61 a 75 s).
 - Si es de la historia: el texto y el título empiezan con «AVISO DE SPOILER: <misión o tema>».
 - Solo tomas del equipo. Nunca imágenes ni clips de otras cuentas, aunque lleven crédito.

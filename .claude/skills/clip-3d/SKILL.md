@@ -71,6 +71,7 @@ Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en 
 - Si la voz es la grabación del dueño (PASO 2), las tres casillas van en `false`, el texto no dice «Voz generada con IA» y `meta.voz` = `"humana"`. `validar.py` lo revisa.
 - El texto dice «Recreación animada propia: no es gameplay ni material oficial del juego.» y, con Kokoro, «Voz generada con IA (Kokoro).»
 - Un clip al día como máximo, a las 8 p. m. (hora de Ciudad de México), y en borrador hasta que el dueño apruebe (ver el modo borrador de `editar-clips`).
+- En `post.json`, `meta.clip` = `"3d"`. `validar.py` solo lo deja pasar en los días de fiesta sin clip del día (`FIESTAS`: 24 a 26 y 31 de diciembre, 1 y 2 de enero; lo decide la junta del 17). De miércoles a sábado, las 8 p. m. son del clip del día. Si el dueño quiere el 3D otro día, que lo programe él.
 - Un render final tarda unas 3.5 h: el 3D sirve como pieza de reserva hecha con tiempo, no como formato diario (propuesta del 14 de diciembre de 2026 en `docs/monetizacion.md`; la decide la junta).
 
 ## Escenas y herramientas propias (en este repo)
