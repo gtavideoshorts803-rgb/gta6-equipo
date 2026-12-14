@@ -483,4 +483,7 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - El dueño pidió subir al repo las 32 habilidades de Blender Skills (`@el4cteo/blender-skills` 2.0.0, licencia MIT). Están en `.claude/skills/blender-*`. Se revisaron antes: el instalador solo copia archivos y los scripts solo corren dentro de Blender.
 - Piden Blender 5.2 o más nuevo y solo sirven en una computadora con Blender. En la nube no hay Blender.
 - Para que Claude mueva Blender hace falta MCP for Blender (`ahujasid/mcp-for-blender`) en la computadora de quien edite. Poly Haven (modelos y texturas CC0) se activa con una casilla en su add-on. La parte de pago (modelos con IA) no hace falta.
-- Pendiente: escoger el nombre del estilo de video hecho en Blender y escribir su skill.
+- Mismo día: el dueño escogió el nombre «Maqueta 3D» para el estilo hecho en Blender, con contenido variado: videos educativos. La skill está en `.claude/skills/maqueta-3d/SKILL.md` y se pide con «hazme una maqueta 3D de [tema]». Sirve para los tres canales.
+- La nube sí puede usar Blender 5.3: `bpy` 5.3.1 está en PyPI (pide Python 3.13). `herramientas/preparar-nube.sh` lo instala y `blender-nube.sh` imita el programa para que las 32 habilidades corran. Se probó: cielo y sol de atardecer con `scene_mood`, render en Cycles (unos 11 s por imagen chica en CPU), voz con Kokoro y armado en MP4 vertical.
+- En la nube, cada toma es una imagen fija con movimiento al armar; la animación cuadro por cuadro va en una compu con tarjeta de video. Poly Haven no está en la red de la nube.
+- Sin texto en español quemado, como manda la regla del canal. Si el dueño quiere subtítulos, se cambia en la skill.
