@@ -478,3 +478,9 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Pasar la skill a `main` y crear la tarea programada (cuatro veces al día, con los conectores de Drive y Metricool) cuando el dueño lo pida.
 - Instalar `limpiar-crudos.gs` en script.google.com con la cuenta dueña de las carpetas (los pasos están arriba del archivo). Claude no lo puede instalar: el conector de Drive no crea proyectos de Apps Script (se probó el 11 de diciembre; salió un documento vacío y se mandó a la papelera).
 - Confirmar en la primera publicación que Metricool toma el video desde Drive y cuántas publicaciones deja el plan.
+
+## Habilidades de Blender (14 de diciembre de 2026)
+- El dueño pidió subir al repo las 32 habilidades de Blender Skills (`@el4cteo/blender-skills` 2.0.0, licencia MIT). Están en `.claude/skills/blender-*`. Se revisaron antes: el instalador solo copia archivos y los scripts solo corren dentro de Blender.
+- Piden Blender 5.2 o más nuevo y solo sirven en una computadora con Blender. En la nube no hay Blender.
+- Para que Claude mueva Blender hace falta MCP for Blender (`ahujasid/mcp-for-blender`) en la computadora de quien edite. Poly Haven (modelos y texturas CC0) se activa con una casilla en su add-on. La parte de pago (modelos con IA) no hace falta.
+- Pendiente: escoger el nombre del estilo de video hecho en Blender y escribir su skill.
