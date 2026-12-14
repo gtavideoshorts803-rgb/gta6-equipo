@@ -33,18 +33,17 @@ Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en 
 3. **Voz:** Kokoro va en su propio Python (`$VOZPY`), porque pide numpy 2 y `bpy` pide numpy menor a 2.
 4. **Tiempos (4 procesadores):** a media resolución y 6 muestras, unos 4 s por cuadro (pruebas); el final a `--escala .75 --samples 10`, unos 6.5 s por cuadro (65 s de video ≈ 3.5 h). Un comando en segundo plano se corta a las 2 h: vuelve a correr `capas` **sin borrar** `capas/` y sigue donde se quedó.
 5. Prueba rápida: copia `$KIT/ejemplos/burro`, corre `$PY $KIT_MOTOR/variantes/burro/motor.py <copia> capas --escala .5 --samples 6 --frames 30,300` y luego `prueba 1 10`. A media resolución tarda unos 10 s por cuadro.
-4. **Voz sin ElevenLabs (decisión del 11 de diciembre de 2026):** el equipo no usa ElevenLabs gratis porque no permite monetizar. La voz la genera Claude con Kokoro (licencia Apache 2.0, se puede usar en videos monetizados): `preparar-nube.sh` ya instala `kokoro-onnx`, `espeak-ng` y los modelos `kokoro-v1.0.onnx` y `voices-v1.0.bin` (releases de `thewh1teagle/kokoro-onnx`) en `$KOKORO`. Voces en español: `em_alex` (la más clara), `em_santa` y `ef_dora`; `lang="es"`. Todo el guion en una sola toma. El `.wav` resultante entra al kit como voz grabada: `PY <kit>/instalar/voz_propia.py <proyecto> <archivo>`.
+6. **Voz sin ElevenLabs (decisión del 11 de diciembre de 2026):** el equipo no usa ElevenLabs gratis porque no permite monetizar. La voz la genera Claude con Kokoro (licencia Apache 2.0, se puede usar en videos monetizados): `preparar-nube.sh` ya instala `kokoro-onnx`, `espeak-ng` y los modelos `kokoro-v1.0.onnx` y `voices-v1.0.bin` (releases de `thewh1teagle/kokoro-onnx`) en `$KOKORO`. Voces en español: `em_alex` (la más clara), `em_santa` y `ef_dora`; `lang="es"`. Todo el guion en una sola toma. El `.wav` resultante entra al kit como voz grabada: `PY <kit>/instalar/voz_propia.py <proyecto> <archivo>`.
    Whisper (verificador) baja su modelo de Hugging Face: corre con `HF_HUB_DISABLE_XET=1`. El entorno ya permite `huggingface.co` y sus servidores de descarga.
-5. La nube se borra al terminar la sesión: el video final se sube a Google Drive o se manda al chat antes de cerrar.
+7. La nube se borra al terminar la sesión: el video final se sube a Google Drive o se manda al chat antes de cerrar.
 
-## PASO 2 · La voz (lo único que me preguntas, una sola vez)
-- Mientras se instala, pregúntame: «¿Quieres que tus videos lleven voz con IA (ElevenLabs)?»
-  - Si digo que sí: pídeme mi API key de ElevenLabs y, cuando te la pegue, guárdala como dice la sección 0 del SKILL.md del kit (elige mi voz sola). No me la vuelvas a mostrar. Nunca la guardes en este repo.
-  - Si digo que no: usa mi voz grabada. Cuando el guion esté listo, dámelo para que lo lea en una nota de voz del celular y pídeme el archivo.
+## PASO 2 · La voz (no se pregunta)
+- La voz es Kokoro (decisión del 11 de diciembre de 2026; nota de arriba). No preguntes por ElevenLabs ni pidas claves: así la skill corre sin nadie.
+- Si el dueño te da una nota de voz grabada por él con el guion, úsala en lugar de Kokoro y no declares IA en la voz.
 
 ## PASO 3 · Haz el video
 - Tema: [TEMA O GUION]
-- Sigue la sección «1 · Flujo por cada video» del SKILL.md del kit sin saltarte pasos: verifica los datos, escribe el guion y enséñamelo (sin esperar mi aprobación), prueba la animación sin voz, genera la voz (con IA o con mi grabación), revisa cada cuadro con tus ojos, renderiza y pasa el QA.
+- Sigue la sección «1 · Flujo por cada video» del SKILL.md del kit sin saltarte pasos: verifica los datos, escribe el guion y enséñamelo (sin esperar mi aprobación), prueba la animación sin voz, genera la voz (Kokoro o mi grabación), revisa cada cuadro con tus ojos, renderiza y pasa el QA.
 
 ## Reglas que nunca se rompen (aunque no hayas leído la skill del kit)
 - 1080×1920 a 30 fps. Mi voz desde el primer cuadro. Sin intro ni outro: el video termina ≤ 0.6 s después de mi última palabra.
@@ -52,7 +51,7 @@ Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en 
 - Una escena por concepto: en pantalla solo lo que se está explicando, y lo que se ve representa literalmente lo que se dice en ese momento. Nada encimado; lo importante al centro.
 - Nada importante arriba de y≈230, abajo de y≈1500 ni en la columna derecha (la tapa la interfaz de la app).
 - Datos verificados con fuente (con URL); nada inventado. Guion propio: nunca copies textos, personajes, marcas ni nombres de otras cuentas.
-- Voz: mi voz (de ElevenLabs o grabada por mí) en UNA toma corrida, pausas naturales ≤ 0.8 s, ninguna palabra cortada. Nunca regeneres una voz que ya salió bien. Nunca muestres ni copies mi clave.
+- Voz: Kokoro o mi voz grabada, en UNA toma corrida, pausas naturales ≤ 0.8 s, ninguna palabra cortada. Nunca regeneres una voz que ya salió bien. Nunca muestres ni copies mi clave.
 - Audio: master a −14 LUFS y pico ≤ −1 dBTP; efectos mínimos y nunca encima de una palabra; que funcione sin música.
 - Nunca dibujes logos con código. Un video a la vez: nada de producción masiva ni de canales automatizados.
 
@@ -64,6 +63,13 @@ Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en 
 ## PASO 4 · Entrega
 - Abre el video final y dime en pocas líneas qué hiciste, qué debo revisar y la descripción con las fuentes.
 - Si te corrijo algo, aplícalo y agrégalo como regla nueva en la sección 7 del SKILL.md del kit y también abajo, en «Reglas aprendidas» de esta skill (commit y push), para que no se pierda.
+
+## PASO 5 · Publicar (mismo estándar que `editar-clips`)
+- Antes de programar, pasa el texto por `python3 .claude/skills/editar-clips/herramientas/validar.py <post.json>`. Si falla, no se programa.
+- La IA se declara en las cuatro redes: `instagramData.isAiGenerated`, `tiktokData.isAigc` y `youtubeData.isAiGeneratedContent` en `true`, y en Facebook (no tiene casilla) el texto dice «Voz generada con IA».
+- El texto dice «Recreación animada propia: no es gameplay ni material oficial del juego. Voz generada con IA (Kokoro).»
+- Un post al día como máximo, a las 8 p. m. (hora de Ciudad de México), y en borrador hasta que el dueño apruebe (ver el modo borrador de `editar-clips`).
+- Un render final tarda unas 3.5 h: el 3D sirve como pieza de reserva hecha con tiempo, no como formato diario (propuesta del 14 de diciembre de 2026 en `docs/monetizacion.md`; la decide la junta).
 
 ## Escenas y herramientas propias (en este repo)
 - `escenas/escena_pareja.py`: escena de personas (Vice City, los Cayos, gimnasio y cárcel) con `persona()`, `vestir()`, `auto()`, `palmera()`, `edificio()`. Cópiala a `<kit>/motor/variantes/burro/` y usa `"escena": "pareja"` en `guion.json`, o cópiala con otro nombre para un tema nuevo.

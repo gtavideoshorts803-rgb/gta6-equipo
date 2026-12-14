@@ -382,14 +382,19 @@ def armar_tramos(plan, fuentes, total):
         v = float(tr.get("vel", 1.0))
         if e - s < 0.1:
             continue
-        ch = F["h"] * (1 - rec_ab - rec_ar)
-        cw = min(F["w"], ch * W / CAJA_H)
+        alto = F["h"] * (1 - rec_ab - rec_ar)
+        ch = alto
+        cw = ch * W / CAJA_H
+        if cw > F["w"]:   # crudo angosto (vertical): se ajusta el alto, para no aplastar la imagen
+            cw = F["w"]
+            ch = cw * CAJA_H / W
         cx = min(max(float(tr.get("foco", 0.5)) * F["w"] - cw / 2, 0), F["w"] - cw)
+        cy = F["h"] * rec_ar + (alto - ch) * min(max(float(tr.get("foco_y", 0.5)), 0.0), 1.0)
         z = tr.get("zoom", [1.0, 1.05])
         if isinstance(z, (int, float)):
             z = [1.0, float(z)]
         tramos.append({"f": k, "s": s, "e": e, "v": v, "ini": t, "d": (e - s) / v, "cw": cw, "ch": ch, "cx": cx,
-                       "cy": F["h"] * rec_ar, "z0": float(z[0]), "z1": float(z[1]),
+                       "cy": cy, "z0": float(z[0]), "z1": float(z[1]),
                        "fx": float(tr.get("zoom_x", 0.5)), "fy": float(tr.get("zoom_y", 0.5)),
                        "completo": tr.get("encuadre") == "completo", "mudo": bool(tr.get("mudo"))})
         t += (e - s) / v
@@ -415,8 +420,13 @@ def flecha_de_fuente(f, tramos, fuentes):
     for tr in tramos:
         if tr["f"] == k and tr["s"] <= src["t"] <= tr["e"]:
             u = (src["t"] - tr["s"]) / tr["v"]
-            px = (src["x"] * F["w"] - tr["cx"]) / tr["cw"] * W
-            py = (src["y"] * F["h"] - tr["cy"]) / tr["ch"] * CAJA_H
+            if tr["completo"]:   # el cuadro entero, a lo ancho y centrado en la caja (igual que en filtro())
+                mh = round(W * F["h"] / F["w"] / 2) * 2
+                px = src["x"] * W
+                py = (CAJA_H - mh) / 2 + src["y"] * mh
+            else:
+                px = (src["x"] * F["w"] - tr["cx"]) / tr["cw"] * W
+                py = (src["y"] * F["h"] - tr["cy"]) / tr["ch"] * CAJA_H
             z = tr["z0"] + (tr["z1"] - tr["z0"]) * (u / max(tr["d"], 1e-6))
             px = px * z - (W * z - W) * tr["fx"]
             py = py * z - (CAJA_H * z - CAJA_H) * tr["fy"]

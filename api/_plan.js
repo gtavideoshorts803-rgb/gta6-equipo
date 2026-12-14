@@ -37,7 +37,7 @@ export const PAPELES = [
     resumen: 'Graba la voz del clip diario, la narración del video largo y, cada 15 días desde enero, la de la guía.',
     tareas: [
       { id: 'voz', titulo: 'Grabar la voz del clip', hora: 'Antes de las 10 a.m.', orden: 11, dias: [3, 4, 5, 6],
-        desc: 'Guion de 30 a 40 segundos. Del 12 de diciembre al 2 de enero, jueves y sábado, el guion trae dos frases más (60 a 70 segundos) para la versión de TikTok de más de 1 minuto. Súbela a "4 Voces e idiomas" con la fecha en el nombre.' },
+        desc: 'Guion de 30 a 40 segundos. Del 12 de diciembre al 2 de enero, jueves y sábado, el guion trae dos frases más (61 a 70 segundos) para la versión de TikTok de más de 1 minuto. Súbela a "4 Voces e idiomas" con la fecha en el nombre.' },
       { id: 'narracion', titulo: 'Grabar la narración del video largo', hora: 'Antes de mediodía', orden: 12, dias: [6],
         desc: 'Con el guion que Claude manda el viernes. A "4 Voces e idiomas".' },
       { id: 'gnarra', titulo: 'Grabar la narración de la guía', hora: 'Sábado', orden: 13, dias: [6],
@@ -63,7 +63,7 @@ export const PAPELES = [
       { id: 'clip', titulo: 'Editar el clip vertical', hora: 'Antes de las 7 p.m.', orden: 30, dias: [3, 4, 5, 6],
         desc: 'Déjalo en "2 Clips verticales listos" con la fecha en el nombre. Sin texto en español quemado: en pantalla solo "GTA 6", el lugar y números; los subtítulos son los automáticos de cada red.' },
       { id: 'tiktok75', titulo: 'Versión de TikTok de 61 a 75 segundos', hora: 'Antes de las 7 p.m.', orden: 31, dias: [4, 6], desde: '2026-12-12', hasta: '2027-01-02',
-        desc: 'Prueba de duración. Con la voz larga del día (60 a 70 segundos) saca dos cortes: uno de 35 segundos para Shorts, Instagram y Facebook, y otro de 61 a 75 para TikTok. Lo que pasa del minuto es otro secreto o más explicación, nunca relleno. Los dos van a "2 Clips verticales listos".' },
+        desc: 'Prueba de duración. Con la voz larga del día (61 a 70 segundos) saca dos cortes: uno de 35 segundos para Shorts, Instagram y Facebook, y otro de 61 a 75 para TikTok. Lo que pasa del minuto es otro secreto o más explicación, nunca relleno. Los dos van a "2 Clips verticales listos".' },
     ],
   },
   {
@@ -96,7 +96,7 @@ export const PAPELES = [
       { id: 'video', titulo: 'Armar el video largo', hora: 'Sábado en la noche', orden: 51, dias: [6],
         desc: 'Déjalo en "3 Video largo y portada". Desde la semana 2, de 8 a 10 minutos: suma los clips de la semana, dos o tres cortos y lo que no cupo.' },
       { id: 'tiktok1m', titulo: 'Versión de TikTok de más de 1 minuto', hora: 'Domingo, antes de las 7 p.m.', orden: 53, dias: [0], desde: '2026-12-06',
-        desc: 'Vertical, de 60 a 90 segundos, con dos secretos del video largo. TikTok solo paga videos de más de 1 minuto. Déjala en "2 Clips verticales listos" antes de las 7 p.m. y, si no eres el dueño de la cuenta de TikTok, avísale en el grupo: él la sube a las 8 p.m. (TikTok no tiene permisos) y la marca en la tarjeta del video largo.' },
+        desc: 'Vertical, de 61 a 90 segundos, con dos secretos del video largo. TikTok solo paga videos de más de 1 minuto. Déjala en "2 Clips verticales listos" antes de las 7 p.m. y, si no eres el dueño de la cuenta de TikTok, avísale en el grupo: él la sube a las 8 p.m. (TikTok no tiene permisos) y la marca en la tarjeta del video largo.' },
       { id: 'garma', titulo: 'Armar la guía de búsqueda', hora: 'Martes', orden: 55, dias: [2],
         fechas: ['2027-01-12', '2027-01-26', '2027-02-09', '2027-02-23'],
         desc: 'De 8 a 12 minutos, horizontal y con capítulos: "dónde está…", "cómo conseguir…" o "todos los secretos de [zona]". Con la narración del sábado y las tomas del lunes. Déjala en "3 Video largo y portada" con "guía" en el nombre.' },

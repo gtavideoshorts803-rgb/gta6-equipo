@@ -18,7 +18,8 @@ Del dueño de la cuenta:
 
 Del canal (`CLAUDE.md` y `CONTEXTO.md`):
 - Sin música del juego ni de fuera. El audio del juego va bajito debajo de la voz y se calla en lo acelerado.
-- Sin spoilers sin aviso. Si el clip muestra la historia (misiones, cinemáticas, nombres de personajes de la historia), va `"spoiler": true` (pastilla "SPOILER DE LA HISTORIA" arriba) y el texto de la publicación empieza con el aviso.
+- Sin spoilers sin aviso. Si el clip muestra la historia (misiones, cinemáticas, nombres de personajes de la historia), va `"spoiler": true` (pastilla "SPOILER DE LA HISTORIA" arriba), y el texto de la publicación y el título de YouTube empiezan con «AVISO DE SPOILER: <misión o tema>». Propuesta del 14 de diciembre de 2026 (`docs/monetizacion.md`, la decide la junta del 17): no hacer Shorts de la historia hasta el 25 de febrero, aunque lleven aviso.
+- Nunca imágenes ni clips de otras cuentas, aunque lleven crédito («Imágenes vía @…»). Solo tomas del equipo.
 - Cinemáticas: solo pedazos cortos, de 3 segundos seguidos como máximo y no más de una quinta parte del video.
 - Nada gráfico ni groserías fuertes en los primeros 15 segundos (quitan anuncios). Sangre de cerca, cuerpos o animales comiéndose algo: se cortan.
 - El gancho se dice con voz en los primeros 2 segundos.
@@ -40,8 +41,9 @@ Todo eso ya lo hace `herramientas/render.py`; tú solo decides qué tramos, qué
 |---|---|
 | `instalar.sh` | Prepara la nube: Kokoro (voz), faster-whisper (tiempos), espeak-ng y letras Inter. Se puede correr siempre. |
 | `analizar.py <video> <carpeta>` | Cortes de escena, partes quietas, pantallas negras, tramos largos y hojas de cuadros con su segundo. |
-| `voz.py <carpeta>` | Narración con Kokoro en una sola toma (`voz.wav`) y el tiempo de cada palabra (`tiempos.json`). |
+| `voz.py <carpeta> [--audio <grabación>]` | Narración con Kokoro en una sola toma (`voz.wav`) y el tiempo de cada palabra (`tiempos.json`). Con `--audio`, usa la grabación de voz humana en lugar de Kokoro. |
 | `render.py <carpeta> [--prueba N]` | Arma el video vertical final (`final.mp4`) y la hoja `revision.jpg` para revisarlo a ojo. |
+| `validar.py <post.json>` | Revisa la publicación antes de programarla (aviso de spoiler, nada ajeno, IA declarada, duración, hora, un post por día, hashtags y modo borrador). Si falla, no se programa. |
 | `limpiar-crudos.gs` | Apps Script que manda los crudos ya editados a la papelera (ver paso 7). |
 
 `PY=~/.cache/editar-clips/venv/bin/python` y `H=<repo>/.claude/skills/editar-clips/herramientas`. Trabaja en una carpeta nueva del scratchpad por cada video.
@@ -53,28 +55,34 @@ Todo eso ya lo hace `herramientas/render.py`; tú solo decides qué tramos, qué
 
 ### 1. Buscar crudos nuevos
 1. Con el conector de Google Drive, busca las carpetas por nombre: `mimeType = 'application/vnd.google-apps.folder' and title contains 'crudos'` y `title contains 'Editados'`. Usa la que se llama exactamente "clips crudos" y "Editados".
-2. Lista los videos de "clips crudos" (`parentId = '<id>' and mimeType contains 'video/'`), con todas sus páginas.
-3. Un crudo ya está editado si algún video de "Editados" lo nombra: `'<id de Editados>' in ancestors and fullText contains '<id del crudo>'`. Esos se saltan.
-4. Si no hay nada nuevo, termina sin hacer nada más y sin avisar.
-5. Máximo 3 videos por corrida, los más viejos primero. Lo demás queda para la siguiente.
+2. Lista los videos de "clips crudos" (`parentId = '<id>' and mimeType contains 'video/'`), con todas sus páginas. Lista también los audios (`mimeType contains 'audio/'`): son grabaciones de voz.
+3. **Lista de usados.** Lee `usados.txt`, directo en "Editados" (`title = 'usados.txt'`), con `read_file_content`. Tiene una línea por crudo: `crudo:<id> usado · <nombre> · <fecha> · <para qué>` o `crudo:<id> saltar · <nombre> · <fecha> · <por qué>`. Un crudo con línea, de cualquiera de las dos, se salta.
+   - **Primera corrida** (si `usados.txt` no existe): no edites nada. Créalo con `create_file` (`text/plain`, en "Editados") con una línea `saltar` por cada crudo que ya está en "clips crudos" («ya estaba antes de la primera corrida»), y dilo en el reporte. Así no se vuelve a publicar lo que el equipo ya editó a mano. Si el dueño quiere que uno se edite, borra su línea.
+   - Para agregar líneas, actualiza el archivo con `update_file` (lo creó el conector, así que sí puede). Nunca borres líneas.
+4. Un crudo también está editado si algún video de "Editados" lo nombra: `'<id de Editados>' in ancestors and fullText contains '<id del crudo>'`. Esos se saltan.
+5. Si no hay nada nuevo, termina sin hacer nada más y sin avisar.
+6. Máximo 3 videos por corrida, los más viejos primero. Lo demás queda para la siguiente.
+7. **El id del clip va en el nombre del crudo** (por ejemplo «d-2026-12-16 toma 1.mp4» o «k-flamencos.mp4»): búscalo con `\b(d|v)-\d{4}-\d{2}-\d{2}\b` o `\b(r|k)-[a-z0-9-]+\b`. Si está en `SEMANA`, `CLIPS`, `RESERVA` o `CORTOS` de `index.html`, ese es su clip. Si un audio de "clips crudos" lleva el mismo id (por ejemplo «d-2026-12-17 voz.m4a»), es la voz humana de ese clip.
 
 ### 2. Bajar
 - Si el crudo se comparte por enlace: `curl -sSL -o crudo-1.mp4 "https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t"` y revisa con `ffprobe` que sea video.
-- Si no (es privado): `download_file_content` del conector lo guarda en un archivo; cópialo a tu carpeta.
+- Si no baja así y pesa menos de 20 MB: `download_file_content` del conector (regresa el archivo dentro de la respuesta, por eso solo sirve para archivos chicos).
+- Si pesa más de 20 MB y no baja con `curl`, no lo edites: dilo en el reporte. No lo intentes con `download_file_content`.
 
 ### 3. Mirar y entender
 1. `$PY $H/analizar.py crudo-1.mp4 an-1` y lee todas las hojas (`hoja-01.jpg`…) con tus ojos.
 2. Entiende qué pasa: misión o lugar, qué hace el jugador, qué se ve que valga la pena, dónde hay pausas, menús, cargas, pantallas de "Moriste", caminatas o vuelos largos y cinemáticas.
 3. **Juntar o separar:** crudos subidos juntos que son partes seguidas de lo mismo (misma misión, nombres 1, 2, 3…) van en un solo video. Lo que no tiene que ver va en videos separados.
-4. Revisa si es el clip de algún día del plan (`SEMANA` y `CLIPS` en `index.html`). Si sí, usa su guion de voz y su lugar.
-5. Si un crudo no sirve (solo menús, se ve otra app, nada que contar), no lo edites: avísalo en el reporte y no lo borres.
+4. Revisa si es el clip de algún día del plan (el id del nombre, paso 1.7, o `SEMANA` y `CLIPS` en `index.html`). Si sí, usa su guion de voz y su lugar.
+5. Si un crudo no sirve (solo menús, se ve otra app, nada que contar), no lo edites: avísalo en el reporte, agrega su línea `saltar` a `usados.txt` con el motivo (para no reportarlo en cada corrida) y no lo borres.
+6. **Escoge ya el día de publicación** (como dice el paso 8.2): de ese día depende la duración del paso 4.
 
 ### 4. Escribir el plan (`plan.json`)
 Copia `ejemplo-plan.json` y llénalo:
 
 - `fuentes`: los crudos, en el orden de la historia. `crudos`: sus ids y nombres en Drive.
 - `frases`: la narración. Frases cortas (8 palabras o menos), cada una con su `clave`: la palabra que sale grande. Español de México, en segunda persona, al estilo de "Misiones". La primera frase es el gancho (se dice en los primeros 2 s).
-  - Duración: de 30 a 40 segundos. Del 12 de diciembre al 2 de enero, si se publica en jueves o sábado, de 60 a 70 (TikTok paga desde 1 minuto). Lo que pasa del minuto es contenido real, nunca relleno.
+  - Duración: de 30 a 40 segundos. Del 12 de diciembre al 2 de enero, si se publica en jueves o sábado, de 61 a 70 (TikTok paga lo de más de 1 minuto: 60 justos no cuentan). Lo que pasa del minuto es contenido real, nunca relleno.
   - Kokoro pronuncia mal algunos nombres: `pronuncia` los cambia solo en el audio (ya vienen "Jason" → "Yéison" y "GTA" → "ge te a").
 - `tramos`: qué se queda, de qué crudo (`f`) y de qué segundo a qué segundo.
   - **Pausas fuera:** menús, cargas, negros, "Moriste", el jugador quieto, diálogos largos sin acción.
@@ -84,10 +92,11 @@ Copia `ejemplo-plan.json` y llénalo:
 - `flechas`: donde la voz dice "aquí", "esta puerta", "este señor". Márcalas en el crudo: `{"fuente": {"f": 0, "t": 32.0, "x": 0.58, "y": 0.42}, "dur": 1.6, "angulo": 70}` (x, y del cuadro del crudo, de 0 a 1; `angulo` es hacia dónde apunta: 90 abajo, 0 derecha).
 - `etiqueta`: la línea chica de arriba ("Misión · …" o el lugar). `spoiler`: ver reglas.
 - `color`: corrección suave por omisión (contraste 1.08, saturación 1.16, un poco de nitidez). Súbela o bájala si el crudo es muy oscuro o muy lavado.
-- `publicacion`: el texto para las redes (con aviso de spoiler si aplica, 3 a 5 hashtags), el título de YouTube (máximo 100 letras) y sus etiquetas.
+- `publicacion`: el texto para las redes (con «AVISO DE SPOILER: …» al inicio si aplica, «Voz generada con IA» si la voz es Kokoro y de 3 a 5 hashtags), el título de YouTube (máximo 100 letras, con el mismo aviso al inicio si aplica y sin nombres de otras marcas) y sus etiquetas.
 
 ### 5. Voz, armado y revisión
 1. `$PY $H/voz.py <carpeta>`. Escucha los tiempos que imprime. Nunca regeneres una voz que salió bien; solo si cambiaste el texto.
+   - Si hay voz humana del clip (paso 1.7): bájala y corre `$PY $H/voz.py <carpeta> --audio <archivo>`. Si dice que la grabación no sigue el guion, ajusta las frases a lo que se oye (sin cambiar el sentido) o repórtalo. Con voz humana, el post no declara IA en la voz.
 2. `$PY $H/render.py <carpeta> --prueba 8` para ver el arranque; luego `$PY $H/render.py <carpeta>`.
 3. Lee `revision.jpg` con tus ojos y revisa:
    - El gancho se oye y se ve desde el primer segundo; ningún cuadro negro.
@@ -103,42 +112,53 @@ Copia `ejemplo-plan.json` y llénalo:
 2. `sha256sum final.mp4` y súbelo con `create_file`: `title` = `titulo_archivo` (`AAAA-MM-DD Tema corto.mp4`), `parentId` = carpeta del día, `contentMimeType: video/mp4`, `disableConversionToGoogleType: true` y `base64Content: "sha256:<hash>:<ruta absoluta de final.mp4>"`.
 3. Ponle la descripción con `update_file`: `crudo:<id1> crudo:<id2> · <nombres de los crudos> · editado por Claude el <fecha>`. **Sin esa descripción, el crudo nunca se limpia.**
 4. Revisa con `get_file_metadata` que pese lo mismo que `final.mp4`.
+5. Agrega a `usados.txt` una línea `crudo:<id> usado · <nombre> · <fecha> · <título del editado>` por cada crudo que usó.
+6. Ojo: no está comprobado cuánto deja subir el conector (todo lo que ha subido pesa menos de 7 MB). Si rechaza el archivo, baja la calidad (`render.py` con menos bitrate) hasta que pase, y anótalo abajo en «Reglas aprendidas».
 
 ### 7. Quitar el crudo de "clips crudos"
 - El conector de Drive solo puede borrar lo que él creó; los crudos los sube el equipo. Si `canTrash` es verdadero, usa `trash_file`. Si no, lo hace `limpiar-crudos.gs` cada 15 minutos con la cuenta del dueño (la descripción del paso 6 es la señal).
-- Nunca mandes un crudo a la papelera antes de que su video editado esté completo en "Editados".
+- Nunca mandes un crudo a la papelera antes de que su video editado esté completo en "Editados". Los crudos `saltar` nunca se mandan a la papelera.
 - Si en una corrida ves un crudo que ya tiene su editado desde hace más de una hora y sigue en "clips crudos", el script no está instalado o falló: dilo en el reporte con los pasos de instalación (están arriba del archivo `.gs`).
 
 ### 8. Publicar con Metricool
+**Modo borrador** (desde el 14 de diciembre de 2026): nada sale solo. Cada post se crea con `draft: true` y el dueño lo aprueba en Metricool. La primera vez, revisa en `getScheduledPosts` cómo quedó: si `draft: true` no lo deja como borrador para aprobar, usa `autoPublish: false` (Metricool avisa en su app para publicar a mano) y anótalo en «Reglas aprendidas». Se sale del modo borrador solo cuando el dueño lo diga por escrito (en `CONTEXTO.md`), después de 10 posts seguidos aprobados sin cambios. Con una falla de reglas, vuelve 2 semanas.
+
+0. **Antes de programar, lo de ayer:** `getScheduledPosts` de los últimos 2 días. Si un clip del plan ya salió (estado publicado) y la clave de Claude está guardada, marca en `/api/estado` sus redes `shorts-si`, `reels-si` y `facebook-si`. TikTok lo marca el dueño de la cuenta (`DUENO_TIKTOK`), salvo que él diga otra cosa.
 1. `getBrandSettings`: la marca del canal (la que tiene TikTok, Instagram, Facebook y YouTube). Toma su `blogId` y su zona horaria.
-2. `getScheduledPosts` de los próximos 10 días. Va **un clip por día, a las 8 p. m.** (hora de la marca): hoy si faltan más de 60 minutos y no hay otro; si no, el siguiente día libre.
+2. `getScheduledPosts` de los próximos 10 días. Va **un clip por día, a las 8 p. m.** (hora de la marca): hoy si faltan más de 60 minutos y no hay otro; si no, el siguiente día libre. Cuenta también las publicaciones del mes: Metricool cuenta cada red como una publicación. Si `CONTEXTO.md` dice el tope del plan («Plan de Metricool») y ya no alcanza, no programes: dilo en el reporte.
 3. El video tiene que tener un enlace público: prueba `curl -sI "https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t"` (debe dar 200 y `video/mp4`). Si no, usa el enlace de Drive (`viewUrl`), que Metricool sube solo si Drive está conectado en Metricool.
 4. `createScheduledPost` con todas las redes conectadas de la marca, en una sola publicación:
    - `providers`: `instagram`, `facebook`, `tiktok` y `youtube` (las que tenga conectadas la marca).
-   - `text`: `publicacion.texto`. `media`: el enlace del paso 3. `autoPublish: true`.
+   - `text`: `publicacion.texto`. `media`: el enlace del paso 3. `draft: true` (modo borrador, arriba).
    - `instagramData`: `{"type": "REEL", "showReelOnFeed": true, "isAiGenerated": true}`.
    - `facebookData`: `{"type": "REEL", "title": <título>}`.
    - `tiktokData`: `{"privacyOption": "PUBLIC_TO_EVERYONE", "autoAddMusic": false, "isAigc": true}` (sin música: regla del canal).
    - `youtubeData`: `{"title": <titulo_youtube>, "type": "short", "privacy": "public", "madeForKids": false, "category": "GAMING", "isAiGeneratedContent": true, "tags": [...]}`.
-   - La voz es de IA: se declara en las cuatro redes (regla del equipo para voces sintéticas).
+   - La voz es de IA: se declara en las cuatro redes (regla del equipo para voces sintéticas). Facebook no tiene casilla: el texto dice «Voz generada con IA». Con voz humana, las tres casillas van en `false`.
+   - **Antes de mandarlo:** guarda `{"meta": {...}, "post": {...}}` en `post.json` (ver el inicio de `validar.py`) y corre `python3 $H/validar.py post.json`. Si dice NO SE PROGRAMA, corrige y vuelve a correrlo. Si no se puede corregir, no lo programes: repórtalo.
 5. Si Metricool da error, no lo repitas a ciegas: léelo, corrige lo que diga y prueba una sola vez más. Si sigue, repórtalo con el error tal cual.
-6. Si el crudo es el clip del día del plan y la clave de Claude ya está guardada para el sitio, marca `drive-si` en `/api/estado` (ver `docs/automatizacion-claude.md`). Si responde 401, no insistas. TikTok y las demás redes las marca el equipo cuando salgan publicadas.
+6. Si el crudo es el clip del día del plan y la clave de Claude ya está guardada para el sitio, marca `drive-si` en `/api/estado` (ver `docs/automatizacion-claude.md`). Si responde 401, no insistas. Las redes se marcan cuando ya salieron (paso 8.0).
 
 ### 9. Reporte (corto, en español)
-Por cada video: nombre, duración, enlace en "Editados", qué crudos usó, cuándo sale y en qué redes (con el enlace del planificador de Metricool). Luego, lo que no se pudo y por qué (crudo sin servir, error de Metricool, script de limpieza sin instalar). Nada técnico.
+Por cada video: nombre, duración, enlace en "Editados", qué crudos usó, cuándo sale y en qué redes (con el enlace del planificador de Metricool), y que está en borrador esperando aprobación. Luego, lo que no se pudo y por qué (crudo sin servir, `validar.py` en rojo, error de Metricool, script de limpieza sin instalar). Nada técnico.
 
 ## Tarea programada (no está creada)
 
 El 11 de diciembre de 2026 el dueño pidió dejar guardado el agente sin editar todavía. Cuando diga que se active:
 - Antes, esta carpeta (`.claude/skills/editar-clips/`) tiene que estar en `main`: las sesiones programadas clonan `main`.
+- Antes, también: la prueba de subida de unos 40 MB a "Editados" y la prueba de `draft: true` en un post de prueba a futuro, las dos con el sí del dueño. La primera corrida solo crea `usados.txt` (paso 1.3).
 - Crear una tarea programada que abra una sesión nueva en cada disparo, con los conectores **Google Drive** y **Metricool**, de lunes a domingo a las 11:41, 13:41, 15:41 y 17:41 de Ciudad de México (`CRON_TZ=America/Mexico_City 41 11,13,15,17 * * *`): así lo subido antes de las 4 p. m. sale a las 8 p. m.
-- Texto de la tarea: «Corre la skill editar-clips del repo gta6-equipo: revisa la carpeta "clips crudos" de Google Drive y sigue `.claude/skills/editar-clips/SKILL.md` de punta a punta (editar, subir a "Editados", dejar el crudo para limpiar y programar en Metricool a las 8 p. m.). Si no hay crudos nuevos, termina sin hacer nada. Al final, un reporte corto en español.»
+- En los días que edita el agente, las tomas se suben antes de las 3:30 p. m. Si no, la corrida de las 17:41 no alcanza a dejar el borrador con tiempo para aprobarlo.
+- Texto de la tarea: «Corre la skill editar-clips del repo gta6-equipo: revisa la carpeta "clips crudos" de Google Drive y sigue `.claude/skills/editar-clips/SKILL.md` de punta a punta (lista de usados, editar, subir a "Editados", dejar el crudo para limpiar, revisar con validar.py y dejarlo en borrador en Metricool para las 8 p. m.). Si no hay crudos nuevos, termina sin hacer nada. Al final, un reporte corto en español.» Sin claves, ids ni correos en el texto.
 - Instalar `limpiar-crudos.gs` en script.google.com con la cuenta dueña de las carpetas.
 
 ## Lo que falta confirmar
-- Que Metricool tome el video desde el enlace de Drive (la primera publicación lo dice).
-- Cuántas publicaciones deja el plan de Metricool: el gratis da unas 20 al mes y cada clip va a 4 redes.
-- Que el script de limpieza quede instalado.
+- Que Metricool tome el video desde el enlace de Drive (la primera publicación lo dice). «Empantanado» (unos 400 MB) se programó así el 11 de diciembre.
+- Qué plan de Metricool tienen. El gratis da 20 publicaciones al mes y cuenta cada red como una; en diciembre ya van unas 34, así que probablemente ya es de pago o de prueba.
+- Qué hace `draft: true` (modo borrador, paso 8).
+- Cuánto deja subir el conector de Drive (paso 6).
+- Que el script de limpieza quede instalado, con la versión que lee `usados.txt`.
 
 ## Reglas aprendidas
 (Cada corrección del equipo se agrega aquí, con fecha.)
+- 14 de diciembre de 2026 (revisión de lo publicado): 4 Shorts seguidos de la misma misión salieron sin aviso de spoiler, «7 guiños» salió con «Imágenes vía @…» y la IA no se declaró en YouTube en «Rockstar tardó» ni en «Jason y Lucia». Por eso existen `validar.py` y el modo borrador.

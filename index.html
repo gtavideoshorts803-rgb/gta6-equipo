@@ -751,7 +751,7 @@ const REDES={
    paga:'No a un canal nuevo. Sus vistas no cuentan como horas, y desde febrero de 2027 los Shorts solo pagan con 10 millones de vistas en 90 días.',
    idioma:'Español. Desde la semana 2, en los clips con voz, en pantalla solo "GTA 6", el lugar y números: nada de texto en español quemado.',
    como:'Se sube primero. En "Video relacionado", liga el video largo más reciente. Cada corto lleva su propia toma y su propio texto.'},
-  {red:'TikTok',corto:'El clip para crecer y las versiones de más de 1 minuto, que son las que cobran.',que:'El clip diario, la versión de 60 a 90 segundos del video largo y los cortos. Del 12 de diciembre al 2 de enero, el clip del jueves y el del sábado salen en versión de 61 a 75 segundos, para medir.',cuando:'Clips, 8 p.m.; versión del video largo, domingo 8 p.m.; cortos, 2 p.m.',
+  {red:'TikTok',corto:'El clip para crecer y las versiones de más de 1 minuto, que son las que cobran.',que:'El clip diario, la versión de 61 a 90 segundos del video largo y los cortos. Del 12 de diciembre al 2 de enero, el clip del jueves y el del sábado salen en versión de 61 a 75 segundos, para medir.',cuando:'Clips, 8 p.m.; versión del video largo, domingo 8 p.m.; cortos, 2 p.m.',
    paga:'Sí, en México desde octubre de 2025: 10,000 seguidores, 100,000 vistas en 30 días y videos originales de más de 1 minuto. Solo pagan las vistas de 8 países, entre ellos México y EE. UU. Es el primer dinero probable del año.',
    idioma:'Solo español: TikTok no dobla videos normales. Subtítulos automáticos, con "GTA 6" y el nombre del lugar en el texto.',
    como:'Cuenta personal del titular del cobro, abierta en México y sin VPN. Al llegar a 10,000 seguidores y 100,000 vistas, inscríbete ese mismo día. Lo que pasa del minuto es contenido: otro secreto o más explicación, nunca relleno.'},
@@ -902,7 +902,7 @@ const RUTAS={
   {e:'grabado',n:'Narración y video armados',boton:'Ya está armado',nota:'Con la voz de Fernando: YouTube pide aporte propio.'},
   {e:'drive',n:'Video y portada en Drive',boton:'Ya está en Drive',nota:'En "3 Video largo y portada".'},
   {e:'youtube',red:1,n:'YouTube',boton:'Ya está en YouTube',nota:'Lo que más paga. A la 1 p.m. En "Idiomas", pega el título y la descripción en inglés y portugués; los capítulos van en la descripción. Revisa qué doblajes salieron.',corta:'A la 1 p.m. En "Idiomas", pega el inglés y el portugués de abajo.'},
-  {e:'tiktok',red:1,n:'TikTok, versión de más de 1 minuto',boton:'Ya está en TikTok',nota:'Vertical, de 60 a 90 segundos, con dos secretos, a las 8 p.m. TikTok solo paga videos de más de 1 minuto. La sube y la marca el dueño de la cuenta.',corta:'La versión de 60 a 90 segundos, a las 8 p.m. La sube el dueño de la cuenta.'},
+  {e:'tiktok',red:1,n:'TikTok, versión de más de 1 minuto',boton:'Ya está en TikTok',nota:'Vertical, de 61 a 90 segundos, con dos secretos, a las 8 p.m. TikTok solo paga videos de más de 1 minuto. La sube y la marca el dueño de la cuenta.',corta:'La versión de 61 a 90 segundos, a las 8 p.m. La sube el dueño de la cuenta.'},
   {e:'facebook',red:1,n:'Facebook, video',boton:'Ya está en Facebook',nota:'El mismo video horizontal. Paga si Facebook invita al canal.',corta:'El mismo video horizontal.'}
  ],
  guia:[
@@ -1134,7 +1134,7 @@ const misRedes=c=>RUTAS[rutaDe(c)].filter(r=>r.red&&(r.e!=='tiktok'||(!!DUENO_TI
 function lugarDe(c){const id=idClip(c);const L=tiene(LUGARES,id)?LUGARES[id]:null;const ids=L&&L.de?[id,L.de]:[id];
  const de=k=>{const o=D&&D[k];for(const i of ids)if(tiene(o,i)&&o[i])return{...o[i],_id:i};return null};
  return{L,id,mapa:de('mapas'),foto:de('fotos'),llegar:de('llegar')}}
-/* Del 12 de diciembre al 2 de enero, jueves y sábado: voz de 60 a 70 segundos y corte de TikTok de 61 a 75. */
+/* Del 12 de diciembre al 2 de enero, jueves y sábado: voz de 61 a 70 segundos y corte de TikTok de 61 a 75. */
 const regla61=f=>!!f&&f>='2026-12-12'&&f<='2027-01-02'&&[4,6].includes(fd(f).getDay());
 const olista=l=>`<ol class="tl">${(l||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
 const driveLk=()=>DRIVE?` · <a href="${esc(DRIVE)}" target="_blank" rel="noopener noreferrer">Abrir Drive</a>`:'';
@@ -1253,7 +1253,7 @@ function foldsClip(c,e,abierto){const id=idClip(c);const esD=!!c.fecha&&!esLargo
   <div class="lbl red">No mostrar</div><p>${esc(c.nomostrar)}</p>
   <div class="lbl">Al grabar</div><p>Música del juego en cero · horizontal y en la máxima calidad · 3 segundos antes y después.</p>
   <div class="lbl">Al terminar</div><p>A "1 Clips grabados", con el nombre: <b>${esc(pref)} toma ${mt||'1 o 2'} ${esc(me||'y tu nombre')}</b>${driveLk()}</p></div>`;
- const voz=`<div class="cb"><div class="lbl">En los primeros 2 segundos</div><p class="gancho">"${esc(c.gancho)}"</p><div class="lbl">Guion · ${regla61(c.fecha)?'60 a 70':'30 a 40'} segundos</div><p class="voz">${esc(c.voz)}</p>
+ const voz=`<div class="cb"><div class="lbl">En los primeros 2 segundos</div><p class="gancho">"${esc(c.gancho)}"</p><div class="lbl">Guion · ${regla61(c.fecha)?'61 a 70':'30 a 40'} segundos</div><p class="voz">${esc(c.voz)}</p>
   <div class="lbl">Al terminar</div><p>A "4 Voces e idiomas", con el nombre: <b>${esc(pref)} voz</b>${driveLk()}</p></div>`;
  const edicion=`<div class="cb"><div class="lbl">En los primeros 2 segundos</div><p class="gancho">"${esc(c.gancho)}"</p><div class="lbl">Reglas</div>${reglasEd(c)}
   ${esD?`<div class="lbl">Lo que bajas</div>${loQueBajas(c.fecha)}`:''}<div class="lbl">Al terminar</div><p>Déjalo en "2 Clips verticales listos", con el nombre: <b>${esc(pref)} clip</b>${driveLk()}</p></div>`;
@@ -1344,7 +1344,7 @@ function misionCard(t){const hoy=hoyMX();const pl=CH==='gta6'?plantillaDe(t):'';
   ${fin(`Súbela a Drive, a "1 Clips grabados", con el nombre: <b>${esc(n)}</b>`)}<p class="note" style="margin:0">Música del juego en cero · pantalla horizontal · empieza 3 s antes y termina 3 s después.</p>
   <details data-k="${esc(ko)}"${abre(ko,false)?' open':''}><summary>La otra toma · ${ot&&ot.dueno?esc(ot.dueno):'sin dueño'}</summary>${olista(o===1?c.toma1:c.toma2)}</details></div>${links()}`)}
  if(pl==='voz')return art('',`${meta('Voz')}<h3>${esc(del+c.titulo)}</h3><div class="cb"><div class="lbl">En los primeros 2 segundos</div><p class="gancho">"${esc(c.gancho)}"</p>
-  <div class="lbl">Tu guion · ${regla61(t.fecha)?'60 a 70':'30 a 40'} segundos</div>${c.voz?`<p class="voz">${esc(c.voz)}</p>`:'<p>El guion todavía no está: pídeselo a Claude en el grupo.</p>'}</div>
+  <div class="lbl">Tu guion · ${regla61(t.fecha)?'61 a 70':'30 a 40'} segundos</div>${c.voz?`<p class="voz">${esc(c.voz)}</p>`:'<p>El guion todavía no está: pídeselo a Claude en el grupo.</p>'}</div>
   ${botonPaso(t,true)}<div class="cb">${fin(`A "4 Voces e idiomas", con el nombre: <b>${esc(n)}</b>`)}</div>${links()}`);
  if(pl==='narracion'){const g=c&&c.guion||[];
   return art('',`${meta('Voz del video largo')}<h3>${esc(del+(c?c.titulo:t.titulo))}</h3><div class="cb">${g.length?`<div class="lbl">Tu guion · ${esc(c.duracion||'')}</div>${g.map(x=>`<div class="lbl">${esc(x.parte)} · ${esc(x.tiempo)}</div><p class="voz">${esc(x.voz)}</p>`).join('')}`:'<p>El guion llega el viernes: pídeselo a Claude.</p>'}</div>

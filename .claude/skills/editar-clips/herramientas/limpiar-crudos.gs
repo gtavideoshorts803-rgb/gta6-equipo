@@ -5,8 +5,13 @@
  * creó. Los crudos los suben ustedes, así que este script, que corre con tu cuenta, los
  * manda a la papelera cuando ya hay un video editado de ellos en "Editados".
  *
- * Cómo sabe: cada video que Claude sube a "Editados" lleva en su descripción
- * "crudo:<id del archivo crudo>" (uno por cada crudo que usó).
+ * Cómo sabe (cualquiera de las dos):
+ *   - Cada video que Claude sube a "Editados" lleva en su descripción
+ *     "crudo:<id del archivo crudo>" (uno por cada crudo que usó).
+ *   - El archivo "usados.txt", directo en "Editados", tiene una línea por crudo. Solo las líneas
+ *     "crudo:<id> usado" mandan el crudo a la papelera; las "crudo:<id> saltar" solo le dicen a
+ *     Claude que no lo edite (por ejemplo, los crudos que ya estaban antes de la primera corrida).
+ *     Para que un crudo "saltar" se limpie, cambia la palabra a "usado".
  *
  * Instalar (una sola vez, en una computadora, con la cuenta dueña de las carpetas):
  *   1. Abre https://script.google.com/home/projects/create (crea un proyecto nuevo).
@@ -20,11 +25,15 @@
  *   Drive no crea proyectos de Apps Script (se probó el 11 de diciembre de 2026).
  *
  * Seguridad: solo toca archivos que están directo en "clips crudos" y cuyo id aparece en
- * un video de "Editados" que pesa más de 500 KB. Los manda a la papelera (30 días para
- * recuperarlos), nunca los borra para siempre.
+ * un video de "Editados" que pesa más de 500 KB, o en una línea "usado" de "usados.txt".
+ * Los manda a la papelera (30 días para recuperarlos), nunca los borra para siempre.
+ *
+ * Si ya lo tenías instalado: pega otra vez todo el archivo, guarda y vuelve a Ejecutar
+ * "instalar" (quita el disparador viejo y pone uno nuevo).
  */
 const CARPETA_CRUDOS = 'clips crudos';
 const CARPETA_EDITADOS = 'Editados';
+const LISTA_USADOS = 'usados.txt';
 
 function carpeta_(nombre) {
   const it = DriveApp.getFoldersByName(nombre);
@@ -59,8 +68,21 @@ function idsEditados_() {
   return ids;
 }
 
+function idsUsados_(ids) {
+  const it = carpeta_(CARPETA_EDITADOS).getFilesByName(LISTA_USADOS);
+  while (it.hasNext()) {
+    const a = it.next();
+    if (a.isTrashed()) continue;
+    const re = /crudo:([A-Za-z0-9_-]{20,})\s+usado\b/g;
+    const txt = a.getBlob().getDataAsString('UTF-8');
+    let m;
+    while ((m = re.exec(txt)) !== null) ids.add(m[1]);
+  }
+  return ids;
+}
+
 function limpiarCrudos() {
-  const ids = idsEditados_();
+  const ids = idsUsados_(idsEditados_());
   const crudos = carpeta_(CARPETA_CRUDOS).getFiles();
   let n = 0;
   while (crudos.hasNext()) {

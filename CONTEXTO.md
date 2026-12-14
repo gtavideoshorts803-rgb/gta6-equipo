@@ -2,7 +2,7 @@
 
 Este archivo es la memoria del proyecto. Si alguien (o Claude) retoma el trabajo, empieza aquí. No se publica en la página (está en `.vercelignore`).
 
-Última actualización: 11 de diciembre de 2026.
+Última actualización: 14 de diciembre de 2026.
 
 ## Qué es
 
@@ -62,8 +62,8 @@ Antes de esta decisión el plan generaba voces en portugués e inglés con Eleve
 
 ## Herramientas
 
-- **Google Drive:** carpeta "Canal GTA 6" (id `1b0vP4vRiE9jQCNFXH4OJDQeh9sZwTE3D`), con una subcarpeta por semana y dentro: "1 Clips grabados", "2 Clips verticales listos", "3 Video largo y portada", "4 Voces e idiomas".
-- **Tareas programadas de Claude:** "Lista de grabación diaria GTA 6" (todos los días, 6:34 a.m. hora de Ciudad de México), "Plan semanal canal GTA 6" (martes, 6:35 a.m.) y "GTA 6 · Informe diario de trucos y secretos" (6:43 a.m., casi duplicado de la lista; pendiente de apagar si Fernando lo confirma).
+- **Google Drive:** carpeta "Canal GTA 6" (se busca por nombre: el repo es público y no guarda ids de Drive), con una subcarpeta por semana y dentro: "1 Clips grabados", "2 Clips verticales listos", "3 Video largo y portada", "4 Voces e idiomas".
+- **Tareas programadas de Claude:** "Lista de grabación diaria GTA 6" (todos los días, 6:34 a.m. hora de Ciudad de México), "Plan semanal canal GTA 6" (martes, 6:35 a.m.) y "GTA 6 · Informe diario de trucos y secretos" (6:43 a.m., casi duplicado de la lista; pendiente de apagar si Fernando lo confirma). *14 de diciembre de 2026:* no están en Claude Code (la lista de tareas programadas de esa cuenta sale vacía). Viven en claude.ai o en la app de escritorio, sin el repo: por eso el plan del martes 8 nunca llegó a `main`. Se recrean en el entorno `gta6-equipo` cuando Fernando lo apruebe (`docs/monetizacion.md`).
 - **Esta página:** https://gta6-equipo-phi.vercel.app (los tres canales, con la clave del equipo). Desde el 8 de diciembre de 2026; `gta6-equipo-blue.vercel.app` es el proyecto viejo, quedó en el commit del 7 de diciembre y ya no se usa.
 
 ## Cómo funciona esta página
@@ -84,6 +84,7 @@ Antes de esta decisión el plan generaba voces en portugués e inglés con Eleve
 - 1 dic 2026: fuera ElevenLabs; idiomas con doblaje automático de YouTube y traducción de Meta.
 - 1 dic 2026: página del equipo en Vercel con el repo como fuente de todo el contexto.
 - 4 dic 2026: estrategia global de redes, países, idiomas y VPN: volumen hispano primero y el inglés dentro del mismo video (ver al final).
+- 14 dic 2026: análisis para cobrar con lo que ya corre y candados de la automatización (propuesta para la junta del 17; ver al final y `docs/monetizacion.md`).
 
 ## Pendientes
 
@@ -212,7 +213,7 @@ Fernando pidió poder marcar cada clip como subido a Drive, a YouTube, a TikTok 
 - YouTube: hoy pide 1,000 suscriptores y 4,000 horas en 12 meses, o 10 millones de vistas de Shorts en 90 días. Desde el 1 de febrero de 2027, los canales nuevos necesitarán 8,000 horas o 20 millones de vistas de Shorts, y los Shorts solo pagarán con 10 millones de vistas en 90 días. Con 500 suscriptores hay membresías y Super Thanks.
 - Lo que paga YouTube por cada mil vistas en gaming: unos 1.5 a 3 dólares en video largo (Estados Unidos); los Shorts pagan mucho menos. En español, menos (sin confirmar).
 - TikTok: el programa de recompensas existe en México desde octubre de 2025. Pide 10,000 seguidores, 100,000 vistas en 30 días, 18 años y **videos de más de 1 minuto**. Los clips de 35 segundos no cobran.
-- Facebook: monetización solo por invitación. Instagram: casi no paga en México (regalos desde 5,000 seguidores; en 2026 otras fuentes dicen unos 500, por confirmar); sirve para crecer y para marcas.
+- Facebook: monetización solo por invitación. Instagram: casi no paga en México (regalos desde 500 seguidores, a 0.01 dólares por estrella; confirmado el 14 de diciembre de 2026 en la ayuda de Instagram); sirve para crecer y para marcas.
 - Rockstar permite gameplay, pero baja cinemáticas, spoilers y filtraciones. *Corrección del 4 de diciembre:* su política tolera videos del juego, pero no autoriza de forma explícita los que llevan anuncios, y no se pudo leer desde la sesión de Claude. Se lee antes de cobrar. YouTube castiga el contenido reutilizado: siempre voz o texto propio. La violencia fuerte en los primeros segundos quita anuncios.
 
 **Estrategia que se tomó:**
@@ -336,7 +337,7 @@ Fernando pidió que en el dominio ya se viera todo lo arreglado. Lo arreglado ya
 - Si alguien tiene la página abierta desde antes de una publicación (pasa mucho en el celular), arriba sale "Hay una versión nueva del sitio" con el botón Recargar. Sin recargar, esa pantalla sigue siendo la vieja aunque los datos sean nuevos.
 - Si el dominio se queda en un commit viejo (por ejemplo, después de un "Rollback" en Vercel, que detiene las publicaciones automáticas), en Vercel, Deployments, se promueve a producción el despliegue del último commit.
 
-**Pendiente:** la conexión de Vercel que tiene Claude es de otra cuenta (equipo GTAVI, sin proyectos). El proyecto vive en la cuenta que termina en "4840s-projects". Para que Claude revise o promueva despliegues, esa cuenta tiene que conectar Vercel en Claude.
+**Pendiente:** la conexión de Vercel que tiene Claude es de otra cuenta (equipo GTAVI, sin proyectos). El proyecto vive en la cuenta que termina en "4840s-projects". Para que Claude revise o promueva despliegues, esa cuenta tiene que conectar Vercel en Claude. *Resuelto (visto el 14 de diciembre de 2026):* el conector de Vercel ya ve el proyecto `gta6-equipo` (equipo GTAVI) y su dominio. Sus variables son `BLOB_ACCESS`, `BLOB_READ_WRITE_TOKEN` y `EQUIPO_CLAVE`: todavía no hay `CLAUDE_CLAVE`. Claude solo vio los nombres, nunca los valores.
 
 ## Cómo publicar en las redes: comparación (6 de diciembre de 2026)
 
@@ -479,3 +480,22 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Pasar la skill a `main` y crear la tarea programada (cuatro veces al día, con los conectores de Drive y Metricool) cuando el dueño lo pida.
 - Instalar `limpiar-crudos.gs` en script.google.com con la cuenta dueña de las carpetas (los pasos están arriba del archivo). Claude no lo puede instalar: el conector de Drive no crea proyectos de Apps Script (se probó el 11 de diciembre; salió un documento vacío y se mandó a la papelera).
 - Confirmar en la primera publicación que Metricool toma el video desde Drive y cuántas publicaciones deja el plan.
+
+## Estrategia para cobrar y candados de la automatización (14 de diciembre de 2026)
+
+**Qué pidió el dueño:** analizar la mejor estrategia para monetizar con el plan que ya corre y cerrar los procesos que se están automatizando. Lo analizaron 10 agentes de Claude (datos, tres estrategias, un juez y dos verificadores). El resultado completo está en `docs/monetizacion.md`: es una propuesta para la junta del jueves 17.
+
+**Lo que se publicó del 5 al 14 de diciembre (Metricool, marca «Gta VI HUB 777», zona de Ciudad de México):**
+- No siguió el plan del sitio, que se quedó en la semana 1. Salió: el huevo (9 de diciembre), «7 guiños a los GTA clásicos» con imágenes de otra cuenta, el oso polar, «¿Por qué Rockstar tardó?» con voz de IA, dos 3D («Jason y Lucia» y «Negocio»), el video largo «Empantanado» (la misión completa, sin voz, con aviso de spoiler, el viernes 11) y 4 Shorts de pedazos de esa misión, los últimos 2 programados para el 14 sin aviso de spoiler.
+- Números del 5 al 13: unas 26,800 vistas. TikTok tiene 7 seguidores, YouTube 14 suscriptores y 0.0 de ingresos. Lo que más jaló fue «7 guiños» y el explicativo de Rockstar: el 48% de las vistas de TikTok y el 74% de las de Instagram. Metricool no da datos de YouTube por video.
+- La IA no se declaró en YouTube en «Rockstar tardó» ni en «Jason y Lucia».
+
+**La propuesta (en corto):** ninguna red va a pagar en estas 12 semanas. Lo que se gana ahora es el derecho a cobrar: un canal que pase la revisión de YouTube. Se para lo que puede tumbarla, el domingo sale «Lo comprobamos» con voz humana, se rehace con tomas propias lo que ganó y la automatización queda en modo borrador. Meta al 9 de marzo: de 300 a 500 suscriptores.
+
+**Lo que se hizo en el repo (rama `claude/zen-allen-vkzy30`, pendiente de pasar a `main`):**
+- `editar-clips`: `validar.py` (revisa cada post antes de programarlo), lista de usados (`usados.txt` en «Editados», también la lee `limpiar-crudos.gs`), modo borrador, el día se escoge antes del guion, el id del clip sale del nombre del crudo, voz humana con `voz.py --audio`, sin bajar crudos grandes en base64, dos arreglos de `render.py` (flechas en el encuadre «completo» y crudos verticales aplastados) y versiones fijas en `instalar.sh`.
+- `clip-3d`: se unió la rama `quirky-allen` (escena del reel «Negocio») y se quitó la pregunta de ElevenLabs. Nuevo paso «Publicar».
+- «60 a 70» y «60 a 90» segundos pasaron a 61: TikTok paga lo de más de 1 minuto y 60 justos no cuentan.
+- Se quitó de este archivo el id de la carpeta «Canal GTA 6». Sigue en el historial de git, y el repo es público: Fernando revisa que esa carpeta no esté compartida con «cualquiera que tenga el enlace».
+
+**Pendiente del dueño (lo urgente):** pasar a borrador los 2 posts del 14; avisos de spoiler y ocultar HULK; ver el plan de Metricool; activar los directos y dar permisos en Studio; `CLAUDE_CLAVE`; decidir la tarea programada del agente; y en la junta del 17, el titular del cobro, `DUENO_TIKTOK` y las reglas nuevas. La lista completa, con fechas, está en `docs/monetizacion.md`.

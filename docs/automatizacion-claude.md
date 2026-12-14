@@ -1,10 +1,16 @@
 # Cómo Claude ve y marca los clips de GTA 6
 
-Última actualización: 11 de diciembre de 2026 (dominio nuevo: `gta6-equipo-phi.vercel.app`). Este archivo no se publica (`docs/` está en `.vercelignore`).
+Última actualización: 14 de diciembre de 2026 (estado real y textos de las tareas programadas). Este archivo no se publica (`docs/` está en `.vercelignore`).
 
 ## La idea
 
 La página y Claude leen el mismo estado. Lo que el equipo marca en la página (grabado, en Drive, en cada red) lo ve Claude. Lo que Claude marca sale en la página con su nombre ("Claude"). Nada se borra: cada marca es un registro nuevo.
+
+## Cómo está hoy (14 de diciembre de 2026)
+
+- El conector de Vercel de Claude ya ve el proyecto `gta6-equipo` y su dominio. Todavía no existe `CLAUDE_CLAVE`: `/api/estado` responde 401 a Claude.
+- En Claude Code no hay ninguna tarea programada. Las 3 de `CONTEXTO.md` (lista diaria, plan del martes e informe) viven en claude.ai o en la app de escritorio, sin el repo: no pueden hacer push. Por eso el plan del martes 8 nunca llegó a `main`.
+- Las tareas nuevas deben correr en Claude Code en la nube, en el entorno `gta6-equipo`, con el repo y los conectores de Google Drive y Metricool. Así la clave viaja como secreto de la red y nunca va en el texto.
 
 ## Paso 1: crear la clave de Claude en Vercel (lo hace Fernando, una sola vez)
 
@@ -31,10 +37,10 @@ Si las tareas programadas corren en otro lado (la app de escritorio o claude.ai)
 
 La estrategia completa está en `docs/estrategia-redes-paises-idiomas.md`. A Claude le toca:
 
-- **Martes (plan de la semana):** escoger los temas por lo que se busca en México y en EE. UU. (Google Trends por país, sin la sesión del canal y sin VPN). Agregar 3 cortos nuevos a `CORTOS` (el banco de 15 se acaba el 8 de enero). Del 12 de diciembre al 2 de enero, el guion del jueves y el del sábado trae dos frases más (60 a 70 segundos) para la versión de TikTok de más de 1 minuto.
+- **Martes (plan de la semana):** escoger los temas por lo que se busca en México y en EE. UU. (Google Trends por país, sin la sesión del canal y sin VPN). Agregar 3 cortos nuevos a `CORTOS` (el banco de 15 se acaba el 8 de enero). Del 12 de diciembre al 2 de enero, el guion del jueves y el del sábado trae dos frases más (61 a 70 segundos) para la versión de TikTok de más de 1 minuto.
 - **Viernes (guion del video largo):** de 8 a 10 minutos, con capítulos. En `VIDEO_LARGO.traducciones`: título, descripción y capítulos en inglés y portugués. La portada va sin palabras en español.
 - **Guía de búsqueda, cada 15 días desde enero:** el guion va en `GUIAS` (id `v-AAAA-MM-DD`, con la fecha del miércoles en que se sube, y ruta `guia`) en el plan del martes de la semana anterior: 5 y 19 de enero, 2 y 16 de febrero. La narración se graba el sábado siguiente.
-- **Enero, prueba de TikTok en inglés:** los textos en inglés de 5 cortos por semana, antes del domingo en que se programan (10, 17 y 24 de enero).
+- **Enero, prueba de TikTok en inglés:** los textos en inglés de 5 cortos por semana, antes del domingo en que se programan (10, 17 y 24 de enero). *14 de diciembre de 2026:* la propuesta de `docs/monetizacion.md` la pospone; lo decide la junta del 17.
 - **Competencia por idioma (k):** cuando el equipo pase sus datos (semana del 14 de diciembre y semana del 22 de febrero), sacar k: la mediana de vistas por día de los canales chicos en inglés entre la de los canales chicos en español. Claude se lo da a quien llevó los datos, y esa persona lo anota en Registro como Decisión (Claude no puede escribir en Registro). Claude también lo agrega al historial de `CONTEXTO.md`.
 - **Al leer el estado:** desde el 5 de diciembre de 2026, que "Publicar" esté terminada no quiere decir que el clip esté en TikTok. TikTok no tiene permisos: lo sube el dueño de la cuenta y solo cuenta con su propia marca.
 - **Nunca:** abrir o manejar cuentas con VPN, ni sugerir comprar cuentas, vistas o seguidores.
@@ -50,3 +56,12 @@ La estrategia completa está en `docs/estrategia-redes-paises-idiomas.md`. A Cla
 - Ve el enlace exacto de GTABase de cada clip que ya lo tiene (`mapas` en el JSON; "Ubicación exacta en GTABase" en el texto). No lo puede poner ni cambiar: lo pega el equipo en la tarjeta del clip. El estado no trae la lista de clips del plan (esa está en la página), así que solo puede revisar los que sabe por su id: el clip del día es `d-AAAA-MM-DD`; si no sale en `mapas`, todavía no tiene su enlace.
 - No puede tomar ni soltar tareas de personas, ni cambiar el Registro.
 - Si la clave se filtra, se cambia en Vercel y deja de servir al instante.
+
+## Textos de las tareas programadas (para crearlas cuando Fernando lo apruebe)
+
+Se crean en Claude Code, en el entorno `gta6-equipo`, con una sesión nueva en cada disparo. Ningún texto lleva claves, ids ni correos. Todas son en hora de Ciudad de México.
+
+- **Plan semanal** (martes, 6:35): «En el repo gta6-equipo, sigue el paso "Cada martes" de CLAUDE.md para la semana que empieza mañana: PLAN, STEPS, SEMANA, CLIPS, RESERVA, VIDEO_LARGO, LUGARES y CORTOS (o lo que haya aprobado la junta en docs/monetizacion.md), las dudas en docs/lugares.md, el PDF en docs/ y el historial en CONTEXTO.md. Haz commit y push. Al final, compara /api/version con el último commit de main y avisa si no coinciden.» Ojo: una sesión programada trabaja en una rama `claude/…`; pasar a `main` pide el permiso del dueño, así que el aviso debe decir qué rama quedó lista.
+- **Guion del video largo** (viernes, 7:10): «En el repo gta6-equipo, lee el estado de los clips de la semana en /api/estado y escribe en VIDEO_LARGO el guion final de "Lo comprobamos" con los veredictos reales de cada prueba, sus capítulos y las traducciones al inglés y al portugués. Commit y push, y avisa qué rama quedó lista.»
+- **Números del lunes** (lunes, 7:05, solo lectura): «Con el conector de Metricool, marca "Gta VI HUB 777", saca de la semana pasada las vistas por formato, la retención de Instagram y las altas de seguidores por red. Revisa en lo publicado las reglas de publicación (aviso de spoiler, IA declarada, nada ajeno, 8 p. m.). Aplica las reglas de decisión de docs/monetizacion.md y deja un reporte corto en español para la junta. No cambies nada.»
+- **Agente de edición:** el texto y los horarios están en `.claude/skills/editar-clips/SKILL.md` («Tarea programada»). Va en modo borrador.

@@ -1,5 +1,18 @@
 # Cómo publicar en las cuatro redes: comparación (diciembre de 2026)
 
+## Estándar de cada publicación (14 de diciembre de 2026)
+
+Vale para lo que programa el agente `editar-clips`, para el 3D y para lo que sube el equipo a mano. `validar.py` (en `.claude/skills/editar-clips/herramientas/`) revisa casi todo.
+
+- Una sola publicación para las cuatro redes, a las 8 p. m. Un post al día como máximo. El video largo, el domingo a la 1 p. m., en YouTube Studio.
+- Si es de la historia: el texto y el título empiezan con «AVISO DE SPOILER: <misión o tema>».
+- Solo tomas del equipo. Nunca imágenes ni clips de otras cuentas, aunque lleven crédito.
+- Voz de IA (Kokoro): se declara en Instagram, TikTok y YouTube con su casilla, y en Facebook en el texto («Voz generada con IA»).
+- Nada de nombres de otras marcas en el título. De 3 a 5 hashtags. Título de YouTube de 100 letras o menos.
+- Lo de más de 1 minuto dura 61 s o más: 60 justos no cuentan para TikTok.
+- Modo borrador: nada sale solo hasta que el dueño lo apruebe.
+- **Metricool cuenta cada red como una publicación.** El plan gratis da 20 al mes: no alcanza para ningún ritmo del plan. Starter cuesta 20 dólares al mes en pago anual o 25 en pago mensual, sin IVA, con publicación ilimitada (con uso justo) (metricool.com/pricing, visto el 14 de diciembre de 2026).
+
 **Qué tan seguro es cada dato.** En esta sesión no se pudieron abrir developers.tiktok.com, metricool.com, buffer.com, publer.com, support.google.com ni facebook.com, porque la red no los permite. Casi todo sale del texto que muestra el buscador. Lo que dice "según el vendedor" no está confirmado por la red social.
 
 ## Tabla

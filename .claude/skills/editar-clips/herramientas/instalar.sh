@@ -16,7 +16,8 @@ command -v ffmpeg >/dev/null || { apt-get update -qq >/dev/null; apt-get install
 if [ ! -x "$BASE/venv/bin/python" ]; then
   uv venv -q -p 3.11 "$BASE/venv" 2>/dev/null || uv venv -q "$BASE/venv"
 fi
-VIRTUAL_ENV="$BASE/venv" uv pip install -q kokoro-onnx soundfile numpy pillow faster-whisper
+# Versiones fijas (probadas el 14 de diciembre de 2026): un cambio de API rompería voz.py sin aviso.
+VIRTUAL_ENV="$BASE/venv" uv pip install -q "kokoro-onnx==0.6.1" "faster-whisper==1.2.1" "soundfile>=0.13,<1" "numpy>=2,<3" "pillow>=11,<14"
 
 # 3. Modelos de Kokoro (releases públicas de thewh1teagle/kokoro-onnx en GitHub).
 R=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
