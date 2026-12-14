@@ -124,13 +124,15 @@ def alinear(ruta, frases, tiempos, ventana=True, total=None):
     """Pone el tiempo de cada palabra con faster-whisper. Regresa cuántas palabras coincidieron."""
     from faster_whisper import WhisperModel
     os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
-    m = WhisperModel("base", device="cpu", compute_type="int8")
+    # el nombre completo: "base" a secas abre una carpeta "base" si existe donde se corre
+    m = WhisperModel("Systran/faster-whisper-base", device="cpu", compute_type="int8")
+    # solo frases con palabras: un "..." en el prompt puede desviar toda la transcripción
     segs, _ = m.transcribe(ruta, language="es", word_timestamps=True, beam_size=1,
-                           initial_prompt=" ".join(f["texto"] for f in frases)[:800])
+                           initial_prompt=" ".join(f["texto"] for f in frases if palabras(f["texto"]))[:800])
     oidas = [(normal(w.word), w.start, w.end) for s in segs for w in (s.words or []) if normal(w.word)]
     nuestras = [(fi, wi, normal(p["w"])) for fi, fr in enumerate(tiempos) for wi, p in enumerate(fr["palabras"])]
     sm = difflib.SequenceMatcher(a=[n for _, _, n in nuestras], b=[o[0] for o in oidas], autojunk=False)
-    casadas = 0
+    casadas, mudas = 0, []
     for bl in sm.get_matching_blocks():
         for j in range(bl.size):
             fi, wi, _ = nuestras[bl.a + j]
@@ -148,15 +150,18 @@ def alinear(ruta, frases, tiempos, ventana=True, total=None):
         for n, fr in enumerate(tiempos):
             ps = fr["palabras"]
             oid = [k for k, p in enumerate(ps) if p.get("oida")]
+            sig = next((p["ini"] for f2 in tiempos[n + 1:] for p in f2["palabras"] if p.get("oida")), total)
             if oid:
                 a, z = oid[0], oid[-1]
-                fr["ini"] = ps[0]["ini"] if a == 0 else max(prev_fin, ps[a]["ini"] - dura(ps[:a]))
-                sig = next((p["ini"] for f2 in tiempos[n + 1:] for p in f2["palabras"] if p.get("oida")),
-                           total if total is not None else ps[z]["fin"] + dura(ps[z + 1:]))
+                fr["ini"] = max(prev_fin, ps[0]["ini"] if a == 0 else ps[a]["ini"] - dura(ps[:a]))
+                if sig is None:
+                    sig = ps[z]["fin"] + dura(ps[z + 1:])
                 fr["fin"] = ps[z]["fin"] if z == len(ps) - 1 else max(ps[z]["fin"], min(sig, ps[z]["fin"] + dura(ps[z + 1:])))
-            else:   # nada oído: queda el reparto, después de la frase anterior
+            else:   # nada oído: queda el reparto, entre la frase anterior y la siguiente palabra oída
+                if ps:
+                    mudas.append(fr["texto"])
                 fr["ini"] = max(fr["ini"], prev_fin)
-                fr["fin"] = max(fr["fin"], fr["ini"])
+                fr["fin"] = max(fr["ini"], min(fr["fin"], sig) if sig is not None else fr["fin"])
             prev_fin = fr["fin"]
     # las palabras que whisper no oyó se reparten entre sus vecinas que sí
     for fr in tiempos:
@@ -187,7 +192,7 @@ def alinear(ruta, frases, tiempos, ventana=True, total=None):
             prev = p["ini"]
         if fr["palabras"]:
             fr["fin"] = round(max(fr["fin"], fr["palabras"][-1]["fin"]), 3)
-    return casadas, len(nuestras)
+    return casadas, len(nuestras), mudas
 
 
 def main():
@@ -213,11 +218,15 @@ def main():
     if not a.sin_whisper:
         respaldo = copy.deepcopy(tiempos)
         try:
-            casadas, n = alinear(ruta, frases, tiempos, ventana=not a.audio, total=total)
+            casadas, n, mudas = alinear(ruta, frases, tiempos, ventana=not a.audio, total=total)
             metodo = f"whisper ({casadas} de {n} palabras)"
             if a.audio and casadas < 0.6 * n:
                 raise SystemExit(f"La grabación no sigue el guion: solo coinciden {casadas} de {n} palabras. "
                                  "Pide que la lean otra vez o corrige las frases de plan.json. "
+                                 "voz.wav y tiempos.json no cambiaron.")
+            if a.audio and mudas:
+                raise SystemExit("No se oye en la grabación: " + " / ".join(f"«{t}»" for t in mudas) +
+                                 ". Quita esas frases de plan.json (o pide que las lean) y vuelve a correrlo. "
                                  "voz.wav y tiempos.json no cambiaron.")
         except SystemExit:
             if a.audio and os.path.exists(ruta):

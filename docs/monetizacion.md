@@ -137,9 +137,13 @@ Ver «Automatización» abajo. Lo que quedó hecho hoy en el repo y lo que falta
 - **Sin Shorts de la historia hasta el 25 de febrero**, aunque lleven aviso. Hoy el SKILL de `editar-clips` los permite con la pastilla de spoiler.
 - **El 3D queda como reserva** para las fiestas (24 a 26 y 31 de diciembre y 1 de enero), con la IA declarada. Cada render tarda unas 3.5 h: se hace uno por día en segundo plano del 16 al 22, o la reserva queda mixta (2 piezas 3D y clips grabados antes).
 - **TikTok en inglés se pospone** con `hasta` (`en-programa` y `en-numeros` hasta el 9 de enero; `u-tiktok-en` hasta el 3 de enero). Cambian también `REDES.lista`, `horarios`, `decision` y `etapas`, y `docs/estrategia-redes-paises-idiomas.md`.
-- **Los cortos de solo texto cambian por el explicativo del lunes.** De los 15 no se publicó ninguno.
+- **Los cortos de solo texto cambian por el explicativo del lunes.** De los 15 no se publicó ninguno. `pcortos` («Programar los 3 cortos», cada sábado) lleva `hasta` el día antes de que se quiten los cortos: si no, sigue saliendo sin nada que programar.
 - **Tablero sin trabajo fantasma:** a `clip` y `publica` no se les pone `hasta`, porque mueven el estado del clip. Solo cambian su título y su texto: «Revisar el clip que armó Claude» y «Aprobar el borrador en Metricool y marcar las redes». `publica` sale de miércoles a sábado: para el explicativo del lunes y el TikTok del domingo se agrega una tarea nueva, `aprueba`, solo para lunes y domingo, con `desde`. Las tareas que ya salieron y no aplican se cierran con «No aplica».
-- **Fiestas** (24 a 26 y 31 de diciembre a 2 de enero): no hay clip del día. Las tareas del clip diario (`toma`, `voz`, `clip` y `publica`) se cierran con «No aplica» el día que salen: el tablero solo crea las tareas hasta hoy, así que no se pueden cerrar antes. Así no disparan en falso la regla del 20%. La narración, el armado, la portada y «Escoger las tomas» del 25 y 26 de diciembre y del 1 y 2 de enero sí se hacen: son del #2 y del #3.
+- **Fiestas** (24 a 26 y 31 de diciembre a 2 de enero): no hay clip del día. Se cierran con «No aplica» el día que salen (el tablero solo crea las tareas hasta hoy, así que no se pueden cerrar antes):
+  - Las del clip diario: `reparte`, `toma`, `voz`, `clip`, `tiktok75` y `publica`.
+  - `cortos` del 25 de diciembre y del 1 de enero, y `pcortos` del 26 y del 2: las pruebas del #2 y del #3 se graban del 16 al 23 y el 28 y 29.
+  - `numeros` e `idea` de los jueves 24 y 31 pasan a la junta del miércoles 23 y 30; si no, «No aplica».
+  - Así no disparan en falso la regla del 20% (son unas 9 de 37 tareas por semana). La narración, el armado, la portada y «Escoger las tomas» del 25 y 26 de diciembre y del 1 y 2 de enero sí se hacen: son del #2 y del #3.
 - **Orden nuevo de recortes** (va en `REDES.reglas` y en el paso 2 del martes de `CLAUDE.md`): directos, guía y lista del sábado. El clip diario y el largo no se tocan. No se recorta algo que hace solo Claude, porque la regla del 20% mide tareas de personas.
 
 ### 10. Números cada lunes
@@ -159,14 +163,14 @@ Las metas de hoy en `REDES` (500 suscriptores y 600 h el 8 de enero) piden unas 
 
 - Abajo del mínimo, la junta cambia el tema y el gancho, no las horas humanas.
 - **Horas:** 400 h o más de largo público acumulado el 7 de marzo. Si no, se rehace el formato del domingo.
-- **4 de marzo:** con 500 suscriptores, se prepara el nivel de 500. De 300 a 499, sigue igual. Con menos de 300, se rehace el formato sin agregar horas.
+- **Junta del jueves 4 de marzo** (antes de la puerta final del 9): con 500 suscriptores, se prepara el nivel de 500. De 300 a 499, sigue igual. Con menos de 300, se rehace el formato sin agregar horas.
 
 ## Semana tipo (desde el 16 de diciembre)
 
 - **Lunes:** Claude lee los números a las 7:05. Fernando pega los 5 datos de Studio. A las 8 p. m., el explicativo de Claude con Kokoro (si lo aprueba la junta).
 - **Martes:** Claude sube el plan: pruebas con su lugar, guiones, `VIDEO_LARGO` con inglés y portugués, `LUGARES` y PDF. Fernando lo aprueba. No hay post.
 - **Miércoles:** tomas del día (la prueba 1: toma 1 y toma 2), antes de las 3:30 p. m. El agente edita el clip de 30 a 40 s con Kokoro y lo deja en borrador. Fernando lo aprueba. Sale a las 8 p. m.
-- **Jueves:** tomas del día (el explicativo). Fernando graba la voz del explicativo antes de la 1 p. m. Junta de 45 minutos. A las 8 p. m., el explicativo de 61 a 70 s.
+- **Jueves:** tomas del día (el explicativo). Fernando graba la voz del explicativo antes de las 10 a. m., como pide el tablero. Junta de 45 minutos. A las 8 p. m., el explicativo de 61 a 70 s.
 - **Viernes:** tomas del día (la prueba 2) y las 3 pruebas extra (`cortos`). El clip de 30 a 40 s sale a las 8 p. m.
 - **Sábado:** temprano, Claude escribe el guion final del largo con los veredictos. Toma de la lista. Fernando narra el largo y graba la voz de la lista. Se arma el largo (unas 4 h) y la portada (1 h). La lista sale a las 8 p. m.
 - **Domingo:** a la 1 p. m., Fernando sube «Lo comprobamos #N» en Studio, con capítulos, idiomas y «Video relacionado». A las 8 p. m., la versión de TikTok de más de 1 minuto, sacada del largo. Los 4 domingos de prueba, directo de 7 a 9 p. m.
@@ -184,26 +188,26 @@ Las metas de hoy en `REDES` (500 suscriptores y 600 h el 8 de enero) piden unas 
 - **Dom 20 dic:** «Lo comprobamos #1» a la 1 p. m. Directo 1. TikTok de más de 1 minuto a las 8 p. m.
 - **Lun 21 dic:** primer informe del lunes. Primer explicativo de Kokoro. Revisión de derechos de autor del #1.
 - **Mar 22 dic:** plan de la semana 4 (adelanta las fiestas).
-- **Mié 23 dic:** junta, en lugar del jueves 24. Se reparte quién cierra cada día de fiesta las tareas del clip diario con «No aplica».
+- **Mié 23 dic:** junta, en lugar del jueves 24. Se reparte quién cierra cada día de fiesta sus tareas con «No aplica» (palanca 9).
 - **Sáb 26 dic:** medición de «guiños» versión 2.
-- **Dom 27 dic:** #2 y directo 2. **Mié 30 dic:** junta. **Dom 3 ene:** #3 y directo 3.
+- **Dom 27 dic:** #2 y directo 2. **Mié 30 dic:** junta. **Dom 3 ene:** #3 y directo 3. Regla de los dos primeros directos (palanca 6).
 - **Lun 4 ene:** si van 10 posts seguidos aprobados sin cambios y el dueño lo aprueba por escrito, el agente programa solo.
 - **Jue 7 ene:** regla de duración del repo y regla de conversión. **Vie 8 ene:** primera puerta de metas.
 - **Dom 10 ene:** #4 y último directo de la prueba.
-- **Jue 14 ene:** decisión de los directos (regla del repo).
 - **Mié 13 ene:** primera guía de búsqueda, narrada (la escribe Claude el martes 5).
+- **Jue 14 ene:** decisión de los directos (regla del repo).
 - **Jue 21 ene:** regla de la voz.
 - **Lun 1 feb:** entra la regla de las 8,000 h. **Jue 4 feb:** revisión del canal como la haría YouTube: los 10 más vistos, los 10 más nuevos y el de más tiempo visto. Lo que no sea propio y narrado se oculta.
 - **Dom 7 feb:** segunda puerta. **Jue 25 feb:** reglas del largo; se decide si vuelve el 3D, si se levanta la pausa de Shorts de la historia y si se escribe a Take-Two.
-- **Dom 7 mar:** episodio #12. **Mar 9 mar:** puerta final y plan del siguiente trimestre.
+- **Jue 4 mar:** junta antes de la puerta final (nivel de 500). **Dom 7 mar:** episodio #12. **Mar 9 mar:** puerta final y plan del siguiente trimestre.
 
 ## Automatización: qué se cerró hoy y qué falta
 
 ### Hecho hoy en el repo (rama `claude/zen-allen-vkzy30`, falta pasarlo a `main`)
-- **`validar.py`** (`editar-clips/herramientas/`): revisa el post antes de programarlo. Aviso de spoiler al inicio (y obliga a decir si es de la historia cuando el texto dice «misión»), ninguna @cuenta ajena, IA declarada en las 4 redes con voz de IA (y no declarada con voz humana), 61 s o más los jueves y sábados del 12 de diciembre al 2 de enero, título de 100 letras o menos, de 3 a 5 hashtags, sin nombres de otras marcas, a las 8 p. m. según la fecha que de verdad manda a Metricool, un clip por día y modo borrador. Si falla, no se programa. Se probó con 44 casos.
-- **Marcas de usados** (carpeta «usados» dentro de «Editados»): un archivo chico por crudo, «crudo-<id> usado.txt» o «crudo-<id> saltar.txt». Es un archivo por crudo porque el conector de Drive no puede cambiar el contenido de un archivo. El agente y `limpiar-crudos.gs` leen los nombres. En la primera corrida el agente no edita nada: marca «usado» lo que ya tiene editado y «saltar» lo demás, para no volver a publicar la misma misión. «Saltar» nunca va a la papelera; «usado» sí.
-- **Lo ya publicado sale de la analítica de Metricool** (`getScheduledPosts` solo da lo que falta por salir). Cada corrida, aunque no haya crudos, marca en `/api/estado` las redes del clip de ayer que tienen prueba. TikTok sigue esperando a `DUENO_TIKTOK`.
-- **El día de publicación se escoge antes del guion**, porque de ese día depende la duración.
+- **`validar.py`** (`editar-clips/herramientas/`): revisa el post antes de programarlo. Aviso de spoiler al inicio (y obliga a decir si es de la historia cuando el texto dice «misión»), ninguna @cuenta ajena, IA declarada en las 4 redes con voz de IA (y no declarada con voz humana), 61 s o más los jueves y sábados del 12 de diciembre al 2 de enero, título de 100 letras o menos, de 3 a 5 hashtags, sin nombres de otras marcas, a las 8 p. m. según la fecha que de verdad manda a Metricool, un clip por día y modo borrador. Si falla, no se programa. Se manda a Metricool exactamente lo que revisó. Se probó con 53 casos.
+- **Marcas de usados** (carpeta «usados» dentro de «Editados»): un archivo chico por crudo, «crudo-<id> usado.txt» o «crudo-<id> saltar.txt». Es un archivo por crudo porque el conector de Drive no puede cambiar el contenido de un archivo. El agente y `limpiar-crudos.gs` leen los nombres. En la primera corrida el agente no edita nada: marca «usado» lo que ya tiene editado y «saltar» lo demás, para no volver a publicar la misma misión. Trabaja en «usados (preparando)» y la renombra al final, así una corrida cortada no deja crudos viejos sin marca. «Saltar» nunca va a la papelera; «usado» sí.
+- **Lo ya publicado sale de la analítica de Metricool** (`getScheduledPosts` solo da lo que falta por salir). Cada corrida, aunque no haya crudos, marca en `/api/estado` las redes del clip que salió ayer y tienen prueba. El editado lleva en su descripción `clip:<id>` y `sale:<fecha>`, porque cada corrida es una sesión nueva y no recuerda nada. TikTok sigue esperando a `DUENO_TIKTOK`.
+- **El día de publicación se escoge antes del guion**, porque de ese día depende la duración. De miércoles a sábado, el día es del clip del plan; lo demás que edite el agente sale lunes o martes a las 8 p. m. Los crudos de cortos y del largo no los edita: los reporta.
 - **Fuera el plan B que bajaba los crudos grandes en base64.** Si el enlace no sirve, se reporta.
 - **El clip sale del nombre del crudo**, con el id («d-2026-12-16 toma 1.mp4») o con el nombre que da el tablero («16 dic toma 1 Hugo»). La voz del equipo («16 dic voz», en «4 Voces e idiomas») reemplaza a Kokoro (`voz.py --audio`). Si la grabación no sigue el guion, `voz.py` para sin tocar la voz que ya había.
 - **Modo borrador** hasta 10 posts seguidos aprobados sin cambios y el sí escrito del dueño.
@@ -223,12 +227,12 @@ Las metas de hoy en `REDES` (500 suscriptores y 600 h el 8 de enero) piden unas 
 | 5 | Prueba de subida de unos 40 MB a «Editados» y prueba de `draft: true` | Fernando autoriza; Claude prueba | Miércoles 16 |
 | 6 | `CLAUDE_CLAVE` en Vercel y en el formulario seguro | Fernando | Viernes 18 |
 | 7 | Tarea programada de `editar-clips`, en modo borrador | Fernando la pide; Claude la crea | Viernes 18 |
-| 8 | Tareas de Claude en el entorno `gta6-equipo`: plan del martes, guion del viernes y números del lunes. Fernando confirma dónde viven las 3 viejas y apaga la duplicada de las 6:43. | Fernando aprueba; Claude crea | Viernes 18 |
+| 8 | Tareas de Claude en el entorno `gta6-equipo`: plan del martes, guion del sábado y números del lunes. Fernando confirma dónde viven las 3 viejas y apaga la duplicada de las 6:43. | Fernando aprueba; Claude crea | Viernes 18 |
 | 9 | Script de preparación del entorno (`instalar.sh` de `editar-clips` y `preparar-nube.sh` de `clip-3d`) | Claude propone; Fernando aprueba | Semana del 21 |
 | 10 | Modo largo de `editar-clips` (video horizontal del domingo). Es un experimento: el armado a mano sigue siendo la base al menos hasta el 31 de enero. | Claude | Del 21 al 31 de diciembre |
 | 11 | Quién marca TikTok en el tablero cuando lo publica Metricool. Con `DUENO_TIKTOK` vacío, cada clip del agente sale «Atrasado» al día siguiente hasta que alguien use «Yo la subí». Lo demás ya lo marca el agente (paso 0.2). | Dueño decide | Junta del 17 |
-| 13 | Quién copia la toma del día a «clips crudos» si el agente va a editar el clip del día: el tablero pide subirla a «1 Clips grabados». | Junta decide | Junta del 17 |
-| 12 | Borrar las ramas que ya no sirven: `great-meitner` y `affectionate-wright` (las superó `main`) y las que no tienen nada fuera de `main`. De `trusting-einstein` solo se rescata contenido. | Fernando aprueba | Martes 22 |
+| 12 | Quién copia la toma del día a «clips crudos» si el agente va a editar el clip del día: el tablero pide subirla a «1 Clips grabados». | Junta decide | Junta del 17 |
+| 13 | Borrar las ramas que ya no sirven: `great-meitner` y `affectionate-wright` (las superó `main`) y las que no tienen nada fuera de `main`. De `trusting-einstein` solo se rescata contenido. | Fernando aprueba | Martes 22 |
 
 ## Decisiones para la junta del jueves 17
 
@@ -244,6 +248,10 @@ Las metas de hoy en `REDES` (500 suscriptores y 600 h el 8 de enero) piden unas 
 10. Si lo de más de 1 minuto (jueves y sábado) sigue después del 2 de enero: se cambian juntos `regla61`, `validar.py`, el SKILL y `api/_plan.js` (palanca 4).
 11. Si el agente edita el clip del día: quién copia la toma a «clips crudos», y que el veredicto de cada prueba vaya en el nombre del archivo (palanca 2).
 12. Días largos con el agente: el mismo video de 61 a 70 s en las cuatro redes, sin el corte de 35 s (ya quedó así en el SKILL y en la tarea `tiktok75`; la junta lo confirma).
+13. El guion final del largo pasa al sábado a las 7:10, cuando ya están todos los veredictos (hoy el tablero dice viernes). Si se aprueba, cambian juntos la tarea `narracion` de `api/_plan.js`, los pasos de Fernando y la semana de `index.html`, y `CONTEXTO.md`.
+14. De 5 a 8 pruebas por episodio (palanca 2). Si se aprueba, cambian juntos `REDES.largo` (títulos con el número real o sin número fijo, partes con pruebas más largas para llegar a 8 minutos, portada) y `docs/estrategia-redes-paises-idiomas.md`.
+15. Las tomas, antes de las 3:30 p. m. los días que edita el agente (hoy el tablero dice 4 p. m.): así la corrida de las 3:41 p. m. deja el borrador con tiempo. Si se aprueba, cambia la hora de `toma` en `api/_plan.js` y en `docs/estrategia-redes-paises-idiomas.md`.
+16. Tablero (palanca 9): títulos nuevos de `clip` y `publica`, la tarea nueva `aprueba`, `cortos` como pruebas extra, `hasta` en `pcortos`, lo que se cierra en las fiestas y el orden nuevo de recortes en `REDES.reglas` y en `CLAUDE.md`.
 
 ## Riesgos
 
@@ -260,7 +268,7 @@ Las metas de hoy en `REDES` (500 suscriptores y 600 h el 8 de enero) piden unas 
 - No hay ningún número de «Empantanado» ni se sabe cuál es lo más visto en YouTube.
 - El plan real de Metricool y si los borradores cuentan contra el tope.
 - Qué hace `draft: true` en Metricool. El plan B es `autoPublish: false`, que avisa en la app para publicar a mano.
-- El límite de subida del conector de Drive: todo lo que subió pesa menos de 7 MB. Según un recordatorio del 12 de diciembre, «Empantanado» (unos 400 MB) se programó en Metricool con un enlace de descarga de Drive; no está comprobado.
+- El límite de subida del conector de Drive: todo lo que subió pesa menos de 7 MB. Según un recordatorio del 11 de diciembre (hora de México), «Empantanado» (unos 400 MB) se programó en Metricool con un enlace de descarga de Drive; no está comprobado.
 - Qué métrica de Metricool confirma que un Short de YouTube ya salió.
 - Qué da Apps Script al leer los nombres de la carpeta «usados» con la cuenta del dueño: se probó con una simulación, no en Drive.
 - Si TikTok deja editar el texto de un video ya publicado.

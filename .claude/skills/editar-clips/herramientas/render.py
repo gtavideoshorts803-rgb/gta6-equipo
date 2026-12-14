@@ -393,6 +393,10 @@ def armar_tramos(plan, fuentes, total):
         z = tr.get("zoom", [1.0, 1.05])
         if isinstance(z, (int, float)):
             z = [1.0, float(z)]
+        elif len(z) == 1:
+            z = [1.0, float(z[0])]
+        if len(z) != 2 or min(float(z[0]), float(z[1])) < 1:
+            raise SystemExit(f"Tramo {len(tramos) + 1}: zoom va de 1 en adelante (1 es sin zoom), como [1.0, 1.08].")
         tramos.append({"f": k, "s": s, "e": e, "v": v, "ini": t, "d": (e - s) / v, "cw": cw, "ch": ch, "cx": cx,
                        "cy": cy, "z0": float(z[0]), "z1": float(z[1]),
                        "fx": float(tr.get("zoom_x", 0.5)), "fy": float(tr.get("zoom_y", 0.5)),

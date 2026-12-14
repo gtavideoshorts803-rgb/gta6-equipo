@@ -8,7 +8,8 @@ post.json lleva hasta tres partes:
 - "post": el `info` que se le va a mandar a createScheduledPost (text, providers, publicationDate,
   draft, autoPublish, instagramData, tiktokData, youtubeData, facebookData…). La fecha y la hora
   que cuentan son las de post.publicationDate (dateTime y timezone): es lo que programa Metricool.
-- "date": el `date` de createScheduledPost (AAAA-MM-DDTHH:MM:SS-06:00). Si viene, debe decir lo mismo.
+- "date": el `date` de createScheduledPost (AAAA-MM-DDTHH:MM:SS-06:00). Es obligatorio y debe decir lo mismo.
+Se manda exactamente lo que se validó: info = el JSON de "post" y date = "date".
 - "meta": lo que el post no dice solo.
     fecha, hora   opcionales: si vienen, deben ser iguales a las de publicationDate.
     duracion_s    duración del video final, en segundos.
@@ -45,8 +46,9 @@ DUDA = [r"misi(on|ones)(?!\s+secundarias?)", r"capitulos?"]
 NO_HISTORIA = [r"entre\s+mision\s+y\s+mision"]
 # Material de otras cuentas: nunca, aunque lleve crédito. Cualquier @cuenta cuenta como crédito,
 # salvo las de meta.menciones_ok.
-MENCION = r"(?<![\w.@])@([a-z0-9_.]{2,30})"
-AJENO = [r"cortesia\s+de", r"\bvia\s*:", r"creditos?\s+(a|al|para)\s", r"\bcr\s*:"]
+MENCION = r"(?<![\w.@])@([a-z0-9_.-]{2,30})"
+AJENO = [r"cortesia\s+de", r"\bvia\s*:", r"imagen(es)?\s+via\b", r"(^|[.!?\n]\s*)creditos?\s*:",
+         r"creditos?\s+(a|al|para)\s", r"\bcr\s*:"]
 # Personajes y marcas de otros (regla del dueño: nada de otras marcas en los títulos).
 MARCAS = ["hulk", "marvel", "mario", "pennywise", "tortugas ninja", "spider-man", "spiderman", "batman",
           "superman", "pokemon", "disney", "minecraft", "fortnite", "free fire", "roblox"]
@@ -80,7 +82,7 @@ def revisar(d):
     historia = [m.group(0) for r in HISTORIA for m in [re.search(rf"(?<!\w){r}(?!\w)", todo)] if m]
     duda = [m.group(0) for r in DUDA for m in [re.search(rf"(?<!\w){r}(?!\w)", sin_excepciones)] if m]
     spoiler = meta.get("spoiler")
-    if spoiler not in (True, False, None):
+    if spoiler is not None and not isinstance(spoiler, bool):
         errores.append("meta.spoiler va en true o false.")
     if duda and spoiler is None and not historia:
         errores.append(f"El texto dice «{', '.join(duda)}»: pon meta.spoiler en true (es de la historia) o en false (no lo es).")
@@ -94,7 +96,7 @@ def revisar(d):
     # 2. Nada de otras cuentas.
     permitidas = {plano(str(x)).lstrip("@") for x in meta.get("menciones_ok") or []}
     for cuenta in sorted(set(re.findall(MENCION, todo))):
-        if cuenta.rstrip(".") not in permitidas:
+        if cuenta.rstrip(".-") not in permitidas:
             errores.append(f"Nombra a @{cuenta}: parece material o crédito de otra cuenta. Solo tomas propias, "
                            "aunque lleven crédito (si es la cuenta del canal, ponla en meta.menciones_ok).")
     for r in AJENO:
@@ -115,9 +117,11 @@ def revisar(d):
                 yt.get("isAiGeneratedContent")]
     if not voz:
         errores.append("Falta meta.voz: «kokoro», «humana» o «juego».")
-    elif voz in ("humana", "juego") and not meta.get("ia_visual"):
-        if any(b is True for b in banderas) or IA_TEXTO in tp:
-            errores.append("La voz no es de IA, pero el post declara IA: quita las casillas y «Voz generada con IA» "
+    elif voz in ("humana", "juego"):
+        if IA_TEXTO in tp:
+            errores.append("La voz no es de IA, pero el texto dice «Voz generada con IA»: quítalo.")
+        if not meta.get("ia_visual") and any(b is True for b in banderas):
+            errores.append("La voz no es de IA, pero el post marca las casillas de IA: quítalas "
                            "(si una imagen la hizo una IA, pon meta.ia_visual: true).")
     if voz and (voz not in ("humana", "juego") or meta.get("ia_visual")):
         if "instagram" in redes and (post.get("instagramData") or {}).get("isAiGenerated") is not True:
@@ -144,7 +148,9 @@ def revisar(d):
     if isinstance(pd, dict) and pd.get("timezone") != ZONA:
         errores.append(f"post.publicationDate.timezone es «{pd.get('timezone')}»: va «{ZONA}», la zona de la marca.")
     fuera = d.get("date")
-    if fuera is not None and dt:
+    if fuera is None:
+        errores.append("Falta \"date\" (el date de createScheduledPost, AAAA-MM-DDTHH:MM:SS-06:00).")
+    elif dt:
         fuera = str(fuera)
         if fuera[:16] != dt[:16] or not fuera.endswith(DESFASE):
             errores.append(f"El date de createScheduledPost («{fuera}») no es el mismo que publicationDate ({dt[:16]}{DESFASE}).")

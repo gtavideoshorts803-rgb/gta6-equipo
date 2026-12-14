@@ -26,6 +26,7 @@ Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en 
   - Mac: `bash .claude/skills/clip-3d/kit/diorama-animal/instalar/instalar.sh`
   - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File .claude\skills\clip-3d\kit\diorama-animal\instalar\instalar.ps1`
 - Después lee completo `$KIT/SKILL.md`. Sus reglas son obligatorias y mandan sobre tus gustos por defecto. Donde diga «animal», entiende «personaje de GTA 6» (persona, NPC o animal), como dice esta skill.
+- Salvo la voz: ahí manda el PASO 2. No hagas la pregunta del kit sobre la voz con IA de ElevenLabs. Corre `$PY $KIT/instalar/voz_ia.py --sin-ia` y usa Kokoro con `voz_propia.py` (nota 6 de abajo).
 
 ### Notas de la nube (probado el 11 y el 13 de diciembre de 2026)
 1. blender.org está bloqueado en la nube: por eso se usa `bpy` desde PyPI y el `blender` falso.
