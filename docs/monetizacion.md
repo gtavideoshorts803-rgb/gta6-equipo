@@ -242,7 +242,7 @@ Las metas de hoy en `REDES` (500 suscriptores y 600 h el 8 de enero) piden unas 
 2. `DUENO_TIKTOK`: que sea quien maneja Metricool.
 3. Sin Shorts de la historia hasta el 25 de febrero.
 4. Voz: Fernando en el largo y en lo de más de 1 minuto; Kokoro en los clips cortos y el explicativo del lunes. Regla el 21 de enero.
-5. Recortes: TikTok en inglés pospuesto, cortos de solo texto por el explicativo del lunes y el 3D solo como reserva. Si se aprueba el explicativo, `validar.py` acepta `meta.clip` = `"explicativo"` solo en lunes (hoy lo para), y cambian juntos `REDES.horarios`, `docs/estrategia-redes-paises-idiomas.md`, los pasos 0.2, 0.3, 3.6, 6.5 y 8.2 del SKILL de `editar-clips`, `validar.py` y `docs/publicar-en-redes.md`.
+5. Recortes: TikTok en inglés pospuesto, cortos de solo texto por el explicativo del lunes y el 3D solo como reserva. Si se aprueba el explicativo, `validar.py` acepta `meta.clip` = `"explicativo"` solo en lunes (hoy lo para), y cambian juntos `REDES.horarios`, `docs/estrategia-redes-paises-idiomas.md`, los pasos 0.2, 0.3, 3.6, 6.3 y 8.2 del SKILL de `editar-clips`, `validar.py` y `docs/publicar-en-redes.md`.
 6. Metas como puertas.
 7. Plan de Metricool.
 8. «Nunca imágenes ni clips de otros creadores, aunque lleven crédito» pasa a `REDES.regla`.
@@ -254,7 +254,7 @@ Las metas de hoy en `REDES` (500 suscriptores y 600 h el 8 de enero) piden unas 
 14. De 5 a 8 pruebas por episodio (palanca 2). Si se aprueba, cambian juntos `REDES.largo` (títulos con el número real o sin número fijo, partes con pruebas más largas para llegar a 8 minutos, portada) y `docs/estrategia-redes-paises-idiomas.md`.
 15. Las tomas, antes de las 3:30 p. m. los días que edita el agente (hoy el tablero dice 4 p. m.): así la corrida de las 3:41 p. m. deja el borrador con tiempo. Si se aprueba, cambia la hora de `toma` en `api/_plan.js`, en `index.html` (`PARTES`, los pasos de grabar y el flujo del día), en `CONTEXTO.md` y en `docs/estrategia-redes-paises-idiomas.md`.
 16. Tablero (palanca 9): títulos nuevos de `clip` y `publica`, la tarea nueva `aprueba`, `cortos` como pruebas extra, `hasta` en `pcortos`, lo que se cierra en las fiestas y el orden nuevo de recortes en `REDES.reglas` y en `CLAUDE.md`.
-17. Lo que el agente edite fuera del clip del día (un `d-` atrasado, una reserva, una misión) sale el martes a las 8 p. m.; el lunes queda para el explicativo. Si se aprueba, cambian juntos `REDES.horarios`, `docs/estrategia-redes-paises-idiomas.md`, los pasos 0.2, 0.3, 3.6, 6.5 y 8.2 del SKILL de `editar-clips`, `validar.py` y `docs/publicar-en-redes.md`. Mientras, no se programa: queda en «Editados» y se reporta.
+17. Lo que el agente edite fuera del clip del día (un `d-` atrasado, una reserva, una misión) sale el martes a las 8 p. m.; el lunes queda para el explicativo. Si se aprueba, cambian juntos `REDES.horarios`, `docs/estrategia-redes-paises-idiomas.md`, los pasos 0.2, 0.3, 3.6, 6.3 y 8.2 del SKILL de `editar-clips`, `validar.py` y `docs/publicar-en-redes.md`. Mientras, no se programa: queda en «Editados» y se reporta.
 
 ## Riesgos
 
