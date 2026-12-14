@@ -70,5 +70,10 @@ Primero lee `.claude/skills/blender-core/SKILL.md`. Es la entrada a las 32 habil
 - `herramientas/preparar-nube.sh`: prepara la nube (paso 1).
 - `herramientas/blender-nube.sh` y `herramientas/blender_bpy.py`: el `blender` falso de la nube. Imita `blender -b [archivo.blend] --python-expr … -P script.py -- opciones`, que es lo que usa `run_in_blender.py`.
 
+## Ejemplo
+- `ejemplos/millonarios-miami/`: el primer video (14 de diciembre de 2026). `lineas.py` (guion), `voz.py` (voz y tiempo de cada frase en `tiempos.json`), `maqueta.py` (las 7 tomas: la maqueta de Miami, pilas de monedas y números en 3D), `armar.py` (acercamiento por toma y voz) y `descripcion.md` (fuentes). Orden: voz → maqueta → `scene_mood` → `render_batch` → armar.
+- Lo que se aprendió: la cámara va del lado del mar, con las torres atrás, para que no tapen; los números caben en vertical si las pilas están a ±0.85; una mesa grande abajo tapa la franja negra del horizonte. Render final: de 45 a 85 s por toma a 1080×1920 con 32 muestras.
+- Voz: recorta el silencio con margen (umbral 0.004 y 0.1 s antes) o se come la primera sílaba. Kokoro a veces se come un «En» al inicio de frase: si el transcriptor no lo oye, cambia la frase. La sonoridad se ajusta en dos pasadas sobre la voz; con pico de −1.5 dBTP queda cerca de −15 LUFS.
+
 ## Reglas aprendidas
 (Vacío por ahora. Cada corrección del equipo se agrega aquí, con fecha.)
