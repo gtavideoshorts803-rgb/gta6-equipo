@@ -499,3 +499,20 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Se quitó de este archivo el id de la carpeta «Canal GTA 6». Sigue en el historial de git, y el repo es público: Fernando revisa que esa carpeta no esté compartida con «cualquiera que tenga el enlace».
 
 **Pendiente del dueño (lo urgente):** pasar a borrador los 2 posts del 14; avisos de spoiler y ocultar HULK; ver el plan de Metricool; activar los directos y dar permisos en Studio; `CLAUDE_CLAVE`; decidir la tarea programada del agente; y en la junta del 17, el titular del cobro, `DUENO_TIKTOK` y las reglas nuevas. La lista completa, con fechas, está en `docs/monetizacion.md`.
+
+### 14 de diciembre de 2026: segunda investigación del plan para cobrar y formato de investigación
+
+**Qué pidió el dueño:** un formato para que cada quien del equipo haga su propia investigación con la estrategia del canal; una segunda investigación del plan para cobrar, hecha aparte de la primera; y, por cada red, todo lo que hace falta para llegar a cobrar.
+
+**Dónde quedó:** en `docs/investigacion/`.
+- `segunda-investigacion-2026-12-14.md`: 4 agentes que no vieron las conclusiones de la primera (requisitos por red, crítica, ruta alterna y formato), un juez y un verificador que abrió 25 páginas oficiales. Trae una tabla por red (YouTube, TikTok, Instagram y Facebook) con el requisito, dónde estamos, cuánto falta, los pasos y papeles, la fuente y la confianza.
+- `formato.md`: la ficha de una pregunta, 15 reglas, el texto para pegarle a Claude y 3 temas por persona. Las fichas van en `docs/investigacion/AAAA-MM-DD-tema.md`.
+
+**Lo más importante que encontró (todo es propuesta para la junta del 17):**
+- El nivel de 500 de YouTube pide 500 suscriptores **y además** 3,000 horas de largo o 3 millones de vistas de Shorts. La puerta del 4 de marzo, este archivo (las líneas de metas de YouTube) y `REDES.porRed` lo cuentan incompleto. 400 horas en marzo no abren nada.
+- Un Short de más de 1 minuto con cualquier reclamo de Content ID se bloquea en todo el mundo (ayuda 15424877). Hay que revisar la decisión 12 para YouTube.
+- La puerta de TikTok de 70 seguidores al 8 de enero pide 3 veces el ritmo de hoy, no 2.
+- Lo primero que puede pagar: regalos de Instagram (500 seguidores, México incluido) y estrellas de Facebook (500 seguidores durante 30 días; México, sin confirmar en una página actual).
+- Mínimos de pago: AdSense 1,200 pesos o 100 dólares; TikTok 50 dólares, el día 15 de cada mes.
+- Rockstar solo tolera el uso no comercial y ocasional. Shopping, TikTok Shop, afiliados y patrocinios con tomas del juego quedan fuera. Escribir a Take-Two, solo con asesoría.
+- Fernando es el único que hace voz, subida, aprobación y números: hay que repartir permisos.
