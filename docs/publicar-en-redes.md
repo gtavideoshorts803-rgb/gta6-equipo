@@ -4,12 +4,13 @@
 
 Vale para lo que programa el agente `editar-clips`, para el 3D y para lo que sube el equipo a mano. `validar.py` (en `.claude/skills/editar-clips/herramientas/`) revisa casi todo.
 
-- Una sola publicación para las cuatro redes, a las 8 p. m. Un post al día como máximo. El video largo, el domingo a la 1 p. m., en YouTube Studio.
+- El clip del día: una sola publicación para las cuatro redes, a las 8 p. m., y un clip por día como máximo. Los 3 cortos de la semana siguen a las 2 p. m. (`REDES`) hasta que la junta del 17 decida otra cosa (`docs/monetizacion.md`). El video largo, el domingo a la 1 p. m., en YouTube Studio.
+- Jueves y sábado, del 12 de diciembre al 2 de enero: si el clip lo armó el agente, sale el mismo video de 61 a 70 s en las cuatro redes. Si se edita a mano, la tarea «Versión de TikTok de 61 a 75 segundos» saca los dos cortes (35 s y 61 a 75 s).
 - Si es de la historia: el texto y el título empiezan con «AVISO DE SPOILER: <misión o tema>».
 - Solo tomas del equipo. Nunca imágenes ni clips de otras cuentas, aunque lleven crédito.
 - Voz de IA (Kokoro): se declara en Instagram, TikTok y YouTube con su casilla, y en Facebook en el texto («Voz generada con IA»).
 - Nada de nombres de otras marcas en el título. De 3 a 5 hashtags. Título de YouTube de 100 letras o menos.
-- Lo de más de 1 minuto dura 61 s o más: 60 justos no cuentan para TikTok.
+- Lo de más de 1 minuto dura 61 s o más: 60 justos no cuentan para TikTok. El guion del agente va de 61 a 70 s.
 - Modo borrador: nada sale solo hasta que el dueño lo apruebe.
 - **Metricool cuenta cada red como una publicación.** El plan gratis da 20 al mes: no alcanza para ningún ritmo del plan. Starter cuesta 20 dólares al mes en pago anual o 25 en pago mensual, sin IVA, con publicación ilimitada (con uso justo) (metricool.com/pricing, visto el 14 de diciembre de 2026).
 

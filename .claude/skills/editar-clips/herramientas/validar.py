@@ -4,18 +4,23 @@
 Uso: validar.py <post.json>
 Sale con 0 si todo está bien y con 1 si hay algún error. Los avisos no detienen.
 
-post.json lleva dos partes:
-- "post": lo mismo que se le va a mandar a createScheduledPost (text, providers, publicationDate,
-  draft, autoPublish, instagramData, tiktokData, youtubeData, facebookData…).
+post.json lleva hasta tres partes:
+- "post": el `info` que se le va a mandar a createScheduledPost (text, providers, publicationDate,
+  draft, autoPublish, instagramData, tiktokData, youtubeData, facebookData…). La fecha y la hora
+  que cuentan son las de post.publicationDate (dateTime y timezone): es lo que programa Metricool.
+- "date": el `date` de createScheduledPost (AAAA-MM-DDTHH:MM:SS-06:00). Si viene, debe decir lo mismo.
 - "meta": lo que el post no dice solo.
-    fecha         "AAAA-MM-DD", día de publicación (hora de Ciudad de México).
-    hora          "HH:MM".
+    fecha, hora   opcionales: si vienen, deben ser iguales a las de publicationDate.
     duracion_s    duración del video final, en segundos.
     voz           "kokoro" (o cualquier voz de IA), "humana" o "juego" (solo el audio del juego).
-    spoiler       true si muestra la historia (misiones, cinemáticas, personajes de la historia).
+    spoiler       true si muestra la historia, false si no. Es obligatorio cuando el texto dice
+                  «misión» o «capítulo»: así alguien decide si es de la historia.
+    ia_visual     true solo si alguna imagen del video la hizo una IA (con voz humana, así sí se declara).
+    menciones_ok  lista de cuentas (@…) que sí se pueden nombrar (por ejemplo, la del propio canal).
     modo          "borrador" (por omisión) o "solo": "solo" solo cuando el dueño lo aprobó por escrito.
-    ya_programados  lista de fechas ("AAAA-MM-DD…") de lo que ya está programado o publicado
-                  en la marca (de getScheduledPosts), para que salga un post por día.
+    ya_programados  lo que ya está programado en la marca (getScheduledPosts: solo da lo que todavía
+                  no sale). Cada uno puede ser texto ("AAAA-MM-DDTHH:MM…") o el publicationDate
+                  ({dateTime, timezone}) o el post entero. Va un clip por día, a las 8 p. m.
 
 Las reglas salen de CLAUDE.md, CONTEXTO.md y docs/monetizacion.md (14 de diciembre de 2026).
 """
@@ -24,17 +29,24 @@ from datetime import date
 
 AVISO = "AVISO DE SPOILER"
 HORA = "20:00"
+ZONA = "America/Mexico_City"
+DESFASE = "-06:00"   # Ciudad de México no tiene horario de verano desde 2022
 # Del 12 de diciembre al 2 de enero, jueves y sábado: versión de más de 1 minuto (TikTok paga desde 61 s).
 LARGO_DESDE, LARGO_HASTA, LARGO_DIAS = "2026-12-12", "2027-01-02", (3, 5)   # date.weekday(): jueves 3, sábado 5
-LARGO_MIN, LARGO_MAX = 61, 75
+LARGO_MIN, LARGO_MAX = 61, 70   # el guion del agente; el corte de 61 a 75 de la tarea tiktok75 es otra cosa
 CORTO_MIN, CORTO_MAX = 30, 40
 
-# Palabras que dicen que el video es de la historia: piden el aviso al inicio.
-HISTORIA = ["mision", "empantanado", "cinematica", "lori", "brian", "trama", "historia principal",
-            "capitulo", "final del juego", "jefe final"]
-# Material de otras cuentas: nunca, aunque lleve crédito.
-AJENO = [r"v[ií]a\s*@", r"im[aá]genes?\s+(de|v[ií]a)\b", r"cr[eé]ditos?\s*(a|:)", r"cortes[ií]a\s+de",
-         r"clip\s+de\s*@", r"video\s+de\s*@", r"fuente\s*:\s*@", r"\bcr\s*:\s*@"]
+# Sobre el texto sin acentos y en minúsculas.
+# Dicen que el video es de la historia: piden el aviso al inicio.
+HISTORIA = [r"misi(on|ones)\s+(de\s+la\s+historia|principal(es)?)", r"historia\s+principal", r"cinematicas?",
+            r"empantanado", r"lori", r"brian", r"trama", r"final\s+del\s+juego", r"jefe\s+final"]
+# Pueden ser de la historia o no: piden que meta.spoiler lo diga (true o false).
+DUDA = [r"misi(on|ones)(?!\s+secundarias?)", r"capitulos?"]
+NO_HISTORIA = [r"entre\s+mision\s+y\s+mision"]
+# Material de otras cuentas: nunca, aunque lleve crédito. Cualquier @cuenta cuenta como crédito,
+# salvo las de meta.menciones_ok.
+MENCION = r"(?<![\w.@])@([a-z0-9_.]{2,30})"
+AJENO = [r"cortesia\s+de", r"\bvia\s*:", r"creditos?\s+(a|al|para)\s", r"\bcr\s*:"]
 # Personajes y marcas de otros (regla del dueño: nada de otras marcas en los títulos).
 MARCAS = ["hulk", "marvel", "mario", "pennywise", "tortugas ninja", "spider-man", "spiderman", "batman",
           "superman", "pokemon", "disney", "minecraft", "fortnite", "free fire", "roblox"]
@@ -61,17 +73,32 @@ def revisar(d):
         errores.append("El texto está vacío.")
 
     # 1. Spoiler: si es de la historia, el aviso va al inicio del texto y del título.
-    historia = [w for w in HISTORIA if re.search(rf"(?<!\w){re.escape(w)}(?!\w)", tp + " " + tit)]
-    if meta.get("spoiler") or historia:
+    todo = tp + " " + tit
+    sin_excepciones = todo
+    for r in NO_HISTORIA:
+        sin_excepciones = re.sub(r, " ", sin_excepciones)
+    historia = [m.group(0) for r in HISTORIA for m in [re.search(rf"(?<!\w){r}(?!\w)", todo)] if m]
+    duda = [m.group(0) for r in DUDA for m in [re.search(rf"(?<!\w){r}(?!\w)", sin_excepciones)] if m]
+    spoiler = meta.get("spoiler")
+    if spoiler not in (True, False, None):
+        errores.append("meta.spoiler va en true o false.")
+    if duda and spoiler is None and not historia:
+        errores.append(f"El texto dice «{', '.join(duda)}»: pon meta.spoiler en true (es de la historia) o en false (no lo es).")
+    if spoiler is True or historia:
         if not texto.lstrip().upper().startswith(AVISO):
-            motivo = "es de la historia" if meta.get("spoiler") else f"menciona: {', '.join(historia)}"
+            motivo = "es de la historia" if spoiler is True else f"menciona: {', '.join(historia)}"
             errores.append(f"El texto no empieza con «{AVISO}» y {motivo}. Si no es de la historia, quita esas palabras.")
         if "youtube" in redes and not titulo.lstrip().upper().startswith(AVISO):
             errores.append(f"El título de YouTube no empieza con «{AVISO}».")
 
     # 2. Nada de otras cuentas.
+    permitidas = {plano(str(x)).lstrip("@") for x in meta.get("menciones_ok") or []}
+    for cuenta in sorted(set(re.findall(MENCION, todo))):
+        if cuenta.rstrip(".") not in permitidas:
+            errores.append(f"Nombra a @{cuenta}: parece material o crédito de otra cuenta. Solo tomas propias, "
+                           "aunque lleven crédito (si es la cuenta del canal, ponla en meta.menciones_ok).")
     for r in AJENO:
-        m = re.search(r, texto + " " + titulo, re.I)
+        m = re.search(r, todo)
         if m:
             errores.append(f"Parece material de otra cuenta («{m.group(0)}»). Solo tomas propias, aunque lleven crédito.")
 
@@ -84,24 +111,49 @@ def revisar(d):
 
     # 4. IA declarada en las cuatro redes cuando la voz es de IA.
     voz = plano(meta.get("voz") or "")
+    banderas = [(post.get("instagramData") or {}).get("isAiGenerated"), (post.get("tiktokData") or {}).get("isAigc"),
+                yt.get("isAiGeneratedContent")]
     if not voz:
         errores.append("Falta meta.voz: «kokoro», «humana» o «juego».")
-    elif voz not in ("humana", "juego"):
+    elif voz in ("humana", "juego") and not meta.get("ia_visual"):
+        if any(b is True for b in banderas) or IA_TEXTO in tp:
+            errores.append("La voz no es de IA, pero el post declara IA: quita las casillas y «Voz generada con IA» "
+                           "(si una imagen la hizo una IA, pon meta.ia_visual: true).")
+    if voz and (voz not in ("humana", "juego") or meta.get("ia_visual")):
         if "instagram" in redes and (post.get("instagramData") or {}).get("isAiGenerated") is not True:
             errores.append("Instagram: falta isAiGenerated: true.")
         if "tiktok" in redes and (post.get("tiktokData") or {}).get("isAigc") is not True:
             errores.append("TikTok: falta isAigc: true.")
         if "youtube" in redes and yt.get("isAiGeneratedContent") is not True:
             errores.append("YouTube: falta isAiGeneratedContent: true.")
-        if IA_TEXTO not in tp:
+        if voz not in ("humana", "juego") and IA_TEXTO not in tp:
             errores.append("El texto no dice «Voz generada con IA» (Facebook no tiene casilla; va en el texto).")
 
-    # 5. Duración según el día.
-    try:
-        f = date.fromisoformat(str(meta.get("fecha"))[:10])
-    except ValueError:
-        f = None
-        errores.append("Falta meta.fecha (AAAA-MM-DD).")
+    # 5. Fecha y hora: las que de verdad programa Metricool (publicationDate), en la zona de la marca.
+    pd = post.get("publicationDate") or {}
+    dt = str(pd.get("dateTime") or "") if isinstance(pd, dict) else ""
+    f, hora = None, ""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?", dt):
+        errores.append("Falta post.publicationDate.dateTime (AAAA-MM-DDTHH:MM:SS).")
+    else:
+        try:
+            f = date.fromisoformat(dt[:10])
+        except ValueError:
+            errores.append(f"La fecha «{dt[:10]}» no existe.")
+        hora = dt[11:16]
+    if isinstance(pd, dict) and pd.get("timezone") != ZONA:
+        errores.append(f"post.publicationDate.timezone es «{pd.get('timezone')}»: va «{ZONA}», la zona de la marca.")
+    fuera = d.get("date")
+    if fuera is not None and dt:
+        fuera = str(fuera)
+        if fuera[:16] != dt[:16] or not fuera.endswith(DESFASE):
+            errores.append(f"El date de createScheduledPost («{fuera}») no es el mismo que publicationDate ({dt[:16]}{DESFASE}).")
+    if meta.get("fecha") and f and str(meta["fecha"])[:10] != f.isoformat():
+        errores.append(f"meta.fecha ({meta['fecha']}) y publicationDate ({f.isoformat()}) no coinciden.")
+    if meta.get("hora") and hora and meta["hora"] != hora:
+        errores.append(f"meta.hora ({meta['hora']}) y publicationDate ({hora}) no coinciden.")
+
+    # 6. Duración según el día.
     dur = meta.get("duracion_s")
     if not isinstance(dur, (int, float)):
         errores.append("Falta meta.duracion_s.")
@@ -114,13 +166,25 @@ def revisar(d):
         elif not largo and not CORTO_MIN - 2 <= dur <= CORTO_MAX + 5:
             avisos.append(f"Dura {dur:.1f} s: el plan pide de {CORTO_MIN} a {CORTO_MAX} este día.")
 
-    # 6. Hora y un post por día.
-    if (meta.get("hora") or "") != HORA:
-        errores.append(f"La hora es «{meta.get('hora')}»: los clips salen a las {HORA} (8 p. m.).")
-    if f and any(str(x)[:10] == f.isoformat() for x in meta.get("ya_programados") or []):
-        errores.append(f"Ya hay otro post el {f.isoformat()}: va un post por día como máximo.")
+    # 7. Hora y un clip por día (los cortos de las 2 p. m. no cuentan: son otra cosa).
+    if hora and hora != HORA:
+        errores.append(f"La hora es «{hora}»: los clips salen a las {HORA} (8 p. m.).")
+    if f:
+        for x in meta.get("ya_programados") or []:
+            if isinstance(x, dict):
+                x = (x.get("publicationDate") or {}).get("dateTime") if isinstance(x.get("publicationDate"), dict) \
+                    else x.get("dateTime")
+            if not isinstance(x, str) or not re.match(r"\d{4}-\d{2}-\d{2}", x):
+                errores.append(f"No se entiende un elemento de meta.ya_programados ({x!r}): va su dateTime.")
+                continue
+            if x[:10] == f.isoformat():
+                h = x[11:16]
+                if not h or h == HORA:
+                    errores.append(f"Ya hay otro clip el {f.isoformat()} a las {HORA}: va uno por día.")
+                else:
+                    avisos.append(f"Ese día ya sale otra cosa a las {h} (¿los cortos?). No cuenta como clip.")
 
-    # 7. Título y hashtags.
+    # 8. Título y hashtags.
     if "youtube" in redes:
         if not titulo.strip():
             errores.append("Falta el título de YouTube.")
@@ -130,14 +194,14 @@ def revisar(d):
     if not 3 <= n <= 5:
         errores.append(f"Lleva {n} hashtags: van de 3 a 5.")
 
-    # 8. Modo borrador: nada sale solo hasta que el dueño lo apruebe.
+    # 9. Modo borrador: nada sale solo hasta que el dueño lo apruebe.
     modo = plano(meta.get("modo") or "borrador")
     if modo == "borrador" and not (post.get("draft") is True or post.get("autoPublish") is False):
         errores.append("Modo borrador: manda draft: true (o autoPublish: false) para que el dueño lo apruebe.")
     elif modo not in ("borrador", "solo"):
         errores.append("meta.modo es «borrador» o «solo».")
 
-    # 9. TikTok sin música agregada (regla del canal).
+    # 10. TikTok sin música agregada (regla del canal).
     if "tiktok" in redes and (post.get("tiktokData") or {}).get("autoAddMusic") is not False:
         errores.append("TikTok: falta autoAddMusic: false (sin música).")
     return errores, avisos

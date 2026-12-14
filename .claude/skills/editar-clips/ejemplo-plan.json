@@ -30,9 +30,10 @@
   "color_clave": "amarillo",
   "audio_juego": 0.12,
   "recorte_abajo": 0.15,
+  "crf": 22,
   "publicacion": {
-    "texto": "Aviso: spoiler de la misión. Así se pasa sin perder a nadie. ¿Tú cómo la pasaste? #GTA6 #GTAVI #GTA6Mexico",
-    "titulo_youtube": "GTA 6: así se pasa esta misión sin perder a nadie",
+    "texto": "AVISO DE SPOILER: Nombre de la misión. Así se pasa sin perder a nadie. ¿Tú cómo la pasaste? Voz generada con IA. #GTA6 #GTAVI #GTA6Mexico",
+    "titulo_youtube": "AVISO DE SPOILER: Nombre de la misión | así se pasa en GTA 6",
     "etiquetas_youtube": ["GTA 6", "GTA VI", "misión", "guía"]
   }
 }

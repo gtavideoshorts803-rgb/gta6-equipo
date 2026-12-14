@@ -12,7 +12,7 @@ Cómo pedirlo: «hazme un reel de estilo 3d sobre [tema]».
 Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en el formato «Clip 3D».
 
 ## Cómo quiero que trabajes
-- Una vez que empieces, no me preguntes nada más ni me pidas confirmar o elegir nada (lo único es la voz, en el PASO 2): toma tú todas las decisiones y sigue hasta terminar.
+- Una vez que empieces, no me preguntes nada ni me pidas confirmar o elegir nada (tampoco la voz: PASO 2): toma tú todas las decisiones y sigue hasta terminar.
 - Hazlo todo tú: instala, configura y decide sin preguntarme nada técnico. Nunca me pidas que instale programas, copie carpetas, edite archivos ni escriba comandos.
 - Contéstame corto (máximo 5 líneas), en español y sin términos técnicos.
 - Si dejé algo entre corchetes [ ] sin llenar, decídelo tú. Si falta el tema, no hagas el video: dime en una línea que ya quedó todo listo y cómo pedírtelo.
@@ -51,7 +51,7 @@ Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en 
 - Una escena por concepto: en pantalla solo lo que se está explicando, y lo que se ve representa literalmente lo que se dice en ese momento. Nada encimado; lo importante al centro.
 - Nada importante arriba de y≈230, abajo de y≈1500 ni en la columna derecha (la tapa la interfaz de la app).
 - Datos verificados con fuente (con URL); nada inventado. Guion propio: nunca copies textos, personajes, marcas ni nombres de otras cuentas.
-- Voz: Kokoro o mi voz grabada, en UNA toma corrida, pausas naturales ≤ 0.8 s, ninguna palabra cortada. Nunca regeneres una voz que ya salió bien. Nunca muestres ni copies mi clave.
+- Voz: Kokoro o mi voz grabada, en UNA toma corrida, pausas naturales ≤ 0.8 s, ninguna palabra cortada. Nunca regeneres una voz que ya salió bien. Nunca pidas claves ni las copies en el repo.
 - Audio: master a −14 LUFS y pico ≤ −1 dBTP; efectos mínimos y nunca encima de una palabra; que funcione sin música.
 - Nunca dibujes logos con código. Un video a la vez: nada de producción masiva ni de canales automatizados.
 
@@ -66,9 +66,10 @@ Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en 
 
 ## PASO 5 · Publicar (mismo estándar que `editar-clips`)
 - Antes de programar, pasa el texto por `python3 .claude/skills/editar-clips/herramientas/validar.py <post.json>`. Si falla, no se programa.
-- La IA se declara en las cuatro redes: `instagramData.isAiGenerated`, `tiktokData.isAigc` y `youtubeData.isAiGeneratedContent` en `true`, y en Facebook (no tiene casilla) el texto dice «Voz generada con IA».
-- El texto dice «Recreación animada propia: no es gameplay ni material oficial del juego. Voz generada con IA (Kokoro).»
-- Un post al día como máximo, a las 8 p. m. (hora de Ciudad de México), y en borrador hasta que el dueño apruebe (ver el modo borrador de `editar-clips`).
+- Si la voz es Kokoro, la IA se declara en las cuatro redes: `instagramData.isAiGenerated`, `tiktokData.isAigc` y `youtubeData.isAiGeneratedContent` en `true`, y en Facebook (no tiene casilla) el texto dice «Voz generada con IA». En `post.json`, `meta.voz` = `"kokoro"`.
+- Si la voz es la grabación del dueño (PASO 2), las tres casillas van en `false`, el texto no dice «Voz generada con IA» y `meta.voz` = `"humana"`. `validar.py` lo revisa.
+- El texto dice «Recreación animada propia: no es gameplay ni material oficial del juego.» y, con Kokoro, «Voz generada con IA (Kokoro).»
+- Un clip al día como máximo, a las 8 p. m. (hora de Ciudad de México), y en borrador hasta que el dueño apruebe (ver el modo borrador de `editar-clips`).
 - Un render final tarda unas 3.5 h: el 3D sirve como pieza de reserva hecha con tiempo, no como formato diario (propuesta del 14 de diciembre de 2026 en `docs/monetizacion.md`; la decide la junta).
 
 ## Escenas y herramientas propias (en este repo)

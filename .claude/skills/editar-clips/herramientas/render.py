@@ -462,8 +462,11 @@ def filtro(plan, tramos, fuentes, total):
             cad += f",crop={cw}:{ch}:{int(tr['cx'])}:{int(tr['cy'])},scale={W}:{CAJA_H}:flags=lanczos"
         if abs(tr["z0"] - 1) > 1e-3 or abs(tr["z1"] - 1) > 1e-3:
             z = f"({tr['z0']:.4f}+({tr['z1'] - tr['z0']:.4f})*t/{max(tr['d'], 0.01):.4f})"
+            # crop lee iw/ih solo del primer cuadro: el ancla sale de la misma cuenta de t que el scale,
+            # para que el zoom crezca desde (zoom_x, zoom_y) y las flechas no se muevan
             cad += (f",scale=w='trunc({W}*{z}/2)*2':h='trunc({CAJA_H}*{z}/2)*2':eval=frame,"
-                    f"crop={W}:{CAJA_H}:(iw-{W})*{tr['fx']:.3f}:(ih-{CAJA_H})*{tr['fy']:.3f}")
+                    f"crop={W}:{CAJA_H}:'(trunc({W}*{z}/2)*2-{W})*{tr['fx']:.3f}'"
+                    f":'(trunc({CAJA_H}*{z}/2)*2-{CAJA_H})*{tr['fy']:.3f}'")
         cad += f",setsar=1[s{i}]"
         p.append(cad)
     p.append("".join(f"[s{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[cat]")

@@ -63,7 +63,7 @@ export const PAPELES = [
       { id: 'clip', titulo: 'Editar el clip vertical', hora: 'Antes de las 7 p.m.', orden: 30, dias: [3, 4, 5, 6],
         desc: 'Déjalo en "2 Clips verticales listos" con la fecha en el nombre. Sin texto en español quemado: en pantalla solo "GTA 6", el lugar y números; los subtítulos son los automáticos de cada red.' },
       { id: 'tiktok75', titulo: 'Versión de TikTok de 61 a 75 segundos', hora: 'Antes de las 7 p.m.', orden: 31, dias: [4, 6], desde: '2026-12-12', hasta: '2027-01-02',
-        desc: 'Prueba de duración. Con la voz larga del día (61 a 70 segundos) saca dos cortes: uno de 35 segundos para Shorts, Instagram y Facebook, y otro de 61 a 75 para TikTok. Lo que pasa del minuto es otro secreto o más explicación, nunca relleno. Los dos van a "2 Clips verticales listos".' },
+        desc: 'Prueba de duración. Con la voz larga del día (61 a 70 segundos) saca dos cortes: uno de 35 segundos para Shorts, Instagram y Facebook, y otro de 61 a 75 para TikTok. Lo que pasa del minuto es otro secreto o más explicación, nunca relleno. Los dos van a "2 Clips verticales listos". Si el clip del día lo armó el agente de edición (está en "Editados"), ya sale de 61 a 70 segundos en las cuatro redes: márcala No aplica.' },
     ],
   },
   {
