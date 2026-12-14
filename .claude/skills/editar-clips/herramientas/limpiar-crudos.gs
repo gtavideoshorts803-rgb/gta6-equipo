@@ -15,6 +15,8 @@
  *     contenido de un archivo que ya existe.
  *   - Para que un crudo "saltar" se limpie, cambia "saltar" por "usado" en el nombre de su archivo.
  *     Para que Claude lo edite otra vez, manda su archivo de "usados" a la papelera.
+ *   - En "usados" también van las marcas de estado de cada clip ("clip-<id> editado.txt",
+ *     "clip-<id> sale <fecha>.txt" y "clip-<id> no-programado.txt"). Son del agente: este script no las usa.
  *
  * Instalar (una sola vez, en una computadora, con la cuenta dueña de las carpetas):
  *   1. Abre https://script.google.com/home/projects/create (crea un proyecto nuevo).
