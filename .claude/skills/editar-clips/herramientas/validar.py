@@ -205,7 +205,7 @@ def revisar(d):
             errores.append(f'Falta meta.clip (el id del clip; el del día es "d-{dia}").')
         elif clip == f"d-{dia}":
             if f.weekday() not in DIAS_CLIP:
-                avisos.append(f"{clip} no cae de miércoles a sábado: revisa que ese día sí tenga clip.")
+                errores.append(f"{clip} no cae de miércoles a sábado: ese día no lleva clip (el domingo a las 8 sale el TikTok del largo). Queda editado y se reporta.")
         elif clip == "3d" and dia in FIESTAS:
             avisos.append(f"{dia} es de fiesta: el 3D sale solo si la junta aprobó las fiestas sin clip del día.")
         elif clip == "3d":

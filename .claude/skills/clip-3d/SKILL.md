@@ -44,6 +44,7 @@ Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en 
 
 ## PASO 3 · Haz el video
 - Tema: [TEMA O GUION]
+- Si el video es para un día de fiesta, la duración sale del PASO 5 (de 61 a 70 s los jueves y sábados).
 - Sigue la sección «1 · Flujo por cada video» del SKILL.md del kit sin saltarte pasos: verifica los datos, escribe el guion y enséñamelo (sin esperar mi aprobación), prueba la animación sin voz, genera la voz (Kokoro o mi grabación), revisa cada cuadro con tus ojos, renderiza y pasa el QA.
 
 ## Reglas que nunca se rompen (aunque no hayas leído la skill del kit)
@@ -72,6 +73,7 @@ Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en 
 - El texto dice «Recreación animada propia: no es gameplay ni material oficial del juego.» y, con Kokoro, «Voz generada con IA (Kokoro).»
 - Un clip al día como máximo, a las 8 p. m. (hora de Ciudad de México), y en borrador hasta que el dueño apruebe (ver el modo borrador de `editar-clips`).
 - En `post.json`, `meta.clip` = `"3d"`. `validar.py` solo lo deja pasar en los días de fiesta sin clip del día (`FIESTAS`: 24 a 26 y 31 de diciembre, 1 y 2 de enero; lo decide la junta del 17). De miércoles a sábado, las 8 p. m. son del clip del día. Si el dueño quiere el 3D otro día, que lo programe él.
+- Duración: el 24, el 26 y el 31 de diciembre y el 2 de enero (jueves y sábados), el 3D dura de 61 a 70 s, porque `validar.py` pide 61 s o más. El 25 de diciembre y el 1 de enero dura lo que pida el guion (`validar.py` solo avisa). Decídelo en el guion del PASO 3, antes del render de 3.5 h.
 - Un render final tarda unas 3.5 h: el 3D sirve como pieza de reserva hecha con tiempo, no como formato diario (propuesta del 14 de diciembre de 2026 en `docs/monetizacion.md`; la decide la junta).
 
 ## Escenas y herramientas propias (en este repo)

@@ -54,7 +54,7 @@ Todo eso ya lo hace `herramientas/render.py`; tú solo decides qué tramos, qué
 1. `bash $H/instalar.sh` (tarda poco si ya está). Si falla, lee el error y arréglalo tú.
 2. **Lo de ayer (siempre, aunque no haya crudos nuevos).** Si la clave de Claude está guardada para el sitio, marca en `/api/estado` las redes del clip que salió ayer.
    - Primero `getBrandSettings`: el `blogId` de la marca y su zona horaria (los pide la analítica).
-   - Qué clip salió ayer: busca la carpeta "Editados" (paso 1.1) y en ella `'<id de Editados>' in ancestors and mimeType contains 'video/' and fullText contains 'sale:<ayer, AAAA-MM-DD>'`. Su descripción trae `clip:<id>` (paso 6.3): marca ese id, que debe ser `d-<ayer>` (paso 8.2). Si no trae `clip:` o no es `d-<ayer>`, no marques nada y dilo en el reporte.
+   - Qué clip salió ayer: busca la carpeta "Editados" (paso 1.1) y en ella `'<id de Editados>' in ancestors and mimeType contains 'video/' and fullText contains 'sale:<ayer, AAAA-MM-DD>'`. Su descripción trae `clip:<id>` (pasos 6.4 y 8.4): marca ese id, que debe ser `d-<ayer>` (paso 8.2). Si no trae `clip:` o no es `d-<ayer>`, no marques nada y dilo en el reporte.
    - `getScheduledPosts` solo da lo que todavía no sale, así que la prueba sale de la analítica: `getAnalyticsDataByMetrics` desde el día 1 del mes hasta hoy, o desde ayer si hoy es día 1 (la misma sirve para contar lo publicado en el mes, paso 8.2), con los conectores de publicaciones de cada red (`reels` en Instagram y Facebook, `posts` en TikTok; los códigos salen de `getAnalyticsAvailableMetrics`). Si sale un video de ayer cerca de las 8 p. m. con el título o el texto del editado, marca esa red: `reels-si`, `facebook-si`. YouTube: Metricool no da datos de cada Short; marca `shorts-si` solo si una métrica de videos publicados muestra uno ese día. Sin prueba, no marques: dilo en el reporte.
    - TikTok lo marca el dueño de la cuenta (`DUENO_TIKTOK`). Mientras esté vacío, el clip sale «Atrasado» al día siguiente hasta que alguien use «Yo la subí». Dilo en el reporte; la junta decide quién lo marca (`docs/monetizacion.md`).
 
@@ -65,6 +65,7 @@ Todo eso ya lo hace `herramientas/render.py`; tú solo decides qué tramos, qué
    - El conector no puede cambiar el contenido de un archivo que ya existe (`update_file` solo cambia título, descripción y carpeta). Por eso cada marca es un archivo nuevo: `create_file` con `title` = `crudo-<id> usado.txt` (o `saltar`), `parentId` de "usados", `textContent` = `<nombre del crudo> · <fecha> · <para qué o por qué>`, `contentMimeType: text/plain` y `disableConversionToGoogleType: true`. Nunca borres ni renombres marcas.
    - **Primera corrida** (si "usados" no existe): no edites nada. Crea la carpeta "usados (preparando)" (`create_file` con `contentMimeType: application/vnd.google-apps.folder` y `parentId` de "Editados"); si ya existe, es una primera corrida que se cortó: sigue en ella, no repitas las marcas que ya tiene y marca solo los crudos con `createdTime` anterior al de esa carpeta (los que subieron después del corte son nuevos: se quedan sin marca). Ahí, por cada crudo que ya estaba en "clips crudos", una marca: `usado` si un video de "Editados" ya lo nombra (paso 1.4), y `saltar` («ya estaba antes de la primera corrida») si no. Cuando todos tengan su marca, renombra la carpeta a "usados" con `update_file` (`title`). Dilo en el reporte. Así no se vuelve a publicar lo que el equipo ya editó a mano, aunque la corrida se corte a la mitad. Si el dueño quiere que uno se edite, manda su marca a la papelera.
 4. Un crudo también está editado si algún video de "Editados" lo nombra: `'<id de Editados>' in ancestors and mimeType contains 'video/' and fullText contains '<id del crudo>'` (con `video/`, para no contar las marcas de "usados"). Esos se saltan.
+   - **Corrida cortada:** busca también `fullText contains 'clip:d-<hoy>'`. Si sale un video sin `sale:` ni `no-programado`, una corrida se cortó entre los pasos 6 y 8. Si faltan más de 60 minutos para las 8 p. m., retoma el paso 8 con ese video (el texto sale otra vez del plan del clip, paso 4 `publicacion`). Si no, agrégale `no-programado` y repórtalo.
 5. Si no hay nada nuevo, termina sin editar. Lo pendiente del paso 0.2 (una red sin prueba, TikTok sin marcar) se avisa solo en la primera corrida del día (antes de las 12:30 p. m., hora de Ciudad de México): hay 4 corridas al día y diría lo mismo 4 veces. Si no hay nada que avisar, termina sin avisar.
 6. Máximo 3 videos por corrida, los más viejos primero. Lo demás queda para la siguiente.
 7. **De qué clip es.** Por el nombre del crudo, de una de dos formas:
@@ -79,6 +80,7 @@ Todo eso ya lo hace `herramientas/render.py`; tú solo decides qué tramos, qué
 - Si el crudo se comparte por enlace: `curl -sSL -o crudo-1.mp4 "https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t"` y revisa con `ffprobe` que sea video.
 - Si no baja así y pesa menos de 20 MB: `download_file_content` del conector (regresa el archivo dentro de la respuesta, por eso solo sirve para archivos chicos).
 - Si pesa más de 20 MB y no baja con `curl`, no lo edites: dilo en el reporte. No lo intentes con `download_file_content`.
+- Si hay voz humana del clip (paso 1.7), bájala aquí también, igual que el crudo, y mide su duración con `ffprobe`: la pide el paso 3.6.
 
 ### 3. Mirar y entender
 1. `$PY $H/analizar.py crudo-1.mp4 an-1` y lee todas las hojas (`hoja-01.jpg`…) con tus ojos.
@@ -87,9 +89,9 @@ Todo eso ya lo hace `herramientas/render.py`; tú solo decides qué tramos, qué
 4. Revisa si es el clip de algún día del plan (el id del nombre, paso 1.7, o `SEMANA` y `CLIPS` en `index.html`). Si sí, usa su guion de voz y su lugar.
 5. Si un crudo no sirve (solo menús, se ve otra app, nada que contar), no lo edites: avísalo en el reporte, crea su marca `crudo-<id> saltar.txt` con el motivo (paso 1.3; así no se reporta en cada corrida) y no lo borres.
 6. **Escoge ya si se programa y qué día** (paso 8.2): de eso depende la duración del paso 4.
-   - Solo se programa el `d-` de hoy o de un día que no ha pasado, en su día. Dura de 61 a 70 s si su día es jueves o sábado del 12 de diciembre al 2 de enero, y de 30 a 40 s los demás días.
-   - Con voz humana, la duración la pone la grabación. Si no le queda a su día, no lo edites: créale al crudo su marca `saltar` con el motivo y repórtalo.
-   - Todo lo demás (un `d-` cuyo día ya pasó, un `r-`, una misión) no se programa todavía (paso 8.2): se edita de 30 a 40 s (o lo que dure su voz humana), se sube a "Editados" sin `sale:` y se reporta para que el dueño escoja el día.
+   - Solo se programa el `d-` de miércoles a sábado de hoy o de un día que no ha pasado, en su día. Dura de 61 a 70 s si su día es jueves o sábado del 12 de diciembre al 2 de enero, y de 30 a 40 s los demás días.
+   - Con voz humana, la duración la pone la grabación (paso 2). Si su día es jueves o sábado de esas fechas y dura menos de 61 s, `validar.py` no la deja pasar: no se programa.
+   - Todo lo demás (un `d-` que no se programa, un `r-`, una misión) se edita de 30 a 40 s (o lo que dure su voz humana), se sube a "Editados" con `no-programado` en la descripción (paso 6.4) y se reporta para que el dueño escoja el día.
 
 ### 4. Escribir el plan (`plan.json`)
 Copia `ejemplo-plan.json` y llénalo:
@@ -111,7 +113,7 @@ Copia `ejemplo-plan.json` y llénalo:
 
 ### 5. Voz, armado y revisión
 1. `$PY $H/voz.py <carpeta>`. Escucha los tiempos que imprime. Nunca regeneres una voz que salió bien; solo si cambiaste el texto.
-   - Si hay voz humana del clip (paso 1.7): bájala y corre `$PY $H/voz.py <carpeta> --audio <archivo>`. Si dice que la grabación no sigue el guion, no cambió nada: ajusta las frases a lo que se oye (sin cambiar el sentido) y vuelve a correrlo, o repórtalo. Con voz humana, el post no declara IA en la voz.
+   - Si hay voz humana del clip (paso 1.7, ya bajada en el paso 2): corre `$PY $H/voz.py <carpeta> --audio <archivo>`. Si dice que la grabación no sigue el guion, no cambió nada: ajusta las frases a lo que se oye (sin cambiar el sentido) y vuelve a correrlo, o repórtalo. Con voz humana, el post no declara IA en la voz.
 2. `$PY $H/render.py <carpeta> --prueba 8` para ver el arranque; luego `$PY $H/render.py <carpeta>`.
 3. Lee `revision.jpg` con tus ojos y revisa:
    - El gancho se oye y se ve desde el primer segundo; ningún cuadro negro.
@@ -125,8 +127,8 @@ Copia `ejemplo-plan.json` y llénalo:
 ### 6. Subir a "Editados"
 1. Dentro de "Editados", busca la carpeta del día (`AAAA-MM-DD`, hora de Ciudad de México). Si no existe, créala con `create_file` (`contentMimeType: application/vnd.google-apps.folder`, `parentId` de "Editados").
 2. `sha256sum final.mp4` y súbelo con `create_file`: `title` = `titulo_archivo` (`AAAA-MM-DD Tema corto.mp4`), `parentId` = carpeta del día, `contentMimeType: video/mp4`, `disableConversionToGoogleType: true` y `base64Content: "sha256:<hash>:<ruta absoluta de final.mp4>"`.
-3. Ponle la descripción con `update_file`: `crudo:<id1> crudo:<id2> clip:<id del clip> sale:<AAAA-MM-DD> · <nombres de los crudos> · editado por Claude el <fecha>`. `clip:` va solo si es un clip del plan (paso 1.7). `sale:` va solo si se programa (paso 3.6) y es su día. Si al final no se programa (paso 8), quita `sale:` de la descripción con `update_file`. **Sin esa descripción ni la marca `usado`, el crudo nunca se limpia.**
-4. Revisa con `get_file_metadata` que pese lo mismo que `final.mp4`. Si no, para: no crees la marca `usado` (6.5) ni sigas con ese video; repórtalo.
+3. Revisa con `get_file_metadata` que pese lo mismo que `final.mp4`. Si no, para: no le pongas descripción ni marca `usado`, y repórtalo. Así el crudo no se limpia y la siguiente corrida lo vuelve a intentar.
+4. Ponle la descripción con `update_file`: `crudo:<id1> crudo:<id2> clip:<id del clip> · <nombres de los crudos> · editado por Claude el <fecha>`. `clip:` va solo si es un clip del plan (paso 1.7). Si no se va a programar (paso 3.6), agrega `no-programado`. `sale:<AAAA-MM-DD>` se agrega en el paso 8.4, solo cuando Metricool acepta el post. **Sin esa descripción ni la marca `usado`, el crudo nunca se limpia.**
 5. Por cada crudo que usó, crea su marca `crudo-<id> usado.txt` en "usados" (paso 1.3), con el título del editado en el texto.
 6. Ojo: no está comprobado cuánto deja subir el conector (todo lo que ha subido pesa menos de 7 MB). Si rechaza el archivo, sube `crf` en `plan.json` (26, luego 28), vuelve a correr `render.py` y súbelo otra vez. Dilo en el reporte (paso 9), para que se agregue a «Reglas aprendidas».
 
@@ -142,7 +144,7 @@ Copia `ejemplo-plan.json` y llénalo:
 2. `getScheduledPosts` de los próximos 10 días. Va **un clip por día, a las 8 p. m.** (hora de la marca). Los cortos de las 2 p. m. no cuentan como clip.
    - De miércoles a sábado, las 8 p. m. son del clip del día: el tablero crea «Publicar» esos cuatro días, aunque `SEMANA` todavía no traiga el clip. Solo el `d-` de ese día puede salir ahí, si faltan más de 60 minutos y no hay otro clip a las 8 en Metricool.
    - El domingo a las 8 sale el TikTok del video largo. El lunes y el martes no llevan clip (`REDES.horarios`).
-   - Por eso todo lo demás (un `d-` cuyo día ya pasó, un `r-`, una misión) no se programa todavía: queda editado en "Editados" y se reporta. La propuesta es el martes a las 8 p. m. (`docs/monetizacion.md`, decisión 17). Si la junta la aprueba, cambian juntos `REDES.horarios`, este paso y `validar.py`.
+   - Por eso todo lo demás (un `d-` cuyo día ya pasó, un `r-`, una misión) no se programa todavía: queda editado en "Editados" y se reporta. La propuesta es el martes a las 8 p. m. (`docs/monetizacion.md`, decisión 17). Si la junta la aprueba, cambian juntos `REDES.horarios`, `docs/estrategia-redes-paises-idiomas.md`, los pasos 0.2, 3.6 y 8.2 de este SKILL, `validar.py` y `docs/publicar-en-redes.md`.
    - Cuenta también las publicaciones del mes: Metricool cuenta cada red como una. `getScheduledPosts` solo da lo que falta por salir; lo que ya salió en el mes sale de la analítica del paso 0.2, que va desde el día 1. Si `CONTEXTO.md` dice el tope del plan («Plan de Metricool») y ya no alcanza, no programes: dilo en el reporte.
 3. El video tiene que tener un enlace público: prueba `curl -sI "https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t"` (debe dar 200 y `video/mp4`). Si no, usa el enlace de Drive (`viewUrl`), que Metricool sube solo si Drive está conectado en Metricool.
 4. `createScheduledPost` con todas las redes conectadas de la marca, en una sola publicación. En los días largos (jueves y sábado, del 12 de diciembre al 2 de enero) va el mismo video de 61 a 70 s en las cuatro redes: el corte de 35 s de la tarea «Versión de TikTok de 61 a 75 segundos» es para los clips que se editan a mano.
@@ -156,7 +158,8 @@ Copia `ejemplo-plan.json` y llénalo:
    - `publicationDate`: `{"dateTime": "AAAA-MM-DDT20:00:00", "timezone": "America/Mexico_City"}`, y `date` = lo mismo con `-06:00`.
    - **Antes de mandarlo:** guarda `{"meta": {...}, "date": "...", "post": {...}}` en `post.json` (ver el inicio de `validar.py`; `meta.clip` es el id del clip y `ya_programados` son los posts del paso 8.2) y corre `python3 $H/validar.py post.json`. Si dice NO SE PROGRAMA, corrige y vuelve a correrlo. Si no se puede corregir, no lo programes: repórtalo.
    - Manda exactamente lo validado: `date` = `post.json["date"]`, `info` = el texto JSON de `post.json["post"]` y el `blogId` del paso 8.1. No cambies nada después de validar; si hace falta un cambio, vuelve a correr `validar.py`.
-5. Si Metricool da error, no lo repitas a ciegas: léelo, corrige lo que diga y prueba una sola vez más. Si sigue, repórtalo con el error tal cual. Si al final no se programa (por esto, por `validar.py` o por el tope), quita `sale:` de la descripción del editado (paso 6.3) y dilo en el reporte: el video queda listo en "Editados" para subirlo a mano.
+   - Cuando Metricool lo acepte, agrega `sale:<AAAA-MM-DD>` (el día del post) a la descripción del editado con `update_file`. Solo entonces: `sale:` quiere decir «programado».
+5. Si Metricool da error, no lo repitas a ciegas: léelo, corrige lo que diga y prueba una sola vez más. Si sigue, repórtalo con el error tal cual. Si al final no se programa (por esto, por `validar.py` o por el tope), agrega `no-programado` a la descripción del editado (paso 6.4) y dilo en el reporte: el video queda listo en "Editados" para subirlo a mano.
 6. Si el crudo es el clip del día del plan y la clave de Claude ya está guardada para el sitio, marca `drive-si` en `/api/estado` (ver `docs/automatizacion-claude.md`). Si responde 401, no insistas. Las redes se marcan cuando ya salieron (paso 0.2 de la corrida siguiente).
 
 ### 9. Reporte (corto, en español)
@@ -181,7 +184,7 @@ El 11 de diciembre de 2026 el dueño pidió dejar guardado el agente sin editar 
 - Cuánto deja subir el conector de Drive (paso 6).
 - Que el script de limpieza quede instalado, con la versión que lee la carpeta "usados".
 - Qué métrica de Metricool confirma que un Short de YouTube ya salió (paso 0.2).
-- Que la búsqueda `fullText` del conector de Drive encuentre lo que va en la descripción (`crudo:`, `clip:` y `sale:`). Ningún editado tiene descripción todavía. Si no la encuentra, el paso 1.4 se queda solo con las marcas `usado` y el paso 0.2 no puede marcar nada: dilo en el reporte.
+- Que la búsqueda `fullText` del conector de Drive encuentre lo que va en la descripción (`crudo:`, `clip:`, `sale:` y `no-programado`). Ningún editado tiene descripción todavía. Si no la encuentra, el paso 1.4 se queda solo con las marcas `usado` y el paso 0.2 no puede marcar nada: dilo en el reporte.
 
 ## Reglas aprendidas
 (Cada corrección del equipo se agrega aquí, con fecha, en `main` y desde una sesión con el dueño.)
