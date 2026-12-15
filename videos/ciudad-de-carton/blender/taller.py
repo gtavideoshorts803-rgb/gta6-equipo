@@ -990,17 +990,19 @@ def edificio(nombre, w=0.12, d=0.10, h=0.22, color=None, ventanas=(3, 5), luz=1.
 def figurita(nombre="figurita", chamarra=None, gorra=None, pose="quieto", escala=1.0):
     """Figurita de plástico pintada a mano, 4 cm: gorra mostaza, chamarra turquesa con cierre, jeans y tenis.
     Origen al pie; mira hacia -Y."""
-    chamarra = chamarra or PALETA["turquesa"]
-    gorra = gorra or "#D9962A"  # mostaza un poco más honda: bajo la lámpara cálida se ve como la de la paleta
+    # Bajo la lámpara cálida y con AgX, los colores claros se lavan: la gorra salía durazno (como la piel)
+    # y la chamarra verde menta. Se pintan más hondos y saturados para que en cámara se vean como la paleta.
+    chamarra = chamarra or "#2A8C93"
+    gorra = gorra or "#B0860E"
     piel = plastico("#D9A07A", 0.5, 0.2)
     jean = plastico("#3D4A5C", 0.55, 0.15)
     ch = plastico(chamarra, 0.42)
-    ch_osc = plastico("#2F7F79", 0.45)
+    ch_osc = plastico("#1F6A70", 0.45)
     tenis = plastico("#F3E6CF", 0.45)
     suela = plastico("#4A4038", 0.6, 0.1)
     oscuro = plastico("#1E1A17", 0.3)
     pelo = plastico("#3A2A20", 0.6, 0.1)
-    g = plastico(gorra, 0.45)
+    g = plastico(gorra, 0.5, 0.12)
     n = nombre
     p = []
     p.append(cilindro(n + "-base", 0.0105, 0.0022, (0, 0, 0.0011), plastico("#4A4038", 0.4), v=48, bisel=0.0006))

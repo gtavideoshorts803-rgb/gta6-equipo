@@ -670,8 +670,10 @@ def main():
     ap.add_argument("--calidad", default="prueba", choices=["mini", "prueba", "final"])
     ap.add_argument("--salida", default=os.path.join(AQUI, "..", "out", "blender"))
     ap.add_argument("--blend", action="store_true")
+    ap.add_argument("--sin", default="", help="ids que no se renderizan (ya están bien)")
     a = ap.parse_args(argv)
     ids = sorted(TOMAS) if a.tomas == "todas" else a.tomas.split(",")
+    ids = [i for i in ids if i not in a.sin.split(",")]
     for i in ids:
         t0 = time.time()
         t._mats.clear()
