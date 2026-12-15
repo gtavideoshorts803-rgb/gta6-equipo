@@ -203,7 +203,7 @@ export const Escena03: React.FC = () => {
           <Engrane r={0.4} dientes={12} giro={giro} pos={[-0.15, 0.48, -0.12]} />
           <Engrane r={0.25} dientes={8} giro={-giro * 1.6 + 0.2} pos={[0.44, 0.31, -0.06]} />
           <Pieza id="cargando" en={fCargando - 10} alto={0.7} pos={[0.1, 0, 0.28]} polvo={0.3}>
-            <Etiqueta texto="cargando" giro={[0, 0, 0.04]} ancho={0.62} palillo={0.3} />
+            <Etiqueta texto="cargando" giro={[0, 0, 0.04]} ancho={0.62} palillo={0.48} />
           </Pieza>
         </group>
         {/* la base del engrane: otra caja vieja, detrás de la torre */}
