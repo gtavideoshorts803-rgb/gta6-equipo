@@ -40,3 +40,36 @@
   6. Commit y push a `main`; Vercel publica solo.
 - Después de publicar, prueba la página en celular. Sin sesión, `/api/tareas` debe responder 401 y `/api/version` debe dar el commit corto de `main` (también sale abajo en Más, "Versión publicada"; si una pantalla abierta es de antes, arriba sale "Hay una versión nueva del sitio" con Recargar). Si da otro commit, el dominio no se actualizó: en Vercel, en Deployments, promueve a producción el despliegue de ese commit.
 - Agente de edición (11 de diciembre de 2026): `.claude/skills/editar-clips/`. Toma lo nuevo de la carpeta de Drive "clips crudos", lo edita (subtítulos estilo "Texto", animaciones de "Misiones", color, velocidad, sin pausas ni acciones largas y narración con Kokoro), lo sube a "Editados" con `crudo:<id>` en la descripción y lo programa en Metricool a las 8 p. m. El conector de Drive no puede borrar archivos que no creó: los crudos los manda a la papelera `limpiar-crudos.gs` (Apps Script del dueño). Nunca uses el estilo del Reel "Misión HULK" ni la edición "del tigre" (stickers, textos de grito, bip, música). Las carpetas se buscan por nombre: nunca pongas ids de Drive ni de Metricool en el repo. La tarea programada todavía no existe: se crea cuando el dueño lo pida, con la skill ya en `main`.
+
+## Cómo está hecho
+
+- No hay framework ni build. Vercel sirve `index.html` tal cual, y cada archivo de `api/` es una función. Los que empiezan con `_` son módulos compartidos, no rutas.
+- `index.html` es toda la página: el CSS y un solo `<script>`. Arriba del script va el bloque `CONTENIDO DE LA SEMANA` (hasta `FIN DEL CONTENIDO`); abajo, la lógica: `VIEWS` pinta cada pestaña y `api()` habla con `/api/*`. La CSP de `vercel.json` solo deja cargar scripts y datos del mismo sitio, y letras de Google: un recurso externo nuevo no carga si no la cambias.
+- El tablero no se guarda: se calcula en cada consulta (`calcular` en `api/_motor.js`). Primero genera todas las tareas desde `INICIO` hasta hoy, con los papeles, `UNICAS` y las que escribió el equipo. Luego aplica los registros en orden (tomar, soltar, estado). Las marcas de clips, mapas, fotos y "Cómo llegar" van aparte, y la última manda.
+- Cada registro es un archivo de Blob en el prefijo del canal, y todo va en el nombre: `<ts>-<azar>~<tipo>~<obj>~<quien>~<valor>.txt`. El contenido no se lee. Por eso los valores van cortos y en base64url. Un tipo nuevo se agrega a `TIPOS` de `_motor.js`, o se ignora. Solo cuentan los registros de `NOMBRES` y, en `clip` y `estado`, los de "Claude".
+- El id de una tarea del plan es `<fecha>.<plantilla>.<n>` (`n` va de 1 a los lugares del papel). Sus registros se guardan con ese id: por eso no se cambia. `desde` y `hasta` incluyen ese día.
+- La bitácora (`api/registro.js`) es distinta: cada entrada es un JSON dentro del archivo, en el prefijo `bitacora` del canal, y solo se leen las 600 más nuevas. Las fotos van en `fotos/<canal>/<clip>/`.
+- Las fechas son días de la Ciudad de México (`AAAA-MM-DD`). El motor usa `-06:00` fijo, porque México ya no cambia de horario.
+- Lo repetido cambia junto: los nombres (`NOMBRES` en `api/_canales.js` y en `api/_plan.js`, `NAMES` en `index.html`), los pasos del clip (`PASOS` en `_motor.js`, `PASOS_PL` en `index.html`), `enlaceMapa` con `mapaError`, y `_auth.js` con `middleware.js`.
+
+## Cómo revisar un cambio
+
+No hay pruebas ni linter. Antes de cada commit:
+
+```bash
+npm install --no-package-lock      # solo trae @vercel/blob; el repo no lleva package-lock.json
+for f in api/*.js middleware.js; do node --check "$f"; done
+awk '/^<script>$/{f=1;next}/^<\/script>$/{f=0}f' index.html | node --check   # el script de la página
+```
+
+Para ver qué tareas genera el plan en un día, sin tocar Blob (sirve al editar `api/_plan.js`):
+
+```bash
+node --input-type=module -e "
+import { calcular } from './api/_motor.js'; import { CANALES } from './api/_canales.js';
+const c = calcular(CANALES.gta6, [], Date.parse('2026-12-16T18:00:00-06:00'));
+console.log(c.tareas.filter((t) => t.fecha === c.hoy).map((t) => t.id));"
+```
+
+- No hay servidor local con datos: el token de Blob solo está en Vercel. El estado real se lee con `/api/estado` (ver `docs/automatizacion-claude.md`).
+- Skills: `bash .claude/skills/editar-clips/herramientas/instalar.sh` prepara la edición, y `python3 .claude/skills/editar-clips/herramientas/validar.py post.json` revisa una publicación antes de programarla.
