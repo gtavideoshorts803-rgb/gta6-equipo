@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Video final por partes: cada escena se renderiza aparte (out/partes/escena-XX.mp4) y al final se juntan.
 # Si una escena ya existe, no se vuelve a hacer; para rehacerla, bórrala o pásala: final.sh 3 7
-# Al juntar: imagen sin recomprimir y audio normalizado a -14 LUFS y -1 dBTP (dos pasadas de loudnorm).
+# Al juntar: imagen en H.264 (CRF 18, yuv420p, BT.709) y audio normalizado a -14 LUFS y -1 dBTP (dos pasadas de loudnorm).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source ~/.maqueta3d/env.sh
+FFPROBE="${FFPROBE:-ffprobe}"
 mkdir -p out/partes
 
 for n in "$@"; do rm -f "out/partes/escena-$(printf %02d "$n").mp4"; done
@@ -23,10 +24,17 @@ for r in "${RANGOS[@]}"; do
   mv "$salida.tmp.mp4" "$salida"
 done
 
-# imagen: juntar sin recomprimir
-: > out/partes/lista.txt
-for r in "${RANGOS[@]}"; do read -r id _ _ <<<"$r"; echo "file 'escena-$id.mp4'" >> out/partes/lista.txt; done
-"$FFMPEG" -loglevel error -y -f concat -safe 0 -i out/partes/lista.txt -map 0:v -c copy out/partes/imagen.mp4
+# imagen: cada parte se decodifica y se juntan con el filtro concat (sin recomprimir se perdían
+# cuadros en las uniones). Sale en yuv420p de rango normal y BT.709, como lo esperan las apps.
+vargs=(); vfil=""; k=0
+for r in "${RANGOS[@]}"; do read -r id _ _ <<<"$r"; vargs+=(-i "out/partes/escena-$id.mp4"); vfil+="[$k:v]"; k=$((k + 1)); done
+"$FFMPEG" -loglevel error -y "${vargs[@]}" \
+  -filter_complex "${vfil}concat=n=$k:v=1:a=0,scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" \
+  -map "[v]" -c:v libx264 -preset medium -crf 18 -profile:v high -r 30 \
+  -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv out/partes/imagen.mp4
+esperados=$(node -e 'const t = require("./src/data/tiempos.json"); console.log(t.escenas.reduce((s, e) => s + e.duracion, 0))')
+salen=$("$FFPROBE" -v error -select_streams v -count_frames -show_entries stream=nb_read_frames -of csv=p=0 out/partes/imagen.mp4 | tr -d ',')
+[ "$salen" = "$esperados" ] || { echo "Error: la imagen tiene $salen cuadros y debían ser $esperados"; exit 1; }
 
 # audio: cada parte a wav, recortada a su duración exacta, y luego juntas
 args=()
