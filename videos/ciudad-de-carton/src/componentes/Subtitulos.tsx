@@ -2,7 +2,7 @@
 // la palabra activa marcada con plumón mostaza. Máximo 4 palabras por bloque y 2 líneas.
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
-import { PALETA } from '../lib/texturas';
+import { PALETA } from '../lib/paleta';
 import { generador } from '../lib/azar';
 import type { Palabra } from '../lib/tiempos';
 
