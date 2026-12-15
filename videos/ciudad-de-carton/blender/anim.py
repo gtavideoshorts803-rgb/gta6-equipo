@@ -97,13 +97,18 @@ class Toma:
         # lo que cambia y no es mover (focos que prenden, materiales): las poses lo anotan aquí
         self.estado = {}
 
-    def p(self, palabra, n=0, fin=False, mas=0.0):
-        """Segundo (desde que empieza la toma) en que se dice la palabra. n = cuál de las repetidas."""
+    def p(self, palabra, n=None, fin=False, mas=0.0):
+        """Segundo (desde que empieza la toma) en que se dice la palabra. n = cuál de las repetidas
+        (contando toda la escena, desde 0). Sin n, la primera que cae dentro de la toma."""
         obj = _limpia(palabra)
         hits = [w for w in self.palabras if _limpia(w["w"]) == obj]
         if not hits:
             raise KeyError(f"No está la palabra «{palabra}» en la toma {self.id}")
-        w = hits[min(n, len(hits) - 1)]
+        if n is None:
+            dentro = [w for w in hits if -0.6 <= w["ini"] <= self.dura + 0.3]
+            w = (dentro or hits)[0]
+        else:
+            w = hits[min(n, len(hits) - 1)]
         return (w["fin"] if fin else w["ini"]) + mas
 
     def cada(self, f):

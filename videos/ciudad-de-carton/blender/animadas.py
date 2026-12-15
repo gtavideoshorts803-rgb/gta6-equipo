@@ -1004,7 +1004,7 @@ def a06b(s, a):
     T.letrero("~×100", 0.012, 0.045, ancho=0.06, palillo=0.05, giro=-10, fondo=P["mostaza"], tinta=P["sombra"])
     t.camara(s, (0.06, -0.2, 0.08), (0.005, 0.02, 0.03), lente=40, foco=0.22, f=9)
     brota(a, etq("~×100"), a.p("cien"), dura=0.6, vol=0.22)
-    brota(a, etq("PS4"), a.p("pe"), dura=0.5, vol=0.14)
+    brota(a, etq("PS4"), a.p("pe", 1), dura=0.5, vol=0.14)
     can = [canica_de_color("popote-can", P["turquesa"])]
     a.actor(can)
     eje = Vector((0, math.sin(math.radians(80)), math.cos(math.radians(80))))
@@ -1219,7 +1219,7 @@ def a07c(s, a):
     a.actor(rj.objetos())
     a.completo = True
     t.camara(s, (0.17, -0.14, 0.33), (0.0, 0.15, 0.03), lente=33, foco=0.45, f=11)
-    t_tapa, t_tampoco = a.p("tapa"), a.p("tampoco")
+    t_tapa, t_tampoco = a.p("tapa"), a.p("tampoco", 1)
     alto = [c for c in rj.cuadras if c["alto"]][0]
     tapados = sorted([c for c in rj.cuadras if rj.pinta(c, 0.0, ocultos=False) and not rj.pinta(c, 0.0)],
                      key=lambda c: c["dist"])
