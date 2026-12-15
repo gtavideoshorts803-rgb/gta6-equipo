@@ -64,5 +64,597 @@
    }
   ],
   "calidad": "anim"
+ },
+ "02a": {
+  "n": 45,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.12,
+    "tipo": "carton-1",
+    "vol": 0.22
+   },
+   {
+    "t": 0.47,
+    "tipo": "cinta",
+    "vol": 0.08
+   },
+   {
+    "t": 1.4,
+    "tipo": "pop",
+    "vol": 0.22
+   }
+  ],
+  "calidad": "anim"
+ },
+ "02b": {
+  "n": 51,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.36,
+    "tipo": "carton-0",
+    "vol": 0.12
+   },
+   {
+    "t": 0.84,
+    "tipo": "pop",
+    "vol": 0.16
+   },
+   {
+    "t": 2.2,
+    "tipo": "pop",
+    "vol": 0.22
+   }
+  ],
+  "calidad": "anim"
+ },
+ "02c": {
+  "n": 77,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 3.467,
+    "tipo": "carton-0",
+    "vol": 0.12
+   },
+   {
+    "t": 3.777,
+    "tipo": "carton-1",
+    "vol": 0.12
+   },
+   {
+    "t": 4.087,
+    "tipo": "carton-2",
+    "vol": 0.12
+   },
+   {
+    "t": 4.397,
+    "tipo": "carton-0",
+    "vol": 0.12
+   },
+   {
+    "t": 4.717,
+    "tipo": "carton-2",
+    "vol": 0.26
+   }
+  ],
+  "calidad": "anim"
+ },
+ "03a": {
+  "n": 64,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.18,
+    "tipo": "carton-1",
+    "vol": 0.14
+   },
+   {
+    "t": 0.4,
+    "tipo": "carton-1",
+    "vol": 0.14
+   },
+   {
+    "t": 0.62,
+    "tipo": "carton-0",
+    "vol": 0.14
+   },
+   {
+    "t": 2.74,
+    "tipo": "engrane",
+    "vol": 0.06,
+    "dura": 59
+   }
+  ],
+  "calidad": "anim"
+ },
+ "03b": {
+  "n": 34,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.31,
+    "tipo": "carton-0",
+    "vol": 0.1
+   },
+   {
+    "t": 0.59,
+    "tipo": "carton-1",
+    "vol": 0.1
+   },
+   {
+    "t": 0.87,
+    "tipo": "carton-2",
+    "vol": 0.1
+   },
+   {
+    "t": 1.15,
+    "tipo": "carton-0",
+    "vol": 0.1
+   },
+   {
+    "t": 1.43,
+    "tipo": "carton-1",
+    "vol": 0.1
+   },
+   {
+    "t": 1.71,
+    "tipo": "carton-2",
+    "vol": 0.1
+   }
+  ],
+  "calidad": "anim"
+ },
+ "03c": {
+  "n": 43,
+  "fps": 12,
+  "eventos": [],
+  "calidad": "anim"
+ },
+ "03d": {
+  "n": 53,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 1.547,
+    "tipo": "pop",
+    "vol": 0.12
+   }
+  ],
+  "calidad": "anim"
+ },
+ "04a": {
+  "n": 58,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.38,
+    "tipo": "pop",
+    "vol": 0.14
+   },
+   {
+    "t": 2.1,
+    "tipo": "pop",
+    "vol": 0.22
+   },
+   {
+    "t": 3.55,
+    "tipo": "carton-1",
+    "vol": 0.2
+   }
+  ],
+  "calidad": "anim"
+ },
+ "04b": {
+  "n": 56,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 1.413,
+    "tipo": "freno",
+    "vol": 0.3
+   }
+  ],
+  "calidad": "anim"
+ },
+ "05a": {
+  "n": 46,
+  "fps": 12,
+  "eventos": [],
+  "calidad": "anim"
+ },
+ "05b": {
+  "n": 56,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 1.1,
+    "tipo": "carton-0",
+    "vol": 0.1
+   },
+   {
+    "t": 1.4,
+    "tipo": "carton-1",
+    "vol": 0.1
+   },
+   {
+    "t": 1.7,
+    "tipo": "carton-2",
+    "vol": 0.1
+   },
+   {
+    "t": 2.0,
+    "tipo": "carton-0",
+    "vol": 0.1
+   },
+   {
+    "t": 2.3,
+    "tipo": "carton-1",
+    "vol": 0.1
+   },
+   {
+    "t": 2.64,
+    "tipo": "carton-1",
+    "vol": 0.28
+   }
+  ],
+  "calidad": "anim"
+ },
+ "05c": {
+  "n": 69,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 1.743,
+    "tipo": "carton-0",
+    "vol": 0.2
+   },
+   {
+    "t": 1.963,
+    "tipo": "carton-1",
+    "vol": 0.2
+   },
+   {
+    "t": 2.183,
+    "tipo": "carton-2",
+    "vol": 0.2
+   }
+  ],
+  "calidad": "anim"
+ },
+ "05d": {
+  "n": 41,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.38,
+    "tipo": "pop",
+    "vol": 0.12
+   },
+   {
+    "t": 0.5,
+    "tipo": "pop",
+    "vol": 0.12
+   },
+   {
+    "t": 0.62,
+    "tipo": "pop",
+    "vol": 0.12
+   },
+   {
+    "t": 1.04,
+    "tipo": "pop",
+    "vol": 0.14
+   },
+   {
+    "t": 1.18,
+    "tipo": "pop",
+    "vol": 0.14
+   }
+  ],
+  "calidad": "anim"
+ },
+ "06a": {
+  "n": 58,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.68,
+    "tipo": "pop",
+    "vol": 0.16
+   },
+   {
+    "t": 1.64,
+    "tipo": "pop",
+    "vol": 0.22
+   }
+  ],
+  "calidad": "anim"
+ },
+ "06b": {
+  "n": 44,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.293,
+    "tipo": "pop",
+    "vol": 0.22
+   },
+   {
+    "t": 1.653,
+    "tipo": "pop",
+    "vol": 0.14
+   },
+   {
+    "t": 2.183,
+    "tipo": "canica-1",
+    "vol": 0.4
+   },
+   {
+    "t": 2.433,
+    "tipo": "canica-0",
+    "vol": 0.2
+   }
+  ],
+  "calidad": "anim"
+ },
+ "06c": {
+  "n": 51,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 1.04,
+    "tipo": "canica-2",
+    "vol": 0.3
+   },
+   {
+    "t": 1.83,
+    "tipo": "chorro",
+    "vol": 0.22,
+    "dura": 66
+   }
+  ],
+  "calidad": "anim"
+ },
+ "07a": {
+  "n": 83,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 3.26,
+    "tipo": "carton-0",
+    "vol": 0.2
+   }
+  ],
+  "calidad": "anim"
+ },
+ "07b": {
+  "n": 40,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 1.267,
+    "tipo": "cinta",
+    "vol": 0.14
+   },
+   {
+    "t": 1.567,
+    "tipo": "carton-1",
+    "vol": 0.16
+   }
+  ],
+  "calidad": "anim"
+ },
+ "07c": {
+  "n": 42,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 1.7,
+    "tipo": "carton-0",
+    "vol": 0.12
+   },
+   {
+    "t": 1.82,
+    "tipo": "carton-1",
+    "vol": 0.12
+   },
+   {
+    "t": 1.94,
+    "tipo": "carton-2",
+    "vol": 0.12
+   }
+  ],
+  "calidad": "anim"
+ },
+ "07d": {
+  "n": 50,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.32,
+    "tipo": "cinta",
+    "vol": 0.1
+   },
+   {
+    "t": 1.2,
+    "tipo": "pop",
+    "vol": 0.22
+   }
+  ],
+  "calidad": "anim"
+ },
+ "08a": {
+  "n": 66,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 1.96,
+    "tipo": "carton-0",
+    "vol": 0.2
+   }
+  ],
+  "calidad": "anim"
+ },
+ "08b": {
+  "n": 32,
+  "fps": 12,
+  "eventos": [],
+  "calidad": "anim"
+ },
+ "08c": {
+  "n": 41,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 2.027,
+    "tipo": "carton-2",
+    "vol": 0.2
+   }
+  ],
+  "calidad": "anim"
+ },
+ "08d": {
+  "n": 42,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 1.18,
+    "tipo": "pop",
+    "vol": 0.3
+   },
+   {
+    "t": 1.28,
+    "tipo": "carton-1",
+    "vol": 0.22
+   }
+  ],
+  "calidad": "anim"
+ },
+ "09a": {
+  "n": 34,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 1.4,
+    "tipo": "pop",
+    "vol": 0.5
+   }
+  ],
+  "calidad": "anim"
+ },
+ "09b": {
+  "n": 48,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.99,
+    "tipo": "freno",
+    "vol": 0.3
+   },
+   {
+    "t": 1.24,
+    "tipo": "carton-1",
+    "vol": 0.3
+   },
+   {
+    "t": 2.54,
+    "tipo": "carton-2",
+    "vol": 0.24
+   }
+  ],
+  "calidad": "anim"
+ },
+ "09c": {
+  "n": 31,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.813,
+    "tipo": "pop",
+    "vol": 0.3
+   }
+  ],
+  "calidad": "anim"
+ },
+ "10a": {
+  "n": 73,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.38,
+    "tipo": "carton-2",
+    "vol": 0.14
+   },
+   {
+    "t": 0.45,
+    "tipo": "carton-0",
+    "vol": 0.14
+   },
+   {
+    "t": 0.52,
+    "tipo": "carton-1",
+    "vol": 0.14
+   },
+   {
+    "t": 1.44,
+    "tipo": "carton-0",
+    "vol": 0.14
+   },
+   {
+    "t": 1.51,
+    "tipo": "carton-1",
+    "vol": 0.14
+   },
+   {
+    "t": 1.58,
+    "tipo": "carton-2",
+    "vol": 0.14
+   },
+   {
+    "t": 2.94,
+    "tipo": "carton-1",
+    "vol": 0.14
+   },
+   {
+    "t": 3.01,
+    "tipo": "carton-2",
+    "vol": 0.14
+   },
+   {
+    "t": 3.08,
+    "tipo": "carton-0",
+    "vol": 0.14
+   },
+   {
+    "t": 3.94,
+    "tipo": "carton-2",
+    "vol": 0.14
+   },
+   {
+    "t": 4.01,
+    "tipo": "carton-0",
+    "vol": 0.14
+   },
+   {
+    "t": 4.08,
+    "tipo": "carton-1",
+    "vol": 0.14
+   }
+  ],
+  "calidad": "anim"
+ },
+ "10b": {
+  "n": 44,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.073,
+    "tipo": "foco",
+    "vol": 0.2
+   }
+  ],
+  "calidad": "anim"
  }
 }
