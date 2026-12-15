@@ -16,6 +16,7 @@ from mathutils import Vector
 AQUI = os.path.dirname(os.path.abspath(__file__))
 TEX = os.path.join(AQUI, "texturas")
 FUENTE = os.path.join(AQUI, "fuentes", "Baloo2-ExtraBold.ttf")
+FUENTE_MARCA = os.path.join(AQUI, "fuentes", "Orbitron-ExtraBold.ttf")
 
 # Paleta del video (sRGB) y su versión lineal para Blender.
 PALETA = {
@@ -803,7 +804,7 @@ def luces(objetivo=(0, 0, 0.05), fuerza=1.0, lampara=(-0.55, -0.45, 0.75), cono=
 
     l = bpy.data.lights.new("lampara", "SPOT")
     l.energy = 230 * fuerza
-    l.color = (1.0, 0.8, 0.58)
+    l.color = (1.0, 0.84, 0.64)
     l.shadow_soft_size = 0.07
     l.spot_size = math.radians(cono)
     l.spot_blend = 0.65
@@ -917,7 +918,7 @@ def cinta_trozo(nombre, w, h, loc, rot=(0, 0, 0)):
 
 
 def edificio(nombre, w=0.12, d=0.10, h=0.22, color=None, ventanas=(3, 5), luz=1.0, techo=True,
-             tanque=None, toldo=None, pintado=True, modo="completo", vuelta=0.03):
+             tanque=None, toldo=None, pintado=True, modo="completo", vuelta=0.03, techo_pintado=False):
     """Edificio de cartón con ventanas recortadas de verdad y luz cálida adentro. Origen al pie, al centro;
     el frente mira hacia -Y.
     modo «completo»: cuatro paredes y techo. modo «fachada»: solo el frente y dos vueltas cortas (vuelta, en m),
@@ -940,8 +941,9 @@ def edificio(nombre, w=0.12, d=0.10, h=0.22, color=None, ventanas=(3, 5), luz=1.
         pd.rotation_euler = (0, 0, math.pi / 2)
         piezas += [pa, pi, pd]
         if techo:
-            piezas.append(caja(nombre + "-techo", (w - 0.004, d - 0.004, T), (0, 0, h - T * 1.5), carton("oscuro")))
-            piezas.append(caja(nombre + "-cornisa", (w + 0.006, d + 0.006, 0.006), (0, 0, h - 0.003), carton("oscuro"),
+            arriba = cartulina(color) if (techo_pintado and color and pintado) else carton("oscuro")
+            piezas.append(caja(nombre + "-techo", (w - 0.004, d - 0.004, T), (0, 0, h - T * 1.5), arriba))
+            piezas.append(caja(nombre + "-cornisa", (w + 0.006, d + 0.006, 0.006), (0, 0, h - 0.003), arriba,
                                bisel=0.0008))
         if luz > 0 and pintado:
             piezas.append(caja(nombre + "-luz", (w - 0.016, d - 0.016, h - 0.02), (0, 0, h / 2), luz_calida(1.6 * luz, variar=True)))
@@ -985,7 +987,7 @@ def edificio(nombre, w=0.12, d=0.10, h=0.22, color=None, ventanas=(3, 5), luz=1.
     return padre(piezas, nombre)
 
 
-def figurita(nombre="figurita", chamarra=None, gorra=None):
+def figurita(nombre="figurita", chamarra=None, gorra=None, pose="quieto", escala=1.0):
     """Figurita de plástico pintada a mano, 4 cm: gorra mostaza, chamarra turquesa con cierre, jeans y tenis.
     Origen al pie; mira hacia -Y."""
     chamarra = chamarra or PALETA["turquesa"]
@@ -1013,11 +1015,21 @@ def figurita(nombre="figurita", chamarra=None, gorra=None):
     p.append(caja(n + "-cierre", (0.0006, 0.0004, 0.0108), (0, -0.0037, 0.0238), plastico("#F3E6CF", 0.3)))
     p.append(cilindro(n + "-cuello-ch", 0.0038, 0.0022, (0, 0, 0.0301), ch_osc, v=32, bisel=0.0008))
     p.append(cilindro(n + "-cuello", 0.0022, 0.002, (0, 0, 0.0315), piel, v=24))
+    brazos = {
+        "quieto": {-1: ((0.0077, -0.0005, 0.0222), (0.0073, -0.0018, 0.0172)), 1: ((0.0077, -0.0005, 0.0222), (0.0073, -0.0018, 0.0172))},
+        "saluda": {-1: ((0.0077, -0.0005, 0.0222), (0.0073, -0.0018, 0.0172)), 1: ((0.0108, -0.0008, 0.0322), (0.0112, -0.0014, 0.0388))},
+        "carga": {-1: ((0.0088, -0.0012, 0.0332), (0.0052, -0.0016, 0.0408)), 1: ((0.0088, -0.0012, 0.0332), (0.0052, -0.0016, 0.0408))},
+        "sorpresa": {-1: ((0.0106, -0.0004, 0.0312), (0.0128, -0.0012, 0.0372)), 1: ((0.0106, -0.0004, 0.0312), (0.0128, -0.0012, 0.0372))},
+        "senala": {-1: ((0.0077, -0.0005, 0.0222), (0.0073, -0.0018, 0.0172)), 1: ((0.0082, -0.0045, 0.0262), (0.0088, -0.0098, 0.0276))},
+    }[pose]
     for s_ in (-1, 1):
-        hombro, codo, muneca = (s_ * 0.0064, 0, 0.0278), (s_ * 0.0077, -0.0005, 0.0222), (s_ * 0.0073, -0.0018, 0.0172)
+        (cx, cy, cz), (mx, my, mz) = brazos[s_]
+        hombro, codo, muneca = (s_ * 0.0064, 0, 0.0278), (s_ * cx, cy, cz), (s_ * mx, my, mz)
         p.append(capsula(n + f"-brazo{s_}", 0.0021, 0, hombro, codo, ch))
         p.append(capsula(n + f"-antebrazo{s_}", 0.0019, 0, codo, muneca, ch))
-        p.append(esfera(n + f"-mano{s_}", 0.0017, (s_ * 0.0072, -0.0021, 0.0158), piel, 2, (0.9, 1, 1.1)))
+        d = Vector(muneca) - Vector(codo)
+        mano = Vector(muneca) + d.normalized() * 0.0014
+        p.append(esfera(n + f"-mano{s_}", 0.0017, tuple(mano), piel, 2, (0.95, 1, 1.05)))
     p.append(esfera(n + "-cabeza", 0.0047, (0, 0, 0.0352), piel, 3, (1, 0.96, 1.06)))
     p.append(esfera(n + "-pelo", 0.0048, (0, 0.0012, 0.0347), pelo, 3, (1.02, 1, 0.86)))
     for s_ in (-1, 1):
@@ -1032,7 +1044,7 @@ def figurita(nombre="figurita", chamarra=None, gorra=None):
                   rot=(math.radians(-8), 0, 0)))
     p.append(esfera(n + "-boton", 0.0006, (0, 0.0003, 0.0415), g, 2))
     todos = [o for o in bpy.context.scene.objects if o.name.startswith(n + "-") and o.parent is None]
-    return padre(todos, n)
+    return padre(todos, n, escala=escala)
 
 
 def semaforo(nombre, alto=0.055):
