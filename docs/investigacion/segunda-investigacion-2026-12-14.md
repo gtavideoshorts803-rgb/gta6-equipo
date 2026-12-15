@@ -239,4 +239,17 @@ Lo que se deduce:
 - Shorts: a unas 2,400 vistas al día (las de 48 horas), los 3 millones en 90 días piden unas 14 veces más.
 - Suscriptores: 1 por cada 1,000 vistas. Con 2,400 vistas al día, los 500 llegarían hacia julio de 2027.
 - Nadie regresa (0% de habituales): falta una serie que dé razones para volver.
-- Falta todavía: la página «Ganar dinero» (horas públicas de video largo en 365 días y vistas válidas de Shorts en 90 días) y la pestaña «Contenido», con videos largos y Shorts por separado.
+- Falta todavía la pestaña «Contenido», con videos largos y Shorts por separado.
+
+### Página «Ingresos en YouTube» (captura del 15 de diciembre; datos al 9 de diciembre)
+
+| Requisito del nivel de 500 | Dónde estamos | Meta |
+|---|---|---|
+| Suscriptores | 14 | 500 |
+| Videos subidos en 90 días | 3 (cumplido) | 3 |
+| Horas de visualización válidas en 365 días | 0 | 3,000 |
+| Visualizaciones válidas de Shorts en 90 días | 1,700 | 3,000,000 |
+
+- Los datos son del 9 de diciembre: no cuentan el pico del 10 ni el video largo «Empantanado» (11 de diciembre). Las 0 horas son de antes del primer video largo.
+- La verificación en dos pasos sigue sin configurar. Es un requisito para poder solicitar: se hace ya, en la cuenta de Google del canal.
+- Si se mantienen unas 2,400 vistas al día, en 90 días serían unas 216,000 vistas de Shorts: el 7% de los 3 millones.
