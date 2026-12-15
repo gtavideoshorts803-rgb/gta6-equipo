@@ -12,7 +12,7 @@ GTA 6 pide más de 200 GB, pero una PS5 solo tiene 16 GB de memoria. ¿Cómo cab
 
 Explicación simplificada de técnicas comunes en juegos de mundo abierto. Rockstar no ha detallado cómo funciona su motor.
 
-Narración con voz de IA. La maqueta está hecha en 3D por código (Blender); los efectos de sonido también.
+Narración con voz de IA. La maqueta está hecha en 3D por código y animada cuadro por cuadro en Blender; los efectos de sonido también se hicieron por código.
 
 Fuentes:
 - Tamaño de descarga (más de 200 GB): TweakTown y GTABoom.

@@ -1691,7 +1691,7 @@ def a10b(s, a):
 
 # cuánto sube la imagen (fracción del alto) para que lo importante quede arriba de los subtítulos
 # y fuera de los botones de abajo; mueve el encuadre sin cambiar la perspectiva
-SUBE = {"03a": 0.06, "03b": 0.08, "04b": 0.08, "05a": 0.10, "05d": 0.12, "06a": 0.15, "06c": 0.15, "08a": 0.10, "08c": 0.10, "08d": 0.10, "09a": 0.10}
+SUBE = {"02c": 0.10, "03a": 0.06, "03b": 0.08, "04b": 0.08, "05a": 0.10, "05d": 0.12, "06a": 0.15, "06c": 0.15, "08a": 0.10, "08c": 0.10, "08d": 0.10, "09a": 0.10}
 
 
 def main():
