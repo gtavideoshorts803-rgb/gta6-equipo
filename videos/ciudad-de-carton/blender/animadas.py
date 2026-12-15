@@ -299,7 +299,7 @@ def a02a(s, a):
     """«El juego pide más de doscientos gigas.» La puerta del refri se abre de golpe: está retacado de ciudad.
     El letrero brota en «doscientos» y la figurita brinca del susto."""
     T.cocina(con_tabla=False)
-    T.letrero("+200 GB", 0.0, -0.04, ancho=0.065, palillo=0.1, giro=-8)
+    T.letrero("+200 GB", -0.012, -0.04, ancho=0.065, palillo=0.1, giro=-8)
     t.camara(s, (0.0, -0.36, 0.17), (-0.045, 0.05, 0.16), lente=35, foco=0.4, f=8)
     refri = bpy.data.objects["refri"]
     puerta = bpy.data.objects["refri-puerta-g"]
@@ -971,18 +971,18 @@ def a06a(s, a):
     a.actor(ch.objetos())
     T.letrero("PS5", -0.015, -0.075, ancho=0.042, palillo=0.03, giro=8, fondo=P["turquesa"], tinta=P["crema"])
     T.letrero("5.5 GB/s", -0.01, 0.03, ancho=0.075, palillo=0.13, giro=4)
-    t.camara(s, (0.03, -0.34, 0.13), (0.04, 0.0, 0.13), lente=30, foco=0.34, f=9)
+    t.camara(s, (0.03, -0.34, 0.13), (0.04, 0.0, 0.10), lente=30, foco=0.31, f=9)
     brota(a, etq("PS5"), a.p("pe"), dura=0.5, vol=0.16)
     brota(a, etq("5.5 GB/s"), a.p("cinco", 1), dura=0.6, vol=0.22)
     a.completo = True
-    m = muneco(a, 0.06, -0.085, -25)
+    m = muneco(a, 0.065, -0.045, -25)
 
     @a.cada
     def _(tt):
         ch.pon(tt)
         mg.location = (-0.02 + 0.0005 * onda(tt, 0.16), 0.0, 0)
         m.reposo()
-        m.pon(0.06, -0.085, -25)
+        m.pon(0.065, -0.045, -25)
         m.tronco(adelante=-6 + 1.5 * onda(tt, 0.3), lado=3 * onda(tt, 0.45))
         m.brazo(1, adelante=150, alza=20, codo=110)  # se agarra la gorra
         m.brazo(-1, alza=35 + 8 * onda(tt, 0.3), codo=20)
@@ -1012,7 +1012,7 @@ def a06b(s, a):
     borde = salida + Vector((0, 0.006, -0.0045))
     t_cuatro = a.p("cuatro")
     # más allá de la punta del popote, de frente: la canica rueda hacia ella
-    xf, yf, gf = 0.034, 0.118, 8
+    xf, yf, gf = 0.027, 0.118, 8
     m = muneco(a, xf, yf, gf)
 
     @a.cada
@@ -1157,7 +1157,7 @@ def a07a(s, a):
     for c in rj.cuadras:
         rj.pon(c, True)
     mc = marco_animado(a)
-    t.camara(s, (0.035, -0.17, 0.095), (0.0, 0.12, 0.04), lente=35, foco=0.13, f=8)
+    t.camara(s, (0.04, -0.25, 0.15), (0.0, -0.03, 0.0), lente=24, foco=0.2, f=9)
     t_todo, t_asom, t_vent, t_cam = a.p("todo"), a.p("Asomate"), a.p("ventanita"), a.p("camara")
     m = muneco(a, 0.0, -0.105, 180)
 
@@ -1190,7 +1190,7 @@ def a07b(s, a):
     m = muneco(a, 0.0, -0.08, 180)
     a.actor(rj.objetos())
     a.completo = True
-    t.camara(s, (0.0, -0.12, 0.6), (0.0, 0.085, 0.0), lente=30, foco=0.62, f=11)
+    t.camara(s, (0.0, -0.28, 0.42), (0.0, -0.02, 0.0), lente=26, foco=0.45, f=11)
     t_no = a.p("no")
 
     @a.cada
@@ -1200,7 +1200,7 @@ def a07b(s, a):
                 rj.pon(c, True)
                 continue
             t0 = t_no + 0.012 * (abs(c["ang"]) - rj.semi)
-            rj.pon(c, tt >= t0, brinco=brinquito(tt, t0 - 0.05, 0.2))
+            rj.pon(c, tt < t0, brinco=brinquito(tt, t0 - 0.05, 0.2))
         m.reposo()
         m.pon(0.0, -0.08, 180)
 
@@ -1255,7 +1255,7 @@ def a07d(s, a):
     a.completo = True
     T.letrero("30/s", -0.075, -0.075, ancho=0.07, palillo=0.05, giro=0, fondo=P["mostaza"], tinta=P["sombra"])
     brota(a, etq("30/s"), a.p("treinta"), dura=0.6, vol=0.22)
-    t.camara(s, (0.0, -0.12, 0.6), (0.0, 0.085, 0.0), lente=30, foco=0.62, f=11)
+    t.camara(s, (0.0, -0.28, 0.42), (0.0, -0.02, 0.0), lente=26, foco=0.45, f=11)
     t_rec = a.p("recalcula")
     o = Vector((0.0, -0.05))
 
