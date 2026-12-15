@@ -5,3 +5,4 @@
 - Cada ficha nueva va aquí como `AAAA-MM-DD-tema-corto.md`, una pregunta por ficha.
 
 Lo que contradiga al repo no se corrige en la ficha: se lleva a la junta.
+- `resumen-plan-cobrar.mp3`: resumen en voz (1 min 34 s) del plan para cobrar y de la segunda investigación, del 15 de diciembre de 2026. Voz de IA (Kokoro).
