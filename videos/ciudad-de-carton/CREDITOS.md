@@ -2,11 +2,13 @@
 
 ## Imagen
 
-- Todo es 3D hecho por código en este proyecto: edificios, coches, palmeras, tren, mapas, refri, cajas, canicas, letreros y figurita.
-- Las texturas (cartón, cartulina, lija, aserrín, madera, tapete, resina, ventanas, semitono, pintura y cinta) se dibujan con canvas al momento (`src/lib/texturas.ts`), con semillas fijas.
-- No se descargó ningún modelo, imagen, captura ni mapa.
-- Los mapas son islas inventadas al azar (`texMapa`). No copian ningún mapa real ni del juego.
-- No hay logos, personajes, música ni tipografía de Rockstar o de PlayStation. «GTA 6», «PS4» y «PS5» solo salen como texto simple.
+- Todo es una maqueta 3D hecha por código en Blender (`blender/taller.py`, `blender/piezas.py` y `blender/tomas.py`): mesa, tapete, edificios, coches, palmeras, tren, mapas, refri, cajas, canicas, letreros y figurita.
+- Se renderiza con Cycles, con luz de lámpara, sombras y desenfoque de lente reales. Cada toma es una imagen fija; el movimiento de cámara, el grano y la viñeta se agregan al armar en Remotion.
+- Los materiales (cartón con su corrugado, cartulina, madera, plástico, cinta, albanene) son nodos procedurales. El tapete, las calles, los mapas y el anuncio de medio tono se dibujan con Pillow al momento, con semillas fijas.
+- No se descargó ningún modelo, imagen, captura ni mapa. No se usó nada de Poly Haven.
+- Los mapas son islas inventadas. No copian ningún mapa real ni del juego.
+- No hay logos, personajes, música ni tipografía de Rockstar o de PlayStation. «GTA 6», «PS4» y «PS5» solo salen como texto simple en letreros de papel.
+- El letrero del final dice «HEX RECORDS», la marca del equipo.
 
 ## Sonido
 
@@ -27,11 +29,13 @@
 
 ## Letra
 
-- Baloo 2 ExtraBold, de The Baloo 2 Project Authors, con licencia SIL Open Font License 1.1 (`public/fonts/LICENCIA-Baloo2.txt`). Vino del paquete `@fontsource/baloo-2`.
+- Baloo 2 ExtraBold, de The Baloo 2 Project Authors, con licencia SIL Open Font License 1.1 (`public/fonts/LICENCIA-Baloo2.txt` y `blender/fuentes/LICENCIA-Baloo2.txt`). Vino del paquete `@fontsource/baloo-2`. Se usa en los subtítulos y en los letreros de la maqueta.
+- Orbitron ExtraBold, de The Orbitron Project Authors, con licencia SIL Open Font License 1.1 (`blender/fuentes/LICENCIA-Orbitron.txt`). Vino del paquete `@fontsource/orbitron`. Solo en el letrero «HEX RECORDS».
 
 ## Herramientas
 
-- Remotion 4, React Three Fiber, three.js y postprocessing (desenfoque de lente).
+- Blender 5.3 (módulo `bpy`) con Cycles, para la maqueta.
+- Remotion 4, para armar las tomas, los subtítulos, los efectos y la voz.
 - La mezcla final se normaliza con ffmpeg (`loudnorm`) a −14 LUFS y −1 dBTP.
 
 ## Datos del guion y sus fuentes
