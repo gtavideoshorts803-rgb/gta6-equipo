@@ -19,7 +19,7 @@ for r in "${RANGOS[@]}"; do
   salida="out/partes/escena-$id.mp4"
   [ -f "$salida" ] && continue
   echo "== escena $id (cuadros $a-$b)"
-  npx remotion render CiudadDeCarton "$salida.tmp.mp4" --frames="$a-$b" --gl=swangle --log=error
+  npx remotion render CiudadDeCarton "$salida.tmp.mp4" --frames="$a-$b" --gl=swangle --concurrency=4 --log=error
   mv "$salida.tmp.mp4" "$salida"
 done
 

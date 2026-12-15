@@ -167,7 +167,7 @@ const Popote: React.FC = () => {
   }, []);
   const z0 = B4[2] + 0.25;
   const largo = PUNTA[2] - z0;
-  const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, side: THREE.DoubleSide });
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, side: THREE.DoubleSide }), [tex]);
   return (
     <group>
       <mesh position={[PUNTA[0], PUNTA[1] + 0.16, z0 + largo / 2]} rotation={[Math.PI / 2, 0, 0]} castShadow material={mat}>

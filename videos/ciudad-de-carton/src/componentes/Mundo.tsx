@@ -96,9 +96,10 @@ export const Mundo: React.FC<{
       <Taller />
       {children}
       <EffectComposer multisampling={4}>
+        {/* el foco se cambia en vivo (focusDistance/focusRange); con worldFocus* se rehace el efecto en cada cuadro */}
         <DepthOfField
-          worldFocusDistance={foco}
-          worldFocusRange={camara.rango ?? foco * 0.14}
+          focusDistance={foco}
+          focusRange={camara.rango ?? foco * 0.14}
           bokehScale={(camara.bokeh ?? 5) * escala}
           resolutionScale={0.5}
         />
