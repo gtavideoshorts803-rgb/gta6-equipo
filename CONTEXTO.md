@@ -515,4 +515,4 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Lo primero que puede pagar: regalos de Instagram (500 seguidores, México incluido) y estrellas de Facebook (500 seguidores durante 30 días; México, sin confirmar en una página actual).
 - Mínimos de pago: AdSense 1,200 pesos o 100 dólares; TikTok 50 dólares, el día 15 de cada mes.
 - Rockstar solo tolera el uso no comercial y ocasional. Shopping, TikTok Shop, afiliados y patrocinios con tomas del juego quedan fuera. Escribir a Take-Two, solo con asesoría.
-- Fernando es el único que hace voz, subida, aprobación y números: hay que repartir permisos.
+- Fernando hace hoy la voz, la subida, la aprobación y los números. El 15 de diciembre el dueño aclaró que Emiliano y Hugo ya tienen los mismos permisos: falta repartir quién hace cada cosa y una narración de respaldo.
