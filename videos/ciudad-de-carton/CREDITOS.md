@@ -3,7 +3,9 @@
 ## Imagen
 
 - Todo es una maqueta 3D hecha por código en Blender (`blender/taller.py`, `blender/piezas.py` y `blender/tomas.py`): mesa, tapete, edificios, coches, palmeras, tren, mapas, refri, cajas, canicas, letreros y figurita.
-- Se renderiza con Cycles, con luz de lámpara, sombras y desenfoque de lente reales. Cada toma es una imagen fija; el movimiento de cámara, el grano y la viñeta se agregan al armar en Remotion.
+- Se renderiza con Cycles, con luz de lámpara, sombras y desenfoque de lente reales.
+- Está animada cuadro por cuadro, como stop motion, a 12 cuadros por segundo (`blender/anim.py` y `blender/animadas.py`). La figurita tiene brazos, cabeza, ojos y cuerpo que se mueven, y cada gesto cae en la palabra que dice la voz (`scripts/plan-tomas.ts` saca los tiempos de `src/data/tiempos.json`).
+- El grano, la viñeta y los subtítulos se agregan al armar en Remotion.
 - Los materiales (cartón con su corrugado, cartulina, madera, plástico, cinta, albanene) son nodos procedurales. El tapete, las calles, los mapas y el anuncio de medio tono se dibujan con Pillow al momento, con semillas fijas.
 - No se descargó ningún modelo, imagen, captura ni mapa. No se usó nada de Poly Haven.
 - Los mapas son islas inventadas. No copian ningún mapa real ni del juego.
@@ -12,7 +14,10 @@
 
 ## Sonido
 
-- **Voz:** narración con IA, generada en local con Kokoro (`kokoro-onnx`, voz `em_alex`, español latino `es-419`). El guion está en `src/data/guion.ts` y se genera con `scripts/voz.py`.
+- **Voz:** narración con IA. El guion está en `src/data/guion.ts`.
+  - Escena 1: ElevenLabs, modelo `eleven_v4`, voz «Isaac» de su biblioteca, con etiquetas de emoción (`public/audio/eleven/`).
+  - Escenas 2 a 10, mientras no haya saldo de ElevenLabs: Kokoro en local (`kokoro-onnx`, voz `em_alex`, español latino `es-419`), con `scripts/voz.py`.
+  - Para publicar con fines comerciales, la voz de ElevenLabs debe salir de un plan de pago.
 - **Tiempos de cada palabra:** faster-whisper (modelo `small`), en local.
 - **Efectos (todos sintetizados por código en `scripts/efectos.py`, semilla fija, sin grabaciones de nadie):**
   - `carton-0..2`: golpe de cartón (ruido filtrado con caída corta).

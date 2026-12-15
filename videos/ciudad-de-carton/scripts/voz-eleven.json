@@ -1,0 +1,16 @@
+{
+  "nota": "Texto con etiquetas de emoción para ElevenLabs (modelo eleven_v4, voz «Isaac»). Se dice tal cual; las etiquetas no se leen. Cada escena se guarda en public/audio/eleven/escena-XX.mp3 y luego se corre scripts/voz.py. Una sola toma por escena: no se repite si sale algo raro, se corrige el texto.",
+  "modelo": "eleven_v4",
+  "escenas": {
+    "1": "[curious] Mira esta ciudad. Parece completa, ¿verdad? [mischievously] Pues dale la vuelta... [laughs] ¡puro cartón! Ge te a seis hace algo parecido: [conspiratorial] lo que no estás viendo, tu consola no lo dibuja en pantalla.",
+    "2": "[excited] El juego pide más de doscientos gigas. [surprised] La memoria de una pe ese cinco es de... dieciséis. [warmly] Es como un refri lleno y una tabla de picar chiquita: solo sacas lo que vas a cocinar.",
+    "3": "[conspiratorial] Antes, los juegos hacían trampa. [playfully] Puertas lentísimas. Pasillos en zigzag. [sighs] Un tranvía donde no pasaba nada. [whispers] No era suspenso: era el disco, cargando a escondidas.",
+    "4": "[serious] Pero este mapa es más o menos el doble que el de ge te a cinco. [emphatic] Y en plena carretera no puedes poner una puerta lenta.",
+    "5": "[warmly] Piensa en un trenecito con pocas vías. [excited] Quitas las de atrás y las pones adelante, ¡antes de que llegue! [curious] El mapa funciona igual: solo están puestos los pedazos que tienes cerca. [playfully] Con la gente y los coches, lo mismo.",
+    "6": "[amazed] El disco de una pe ese cinco lee cinco gigas y medio por segundo, ¡unas cien veces más que el de pe ese cuatro! [laughs] Es pasar de un popote a una manguera de bomberos.",
+    "7": "[curious] Y tampoco se dibuja todo. Asómate por una ventanita de cartón: esa es tu cámara. [conspiratorial] Lo que queda fuera, no se pinta. Lo que tapa un edificio, tampoco. [excited] Y se recalcula unas treinta veces por segundo.",
+    "8": "[curious] ¿Y lo lejano? [warmly] Es como un anuncio de carretera: de lejos, perfecto; de cerca, puros puntitos. [mischievously] Ese edificio es casi un bloque. Te acercas, y... ¡lo cambian por el bueno!",
+    "9": "[surprised] ¿Y si un árbol sale de la nada? [laughs] El tren alcanzó al que ponía las vías. [playfully] Eso es el pop in.",
+    "10": "[warmly] Así que no recorres una ciudad terminada: te la arman enfrente, pieza por pieza. [excited] Sígueme, y te enseño el siguiente truco."
+  }
+}

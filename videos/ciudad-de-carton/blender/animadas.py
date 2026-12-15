@@ -345,7 +345,7 @@ def a02b(s, a):
     """«La memoria de una pe ese cinco es de dieciséis.» Brotan los letreros en la tabla chiquita; la figurita,
     detrás, la mide con las manos: así de chiquita."""
     T.cocina(en_tabla=0)
-    T.letrero("16 GB", 0.095, -0.025, z=0.009, ancho=0.05, palillo=0.03, giro=-12)
+    T.letrero("16 GB", 0.083, -0.025, z=0.009, ancho=0.05, palillo=0.03, giro=-12)
     T.letrero("PS5", 0.055, -0.045, z=0.009, ancho=0.03, palillo=0.012, giro=-20, fondo=P["turquesa"], tinta=P["crema"])
     t.camara(s, (0.11, -0.23, 0.12), (0.08, -0.025, 0.025), lente=40, foco=0.25, f=8)
     brota(a, etq("PS5"), a.p("pe"), dura=0.5, vol=0.16)
@@ -612,19 +612,19 @@ def a04a(s, a):
     """«Pero este mapa es más o menos el doble que el de ge te a cinco.» Brota la etiqueta del mapa grande,
     la figurita abre los brazos en «doble» y el mapa chico entra deslizándose."""
     T.ambiente(lampara=(-0.5, -0.3, 0.8), objetivo=(0, 0.03, 0.0), focos=0.6)
-    pz.mapa("mapa6", 0.2, 0.14, semilla=61, islas=2, loc=(-0.012, 0.115, 0), giro=math.radians(4))
-    m5 = pz.mapa("mapa5", 0.141, 0.099, semilla=52, islas=1, loc=(0.02, -0.025, 0.0004), giro=math.radians(-6))
-    T.letrero("GTA 6", -0.06, 0.062, z=0.0015, ancho=0.07, plano=True, giro=4, fondo=P["sombra"], tinta=P["crema"])
-    T.letrero("GTA 5", 0.0, -0.05, z=0.0042, ancho=0.06, plano=True, giro=-6, fondo=P["sombra"], tinta=P["crema"])
-    T.letrero("~×2", -0.07, -0.005, z=0.0002, ancho=0.065, plano=True, giro=8, fondo=P["mostaza"], tinta=P["sombra"])
+    pz.mapa("mapa6", 0.2, 0.14, semilla=61, islas=2, loc=(-0.012, 0.13, 0), giro=math.radians(4))
+    m5 = pz.mapa("mapa5", 0.141, 0.099, semilla=52, islas=1, loc=(0.035, 0.07, 0.0018), giro=math.radians(-6))
+    T.letrero("GTA 6", -0.072, 0.178, z=0.004, ancho=0.07, plano=True, giro=4, fondo=P["sombra"], tinta=P["crema"])
+    T.letrero("GTA 5", 0.015, 0.045, z=0.0056, ancho=0.06, plano=True, giro=-6, fondo=P["sombra"], tinta=P["crema"])
+    T.letrero("~×2", -0.075, 0.03, z=0.0002, ancho=0.065, plano=True, giro=8, fondo=P["mostaza"], tinta=P["sombra"])
     e5 = etq("GTA 5")
-    t.camara(s, (0.0, -0.09, 0.42), (0.0, 0.035, 0.0), lente=35, foco=0.44, f=10)
+    t.camara(s, (0.0, -0.065, 0.42), (0.0, 0.06, 0.0), lente=35, foco=0.44, f=10)
     brota(a, etq("GTA 6"), a.p("mapa"), dura=0.5, tumba=0, vol=0.14)
     brota(a, etq("~×2"), a.p("doble"), dura=0.6, tumba=0, vol=0.22)
     a.actor(m5, e5)
     b5, be = tuple(m5.location), tuple(e5.location)
     t_que, t_cinco, t_doble, t_mapa = a.p("que"), a.p("cinco"), a.p("doble"), a.p("mapa")
-    m = muneco(a, -0.085, -0.075, 200)
+    m = muneco(a, -0.09, 0.008, 200)
 
     @a.cada
     def _(tt):
@@ -636,7 +636,7 @@ def a04a(s, a):
         e5.location = (be[0] + 0.03 * (1 - u), be[1] + dy, be[2])
         e5.rotation_euler = (math.radians(-90), 0, gz)
         m.reposo()
-        m.pon(-0.085, -0.075, 200)
+        m.pon(-0.09, 0.008, 200)
         voltea = suave(tramo(tt, t_cinco - 0.2, t_cinco + 0.05))
         m.salto(tt, t_cinco - 0.3, dura=0.3, alto=0.005, giro=(200, 120))
         sen = suave(tramo(tt, t_mapa - 0.1, t_mapa + 0.2)) * (1 - suave(tramo(tt, t_doble - 0.4, t_doble - 0.15)))
@@ -1689,6 +1689,11 @@ def a10b(s, a):
 
 # ---------------------------------------------------------------- correr
 
+# cuánto sube la imagen (fracción del alto) para que lo importante quede arriba de los subtítulos
+# y fuera de los botones de abajo; mueve el encuadre sin cambiar la perspectiva
+SUBE = {"03a": 0.06, "03b": 0.08, "04b": 0.08, "05a": 0.10, "08d": 0.06, "09a": 0.10}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tomas", required=True)
@@ -1706,6 +1711,7 @@ def main():
         s = t.limpia(a.calidad)
         toma = A.Toma(i, plan[i])
         ANIMADAS[i](s, toma)
+        s.camera.data.shift_y -= SUBE.get(i, 0.0)
         carpeta = os.path.abspath(os.path.join(a.salida, a.calidad, i))
         if a.blend:
             os.makedirs(carpeta, exist_ok=True)
