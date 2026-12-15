@@ -179,7 +179,7 @@ def pegar(lienzo, spr, x, y):
 
 
 # ---------- subtítulos estilo "Texto" ----------
-def partir_frase(fr, clave, maximo=8):
+def partir_frase(fr, clave, maximo=6):
     """Divide una frase larga en tarjetas de hasta `maximo` palabras."""
     ps = fr["palabras"]
     if len(ps) <= maximo:
@@ -207,12 +207,12 @@ def limpia(w):
 
 class Tarjetas:
     def __init__(self, tiempos, plan, total):
-        self.f_chica = ImageFont.truetype(letra_o("Inter-Regular.otf"), int(plan.get("tam_chica", 52)))
+        self.f_chica = ImageFont.truetype(letra_o("Inter-Regular.otf"), int(plan.get("tam_chica", 40)))
         self.ruta_grande = letra_o("InterDisplay-Black.otf", "Inter-Black.otf")
-        self.tam_grande = int(plan.get("tam_grande", 132))
+        self.tam_grande = int(plan.get("tam_grande", 88))  # 15 de diciembre de 2026: más chicos (los gigantes se ven de baja calidad)
         self.grad = DEGRADADOS.get(plan.get("color_clave", "amarillo"), DEGRADADOS["amarillo"])
         self.centro_y = int(plan.get("subtitulos_y", 1345))
-        self.ancho_max = 920
+        self.ancho_max = 860
         frases_plan = plan["frases"]
         piezas = []
         for i, fr in enumerate(tiempos["frases"]):
@@ -237,9 +237,9 @@ class Tarjetas:
         tam = self.tam_grande
         while True:
             fg = ImageFont.truetype(self.ruta_grande, tam)
-            if fg.getlength(limpia(grande["w"])) <= self.ancho_max or tam <= 64:
+            if fg.getlength(limpia(grande["w"])) <= self.ancho_max or tam <= 56:
                 break
-            tam -= 6
+            tam -= 4
         g_spr, g_pad, g_alto = sprite_texto(limpia(grande["w"]), fg, grad=self.grad, sombra=0.8)
 
         def lineas(palabras):

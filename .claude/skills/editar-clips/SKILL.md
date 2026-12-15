@@ -31,6 +31,7 @@ Del canal (`CLAUDE.md` y `CONTEXTO.md`):
 ## Las referencias (carpeta "Referencias" de Drive)
 
 - **"Texto" → tipografía de los subtítulos.** La palabra importante va grande, gruesa y sin remates (Inter Display Black), con degradado más fuerte en las puntas (amarillo por omisión). El resto va chiquito y en letra fina (Inter Regular), pegado arriba y abajo de la palabra grande. Sombra oscura suave alrededor, para que se lea sobre cualquier fondo. Cada palabra cae desde arriba, se pasa un poquito y regresa a su lugar como pelota, justo cuando la voz la dice.
+  - **Tamaño (15 de diciembre de 2026, pedido del dueño):** medianos, no gigantes. Un subtítulo enorme se ve de baja calidad. En el cuadro de 1080 de ancho, la palabra grande mide 88 px (se achica hasta 56 si no cabe) y el resto, 40 px. Cada tarjeta lleva 6 palabras como máximo. No subas `tam_grande` ni `tam_chica` en `plan.json` salvo que el dueño lo pida.
 - **"Misiones" → animaciones y armado.** El juego llena casi toda la pantalla vertical (caja de 1080×1420, de y=250 a y=1670) y arriba y abajo va el mismo video borroso. Cortes rápidos (cada 1.5 a 4 segundos). Empuje lento de cámara en cada tramo. Lo largo se acelera con estela de movimiento. Flechas rojas que caen y rebotan sobre el lugar al que hay que ir. Acercamiento al mapa cuando se ve el mapa del juego. Narración en segunda persona que te lleva paso a paso ("sales de aquí, hablas con este señor, sigues hasta…").
 
 Todo eso ya lo hace `herramientas/render.py`; tú solo decides qué tramos, qué frases y dónde van las flechas.
