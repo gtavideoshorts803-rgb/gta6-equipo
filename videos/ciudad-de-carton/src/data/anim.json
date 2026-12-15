@@ -9,7 +9,7 @@
     "vol": 0.16
    }
   ],
-  "calidad": "anim-mini"
+  "calidad": "anim"
  },
  "01b": {
   "n": 46,
@@ -21,7 +21,7 @@
     "vol": 0.2
    }
   ],
-  "calidad": "anim-mini"
+  "calidad": "anim"
  },
  "01c": {
   "n": 82,
@@ -63,6 +63,6 @@
     "vol": 0.2
    }
   ],
-  "calidad": "anim-mini"
+  "calidad": "anim"
  }
 }

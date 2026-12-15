@@ -24,6 +24,7 @@ from mathutils import Vector  # noqa: E402
 
 import taller as t  # noqa: E402
 import tomas as T  # noqa: E402
+import piezas as pz  # noqa: E402
 import anim as A  # noqa: E402
 from anim import tramo, suave, sale, rebota, resorte, mezcla, onda  # noqa: E402
 from taller import PALETA as P  # noqa: E402
@@ -299,13 +300,15 @@ def a02a(s, a):
     El letrero brota en «doscientos» y la figurita brinca del susto."""
     T.cocina(con_tabla=False)
     T.letrero("+200 GB", 0.0, -0.04, ancho=0.065, palillo=0.1, giro=-8)
-    t.camara(s, (0.0, -0.34, 0.15), (-0.045, 0.05, 0.115), lente=35, foco=0.38, f=8)
+    t.camara(s, (0.0, -0.36, 0.17), (-0.045, 0.05, 0.16), lente=35, foco=0.4, f=8)
     refri = bpy.data.objects["refri"]
     puerta = bpy.data.objects["refri-puerta-g"]
     minis = sorted([o for o in refri.children if o.name.startswith("refri-mini")], key=lambda o: o.name)
     base = {o.name: (tuple(o.location), tuple(o.rotation_euler)) for o in minis}
     a.actor(puerta, minis)
-    m = muneco(a, 0.058, -0.07, -55)
+    # arriba del refri, en la orilla de enfrente
+    xa, ya, za = -0.0638, 0.0407, 0.2506
+    m = muneco(a, xa, ya, 10, z=za)
     t_abre, t_200 = a.p("juego"), a.p("doscientos")
     brota(a, etq("+200 GB"), t_200, dura=0.6, vol=0.22)
     rx, ry, _ = puerta.rotation_euler
@@ -321,14 +324,15 @@ def a02a(s, a):
             o.location = (x, y, z + 0.004 * h)
             o.rotation_euler = (ax, ay, az + math.radians(7 * h * (1 if j % 2 else -1)))
         m.reposo()
-        m.pon(0.058, -0.07, -55)
+        m.pon(xa, ya, 10, za)
         sus = suave(tramo(tt, t_200 + 0.02, t_200 + 0.25))
-        mira = suave(tramo(tt, t_abre + 0.2, t_abre + 0.5))
-        m.tronco(adelante=1.2 * onda(tt, 1.6) - 7 * sus, lado=2 * mira)
+        mira = suave(tramo(tt, t_abre + 0.2, t_abre + 0.5)) * (1 - sus)
+        # se asoma hacia abajo a ver la puerta abierta y en «doscientos» brinca con los brazos arriba
+        m.tronco(adelante=1.2 * onda(tt, 1.6) + 14 * mira - 5 * sus, lado=-3 * mira)
         m.salto(tt, t_200, dura=0.32, alto=0.009)
         for s_ in (-1, 1):
             m.brazo(s_, alza=mezcla(6, 150, sus), adelante=10 * sus, codo=mezcla(8, 30, sus))
-        m.cabeza(giro=-38 * mira, asiente=-16 * mira - 6 * sus, inclina=6 * mira)
+        m.cabeza(giro=-30 * mira, asiente=22 * mira - 8 * sus, inclina=8 * mira)
         m.asombro(sus)
         m.parpadea(tt, cada=2.2)
 
@@ -376,10 +380,10 @@ def a02c(s, a):
     """«Es como un refri lleno y una tabla de picar chiquita: solo sacas lo que vas a cocinar.»
     La figurita carga un edificito sacado del refri, cruza a brincos y lo pone en la tabla."""
     T.cocina(k_quitar=(1,), en_tabla=1)
-    t.camara(s, (0.04, -0.3, 0.14), (0.01, -0.01, 0.05), lente=35, foco=0.3, f=9)
-    e = pz.mini_edificio("cargado", 0.022, 0.02, 0.045, P["turquesa"])
+    t.camara(s, (0.065, -0.3, 0.14), (0.035, -0.01, 0.05), lente=35, foco=0.3, f=9)
+    e = pz.mini_edificio("cargado", 0.016, 0.014, 0.03, P["turquesa"])
     a.actor(e)
-    pts = [(-0.03, -0.04), (-0.004, -0.052), (0.02, -0.06), (0.044, -0.066), (0.066, -0.068)]
+    pts = [(-0.012, -0.045), (0.008, -0.054), (0.028, -0.061), (0.048, -0.066), (0.066, -0.068)]
     giros = [30, 70, 95, 120, 145]
     t_refri, t_tabla, t_chiq = a.p("refri"), a.p("tabla"), a.p("chiquita")
     t_solo, t_vas, t_cocinar = a.p("solo"), a.p("vas"), a.p("cocinar")
@@ -443,7 +447,8 @@ def a03a(s, a):
     a.actor(puerta)
     t.camara(s, (0.09, -0.19, 0.06), (0.005, 0.03, 0.035), lente=38, foco=0.2, f=8)
     x0, y0 = 0.034, -0.012
-    m = muneco(a, x0, y0, 205)
+    g_puerta, g_camara, g_espera = -75, 15, -55
+    m = muneco(a, x0, y0, g_puerta)
     t_trampa, t_puertas, t_lent = a.p("trampa"), a.p("Puertas"), a.p("lentisimas")
     toques = [0.18, 0.4, 0.62]
     rx, ry, rz = puerta.rotation_euler
@@ -455,11 +460,11 @@ def a03a(s, a):
         paso = math.floor(u * 9) / 9
         puerta.rotation_euler = (rx, ry, rz - math.radians(55 * suave(paso) ** 1.3))
         m.reposo()
-        m.pon(x0, y0, 205)
+        m.pon(x0, y0, g_puerta)
         # voltea a la cámara para «trampa» y regresa a la puerta en «Puertas»
-        m.salto(tt, t_trampa - 0.45, dura=0.28, alto=0.004, giro=(205, 25))
+        m.salto(tt, t_trampa - 0.45, dura=0.28, alto=0.004, giro=(g_puerta, g_camara))
         if tt > t_puertas - 0.3:
-            m.salto(tt, t_puertas - 0.2, dura=0.28, alto=0.004, giro=(25, 200))
+            m.salto(tt, t_puertas - 0.2, dura=0.28, alto=0.004, giro=(g_camara, g_espera))
         toca = 1 - suave(tramo(tt, 0.75, 0.95))
         golpe = sum(brinquito(tt, t0 - 0.06, 0.16) for t0 in toques)
         picaro = suave(tramo(tt, t_trampa - 0.15, t_trampa + 0.1)) * (1 - suave(tramo(tt, t_puertas - 0.35, t_puertas - 0.15)))
@@ -475,11 +480,11 @@ def a03a(s, a):
         if picaro > 0:
             hombros(m, picaro * 0.7)
         if reloj > 0:
-            m.brazo(-1, adelante=78 * reloj, codo=95 * reloj, gira=-25 * reloj)
+            m.brazo(1, adelante=78 * reloj, codo=95 * reloj, gira=25 * reloj)
         if harto > 0:
             for s_ in (-1, 1):
                 m.brazo(s_, alza=10 * harto, codo=5 * harto)
-        m.cabeza(giro=-22 * reloj + 35 * harto, inclina=14 * picaro - 8 * harto,
+        m.cabeza(giro=22 * reloj + 55 * harto, inclina=14 * picaro - 8 * harto,
                  asiente=22 * reloj - 4 * harto)
         m.ojos_(mezcla(1.0, 0.55, max(picaro, harto)))
         if picaro < 0.5 and harto < 0.5:
@@ -554,7 +559,8 @@ def a03d(s, a):
     """«No era suspenso: era el disco, cargando a escondidas.» Detrás de la puerta giran los engranes y el
     «cargando»; la figurita se asoma, niega, se espanta y pide silencio."""
     T.ambiente(lampara=(0.5, 0.75, 0.7), objetivo=(0, 0.06, 0.04), focos=0.6, fuerza=0.7)
-    z = pz.caja_zapatos(puerta=12, abierta=True)
+    # la caja más alta: así la pared llena la parte de arriba del cuadro y no queda negro
+    z = pz.caja_zapatos(puerta=12, abierta=True, h=0.14)
     z.location = (0, 0.06, 0)
     engs = [pz.engrane("eng1", r=0.026, dientes=12, loc=(-0.035, 0.07, 0.045), color=P["mostaza"], cara=-1),
             pz.engrane("eng2", r=0.018, dientes=8, loc=(0.0065, 0.072, 0.034), giro=0.2, color=P["turquesa"], cara=-1),
@@ -567,8 +573,10 @@ def a03d(s, a):
         e.rotation_mode = "ZYX"
     rel = [1.0, -1.5, 2.0]
     a.actor(engs, d)
-    t.camara(s, (0.1, 0.33, 0.13), (0.0, 0.06, 0.04), lente=38, foco=0.3, f=8)
-    m = muneco(a, 0.016, -0.02, 165)
+    t.camara(s, (0.085, 0.24, 0.085), (0.02, 0.06, 0.042), lente=32, foco=0.19, f=8)
+    # adentro de la caja, junto al «cargando», de cara a la cámara
+    xf, yf, gf = 0.064, 0.036, 200
+    m = muneco(a, xf, yf, gf)
     t_sus, t_disco, t_carg, t_esc = a.p("suspenso"), a.p("disco"), a.p("cargando"), a.p("escondidas")
 
     @a.cada
@@ -579,7 +587,7 @@ def a03d(s, a):
             e.rotation_euler = (math.radians(-90), 0, vuelta * r_ + 0.004 * onda(tt, 0.25))
         disco.rotation_euler = (math.radians(90), 0, -math.radians(45) * math.floor(tt * 6))
         m.reposo()
-        m.pon(0.016, -0.02, 165)
+        m.pon(xf, yf, gf)
         niega = (1 - tramo(tt, t_sus + 0.5, t_sus + 0.7)) * tramo(tt, 0.0, 0.1)
         susto = suave(tramo(tt, t_disco - 0.05, t_disco + 0.15)) * (1 - suave(tramo(tt, t_esc - 0.25, t_esc)))
         shh = suave(tramo(tt, t_esc - 0.2, t_esc + 0.1))
@@ -814,7 +822,7 @@ def a05c(s, a):
     las losetas de atrás vuelan por encima y caen adelante."""
     T.ambiente(lampara=(-0.5, -0.35, 0.7), objetivo=(0, 0.0, 0.0), focos=0.6)
     T.losetas_cerca(1)
-    t.camara(s, (0.0, -0.27, 0.33), (0.0, 0.02, 0.0), lente=32, foco=0.43, f=10)
+    t.camara(s, (0.0, -0.2, 0.26), (0.0, 0.04, 0.0), lente=32, foco=0.33, f=10)
     atras = [bpy.data.objects[f"los{k}-g"] for k in (0, 3, 6)]
     a.actor(atras)
     t_func, t_igual, t_solo, t_puestos, t_cerca = a.p("funciona"), a.p("igual"), a.p("solo"), a.p("puestos"), a.p("cerca")
@@ -858,11 +866,22 @@ def a05c(s, a):
 def a05d(s, a):
     """«Con la gente y los coches, lo mismo.» Brotan las personitas y los coches alrededor de la figurita."""
     T.ambiente(lampara=(-0.5, -0.35, 0.7), objetivo=(0, 0.0, 0.0), focos=0.6)
-    T.losetas_cerca(1, con_gente=True)
-    t.camara(s, (0.0, -0.22, 0.08), (0.0, 0.03, 0.012), lente=35, foco=0.23, f=11)
+    T.losetas_cerca(1)
+    t.camara(s, (0.0, -0.21, 0.15), (0.0, 0.02, 0.012), lente=28, foco=0.25, f=11)
     t_gente, t_coches, t_mismo = a.p("gente"), a.p("coches"), a.p("mismo")
-    gente = [bpy.data.objects[f"gente{q}"] for q in range(3)]
-    autos = [bpy.data.objects[f"auto{q}"] for q in range(2)]
+    # en las calles de las losetas, donde no las tapan los edificios
+    gente = []
+    for q, (x, y, g, c) in enumerate([(0.004, 0.068, 200, P["coral"]), (-0.062, 0.0, 120, P["mostaza"]),
+                                       (0.062, -0.04, 240, P["crema"])]):
+        f = T.figura(x, y, g, nombre=f"gente{q}", escala=0.85, chamarra=c, gorra=P["turquesa"])
+        f.location.z = 0.0046
+        gente.append(f)
+    autos = []
+    for q, (x, y, g, c) in enumerate([(-0.062, 0.055, 90, P["turquesa"]), (0.0, -0.064, -90, P["mostaza"])]):
+        co = t.coche(f"auto{q}", c, escala=0.7)
+        co.location = (x, y, 0.0046)
+        co.rotation_euler = (0, 0, math.radians(g))
+        autos.append(co)
     for q, g in enumerate(gente):
         brota(a, g, t_gente + 0.12 * q, dura=0.45, tumba=0, vol=0.12)
     for q, c in enumerate(autos):
@@ -872,7 +891,7 @@ def a05d(s, a):
     @a.cada
     def _(tt):
         for q, c in enumerate(autos):
-            c.location.y = by[q] + (0.012 if q == 0 else 0.01) * tramo(tt, t_coches + 0.5, a.dura + 0.5)
+            c.location.y = by[q] + (0.012 if q == 0 else -0.01) * tramo(tt, t_coches + 0.5, a.dura + 0.5)
     m = muneco(a, 0, 0, -10, z=0.0046)
 
     @a.cada
@@ -890,6 +909,17 @@ def a05d(s, a):
 
 # ---------------------------------------------------------------- escena 6: popote contra manguera
 
+def canica_de_color(nombre, color):
+    """La canica de vidrio sale casi negra con pocas muestras: en la animación va de plástico brillante de color."""
+    o = bpy.data.objects[nombre]
+    o.data.materials.clear()
+    o.data.materials.append(t.plastico(color, 0.12, 0.8))
+    for extra in (nombre + "-nucleo", nombre + "-n"):
+        if extra in bpy.data.objects:
+            bpy.data.objects[extra].hide_render = True
+    return o
+
+
 class Chorro:
     """Las canicas del chorro de la manguera (las mismas que pone piezas.manguera), corriendo por su arco."""
 
@@ -900,11 +930,13 @@ class Chorro:
         self.dirb = (boca - Vector((0.045, -0.016, 0.02))).normalized()
         self.sal = boca + self.dirb * 0.032
         self.canicas = []
+        cols = [P["turquesa"], P["coral"], P["mostaza"], P["crema"], "#5E8F4C"]
         for i in range(n):
             u = (i + rng.random() * 0.6) / n
             abre = 0.004 + 0.02 * u
             j = Vector((rng.uniform(-abre, abre), rng.uniform(-abre, abre), rng.uniform(-abre, abre))) / abre
-            objs = [o for o in bpy.data.objects if o.name in (f"{nombre}-can{i}", f"{nombre}-can{i}-n", f"{nombre}-can{i}-nucleo")]
+            objs = [o for o in bpy.data.objects if o.name == f"{nombre}-can{i}"]
+            canica_de_color(f"{nombre}-can{i}", cols[i % len(cols)])
             self.canicas.append((u, j, objs))
 
     def objetos(self):
@@ -973,13 +1005,15 @@ def a06b(s, a):
     t.camara(s, (0.06, -0.2, 0.08), (0.005, 0.02, 0.03), lente=40, foco=0.22, f=9)
     brota(a, etq("~×100"), a.p("cien"), dura=0.6, vol=0.22)
     brota(a, etq("PS4"), a.p("pe"), dura=0.5, vol=0.14)
-    can = [o for o in bpy.data.objects if o.name.startswith("popote-can")]
+    can = [canica_de_color("popote-can", P["turquesa"])]
     a.actor(can)
     eje = Vector((0, math.sin(math.radians(80)), math.cos(math.radians(80))))
     salida = Vector((0, 0.075 * math.sin(math.radians(80)), 0.0165 + 0.075 * math.cos(math.radians(80))))
     borde = salida + Vector((0, 0.006, -0.0045))
     t_cuatro = a.p("cuatro")
-    m = muneco(a, 0.07, 0.06, -100)
+    # más allá de la punta del popote, de frente: la canica rueda hacia ella
+    xf, yf, gf = 0.034, 0.118, 8
+    m = muneco(a, xf, yf, gf)
 
     @a.cada
     def _(tt):
@@ -997,7 +1031,7 @@ def a06b(s, a):
         for o in can:
             o.location = p
         m.reposo()
-        m.pon(0.07, 0.06, -100)
+        m.pon(xf, yf, gf)
         cae = tramo(tt, t_cuatro + 0.1, t_cuatro + 0.3)
         aplaude = cae * (1 - tramo(tt, t_cuatro + 0.9, t_cuatro + 1.1))
         m.tronco(adelante=10 * (1 - cae) + 1.0 * onda(tt, 1.6))
@@ -1024,7 +1058,7 @@ def a06c(s, a):
     mg.location = (0.03, 0.02, 0)
     ch = Chorro()
     a.actor(ch.objetos())
-    can = [o for o in bpy.data.objects if o.name.startswith("popote-can")]
+    can = [canica_de_color("popote-can", P["turquesa"])]
     a.actor(can)
     t.camara(s, (0.02, -0.36, 0.15), (0.04, 0.0, 0.11), lente=30, foco=0.36, f=10)
     a.completo = True
@@ -1123,7 +1157,7 @@ def a07a(s, a):
     for c in rj.cuadras:
         rj.pon(c, True)
     mc = marco_animado(a)
-    t.camara(s, (0.012, -0.15, 0.078), (0.0, 0.15, 0.045), lente=35, foco=0.1, f=8)
+    t.camara(s, (0.035, -0.17, 0.095), (0.0, 0.12, 0.04), lente=35, foco=0.13, f=8)
     t_todo, t_asom, t_vent, t_cam = a.p("todo"), a.p("Asomate"), a.p("ventanita"), a.p("camara")
     m = muneco(a, 0.0, -0.105, 180)
 
@@ -1156,7 +1190,7 @@ def a07b(s, a):
     m = muneco(a, 0.0, -0.08, 180)
     a.actor(rj.objetos())
     a.completo = True
-    t.camara(s, (0.0, -0.1, 0.6), (0.0, 0.11, 0.0), lente=30, foco=0.62, f=11)
+    t.camara(s, (0.0, -0.12, 0.6), (0.0, 0.085, 0.0), lente=30, foco=0.62, f=11)
     t_no = a.p("no")
 
     @a.cada
@@ -1221,7 +1255,7 @@ def a07d(s, a):
     a.completo = True
     T.letrero("30/s", -0.075, -0.075, ancho=0.07, palillo=0.05, giro=0, fondo=P["mostaza"], tinta=P["sombra"])
     brota(a, etq("30/s"), a.p("treinta"), dura=0.6, vol=0.22)
-    t.camara(s, (0.0, -0.1, 0.6), (0.0, 0.11, 0.0), lente=30, foco=0.62, f=11)
+    t.camara(s, (0.0, -0.12, 0.6), (0.0, 0.085, 0.0), lente=30, foco=0.62, f=11)
     t_rec = a.p("recalcula")
     o = Vector((0.0, -0.05))
 
@@ -1466,9 +1500,10 @@ def a09b(s, a):
     t.camara(s, (0.2, -0.12, 0.14), (0.0, 0.08, 0.02), lente=36, foco=0.27, f=10)
     t_tren, t_alcanzo, t_ponia, t_vias = a.p("tren"), a.p("alcanzo"), a.p("ponia"), a.p("vias")
     t_choca = t_alcanzo + 0.45
-    pts = [(0.1, 0.22), (0.075, 0.2), (0.05, 0.18)]
+    # llega por la izquierda de donde se acaba la vía
+    pts = [(-0.085, 0.225), (-0.06, 0.19), (-0.036, 0.152)]
     saltos = [t_tren - 0.1, t_tren + 0.22]
-    m = muneco(a, *pts[0], -50)
+    m = muneco(a, *pts[0], 33)
 
     @a.cada
     def _(tt):
@@ -1482,7 +1517,7 @@ def a09b(s, a):
         tr.location = (0, y + 0.006 * sale(c), 0.0082 - 0.002 * sale(c) + (0.0005 * abs(onda(tt, 0.22)) if c == 0 else 0))
         tr.rotation_euler = (math.radians(inc), 0, math.radians(3 * sale(c)))
         m.reposo()
-        brincos(m, tt, pts, saltos, dura=0.3, alto=0.006, giros=[-50, -50, -45])
+        brincos(m, tt, pts, saltos, dura=0.3, alto=0.006, giros=[33, 33, 40])
         sus = suave(tramo(tt, t_choca + 0.1, t_choca + 0.3))
         suelta = suave(tramo(tt, t_vias - 0.05, t_vias + 0.1))
         m.tronco(adelante=1.2 * onda(tt, 1.4) - 8 * sus)
