@@ -254,3 +254,10 @@ Lo que se deduce:
 - La verificación en dos pasos sigue sin configurar. Es un requisito para poder solicitar: se hace ya, en la cuenta de Google del canal.
 - Si se mantienen unas 2,400 vistas al día, en 90 días serían unas 216,000 vistas de Shorts: el 7% de los 3 millones.
 - Nivel de anuncios («Ir más allá»), en la misma página: 1,000 suscriptores y 4,000 horas en 365 días, o 10 millones de vistas de Shorts en 90 días. Son los umbrales de hoy. Según la ayuda 12843009, desde el 1 de febrero de 2027 los canales que entren después pedirán 8,000 horas o 20 millones: Studio todavía no lo muestra.
+
+### Vistas por video en YouTube (dato del dueño, 15 de diciembre de 2026)
+
+- 12 Shorts públicos: 579, 1,217, 289, 1,278, 1,275, 1,248, 1,263, 1,368, 1,089, 1,220, 1,134 y 941 vistas. Suman 12,901; la mediana es de unas 1,220. 9 de los 12 quedan entre 1,089 y 1,368: YouTube los prueba con un grupo de gente y ninguno ha pasado de ahí.
+- 1 video largo de 8 min 10 s: 22 vistas y 1 comentario. Aunque cada vista fuera completa, son unas 3 horas. Para 3,000 horas en un año, con 3 minutos vistos por vista, hacen falta unas 60,000 vistas de video largo: unas 1,150 por cada video del domingo, unas 50 veces lo de hoy.
+- Lo que se deduce: los Shorts traen unas 1,200 personas cada uno, pero casi ninguna pasa al video largo. La palanca más barata es ligar cada Short con el video largo («Video relacionado» al subir el Short) y hacer los Shorts con pedazos del largo de esa semana.
+- Por la ruta de Shorts, a 1 por día y unas 1,200 vistas cada uno, serían unas 108,000 vistas en 90 días: el 3.6% de los 3 millones. Haría falta que cada Short promediara unas 28,000.
