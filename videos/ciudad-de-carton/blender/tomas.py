@@ -65,6 +65,7 @@ def fila_edificios(lado, y0, y1, frente_x=0.073, modo="fachada", semilla=1, alto
             e.location = (lado * (frente_x + d / 2 + rng.uniform(0, 0.003)), y + w / 2, 0)
             e.rotation_euler = (math.radians(rng.uniform(-0.5, 0.5)), math.radians(rng.uniform(-0.6, 0.6)),
                                 (math.pi / 2 if lado < 0 else -math.pi / 2) + math.radians(rng.uniform(-1.5, 1.5)))
+            e["w"], e["d"], e["h"] = w, d, h  # para doblarlo en las tomas animadas
             hechos.append(e)
         y += w + 0.003
         k += 1

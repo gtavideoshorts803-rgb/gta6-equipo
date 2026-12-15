@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "total": 3443,
+ "total": 3421,
  "velocidad": 0.9,
  "voz": "em_alex",
  "escenas": [
@@ -8,318 +8,318 @@
    "id": 1,
    "nombre": "Gancho",
    "inicio": 0,
-   "duracion": 395,
+   "duracion": 373,
    "audio": "audio/voz/escena-01.wav",
-   "vozSeg": 12.832,
+   "vozSeg": 12.077,
    "voz": [
     {
      "w": "Mira",
      "ini": 0.0,
-     "fin": 0.24
+     "fin": 0.36
     },
     {
      "w": "esta",
-     "ini": 0.24,
-     "fin": 0.64
+     "ini": 0.36,
+     "fin": 0.56
     },
     {
      "w": "ciudad.",
-     "ini": 0.64,
-     "fin": 1.08
+     "ini": 0.56,
+     "fin": 0.94
     },
     {
      "w": "Parece",
-     "ini": 1.88,
-     "fin": 2.32
+     "ini": 1.54,
+     "fin": 1.84
     },
     {
      "w": "completa,",
-     "ini": 2.32,
-     "fin": 3.08
+     "ini": 1.84,
+     "fin": 2.46
     },
     {
      "w": "¿verdad?",
-     "ini": 3.22,
-     "fin": 3.6
+     "ini": 2.58,
+     "fin": 2.9
     },
     {
      "w": "Pues",
-     "ini": 4.34,
-     "fin": 4.48
+     "ini": 3.3,
+     "fin": 3.52
     },
     {
      "w": "dale",
-     "ini": 4.48,
-     "fin": 4.8
+     "ini": 3.52,
+     "fin": 3.8
     },
     {
      "w": "la",
-     "ini": 4.8,
-     "fin": 5.0
+     "ini": 3.8,
+     "fin": 4.0
     },
     {
      "w": "vuelta:",
-     "ini": 5.0,
-     "fin": 5.38
+     "ini": 4.0,
+     "fin": 4.42
     },
     {
      "w": "puro",
-     "ini": 5.72,
-     "fin": 5.92
+     "ini": 4.92,
+     "fin": 5.26
     },
     {
      "w": "cartón.",
-     "ini": 5.92,
-     "fin": 6.48
+     "ini": 5.26,
+     "fin": 5.94
     },
     {
      "w": "Ge",
-     "ini": 7.02,
-     "fin": 7.18
+     "ini": 6.44,
+     "fin": 6.66
     },
     {
      "w": "te",
-     "ini": 7.18,
-     "fin": 7.36
+     "ini": 6.66,
+     "fin": 6.8
     },
     {
      "w": "a",
-     "ini": 7.36,
-     "fin": 7.44
+     "ini": 6.8,
+     "fin": 6.88
     },
     {
      "w": "seis",
-     "ini": 7.44,
-     "fin": 7.7
+     "ini": 6.88,
+     "fin": 7.04
     },
     {
      "w": "hace",
-     "ini": 7.7,
-     "fin": 8.04
+     "ini": 7.04,
+     "fin": 7.28
     },
     {
      "w": "algo",
-     "ini": 8.04,
-     "fin": 8.36
+     "ini": 7.28,
+     "fin": 7.52
     },
     {
      "w": "parecido:",
-     "ini": 8.36,
-     "fin": 9.0
+     "ini": 7.52,
+     "fin": 8.04
     },
     {
      "w": "lo",
-     "ini": 9.48,
-     "fin": 9.58
+     "ini": 8.48,
+     "fin": 8.62
     },
     {
      "w": "que",
-     "ini": 9.58,
-     "fin": 9.72
+     "ini": 8.62,
+     "fin": 8.78
     },
     {
      "w": "no",
-     "ini": 9.72,
-     "fin": 9.86
+     "ini": 8.78,
+     "fin": 9.06
     },
     {
      "w": "estás",
-     "ini": 9.86,
-     "fin": 10.1
+     "ini": 9.06,
+     "fin": 9.32
     },
     {
      "w": "viendo,",
-     "ini": 10.1,
-     "fin": 10.38
+     "ini": 9.32,
+     "fin": 9.68
     },
     {
      "w": "tu",
-     "ini": 10.38,
-     "fin": 10.82
+     "ini": 9.68,
+     "fin": 10.16
     },
     {
      "w": "consola",
-     "ini": 10.82,
-     "fin": 11.28
+     "ini": 10.16,
+     "fin": 10.6
     },
     {
      "w": "no",
-     "ini": 11.28,
-     "fin": 11.46
+     "ini": 10.6,
+     "fin": 10.88
     },
     {
      "w": "lo",
-     "ini": 11.46,
-     "fin": 11.56
+     "ini": 10.88,
+     "fin": 11.0
     },
     {
      "w": "dibuja",
-     "ini": 11.56,
-     "fin": 12.0
+     "ini": 11.0,
+     "fin": 11.38
     },
     {
      "w": "en",
-     "ini": 12.0,
-     "fin": 12.1
+     "ini": 11.38,
+     "fin": 11.44
     },
     {
      "w": "pantalla.",
-     "ini": 12.1,
-     "fin": 12.42
+     "ini": 11.44,
+     "fin": 11.66
     }
    ],
    "subs": [
     {
      "w": "Mira",
      "ini": 0.0,
-     "fin": 0.24
+     "fin": 0.36
     },
     {
      "w": "esta",
-     "ini": 0.24,
-     "fin": 0.64
+     "ini": 0.36,
+     "fin": 0.56
     },
     {
      "w": "ciudad.",
-     "ini": 0.64,
-     "fin": 1.08
+     "ini": 0.56,
+     "fin": 0.94
     },
     {
      "w": "Parece",
-     "ini": 1.88,
-     "fin": 2.32
+     "ini": 1.54,
+     "fin": 1.84
     },
     {
      "w": "completa,",
-     "ini": 2.32,
-     "fin": 3.08
+     "ini": 1.84,
+     "fin": 2.46
     },
     {
      "w": "¿verdad?",
-     "ini": 3.22,
-     "fin": 3.6
+     "ini": 2.58,
+     "fin": 2.9
     },
     {
      "w": "Pues",
-     "ini": 4.34,
-     "fin": 4.48
+     "ini": 3.3,
+     "fin": 3.52
     },
     {
      "w": "dale",
-     "ini": 4.48,
-     "fin": 4.8
+     "ini": 3.52,
+     "fin": 3.8
     },
     {
      "w": "la",
-     "ini": 4.8,
-     "fin": 5.0
+     "ini": 3.8,
+     "fin": 4.0
     },
     {
      "w": "vuelta:",
-     "ini": 5.0,
-     "fin": 5.38
+     "ini": 4.0,
+     "fin": 4.42
     },
     {
      "w": "puro",
-     "ini": 5.72,
-     "fin": 5.92
+     "ini": 4.92,
+     "fin": 5.26
     },
     {
      "w": "cartón.",
-     "ini": 5.92,
-     "fin": 6.48
+     "ini": 5.26,
+     "fin": 5.94
     },
     {
      "w": "GTA",
-     "ini": 7.02,
-     "fin": 7.36
+     "ini": 6.44,
+     "fin": 6.74
     },
     {
      "w": "6",
-     "ini": 7.36,
-     "fin": 7.7
+     "ini": 6.74,
+     "fin": 7.04
     },
     {
      "w": "hace",
-     "ini": 7.7,
-     "fin": 8.04
+     "ini": 7.04,
+     "fin": 7.28
     },
     {
      "w": "algo",
-     "ini": 8.04,
-     "fin": 8.36
+     "ini": 7.28,
+     "fin": 7.52
     },
     {
      "w": "parecido:",
-     "ini": 8.36,
-     "fin": 9.0
+     "ini": 7.52,
+     "fin": 8.04
     },
     {
      "w": "lo",
-     "ini": 9.48,
-     "fin": 9.58
+     "ini": 8.48,
+     "fin": 8.62
     },
     {
      "w": "que",
-     "ini": 9.58,
-     "fin": 9.72
+     "ini": 8.62,
+     "fin": 8.78
     },
     {
      "w": "no",
-     "ini": 9.72,
-     "fin": 9.86
+     "ini": 8.78,
+     "fin": 9.06
     },
     {
      "w": "estás",
-     "ini": 9.86,
-     "fin": 10.1
+     "ini": 9.06,
+     "fin": 9.32
     },
     {
      "w": "viendo,",
-     "ini": 10.1,
-     "fin": 10.38
+     "ini": 9.32,
+     "fin": 9.68
     },
     {
      "w": "tu",
-     "ini": 10.38,
-     "fin": 10.82
+     "ini": 9.68,
+     "fin": 10.16
     },
     {
      "w": "consola",
-     "ini": 10.82,
-     "fin": 11.28
+     "ini": 10.16,
+     "fin": 10.6
     },
     {
      "w": "no",
-     "ini": 11.28,
-     "fin": 11.46
+     "ini": 10.6,
+     "fin": 10.88
     },
     {
      "w": "lo",
-     "ini": 11.46,
-     "fin": 11.56
+     "ini": 10.88,
+     "fin": 11.0
     },
     {
      "w": "dibuja",
-     "ini": 11.56,
-     "fin": 12.0
+     "ini": 11.0,
+     "fin": 11.38
     },
     {
      "w": "en",
-     "ini": 12.0,
-     "fin": 12.1
+     "ini": 11.38,
+     "fin": 11.44
     },
     {
      "w": "pantalla.",
-     "ini": 12.1,
-     "fin": 12.42
+     "ini": 11.44,
+     "fin": 11.66
     }
    ]
   },
   {
    "id": 2,
    "nombre": "El problema",
-   "inicio": 395,
+   "inicio": 373,
    "duracion": 367,
    "audio": "audio/voz/escena-02.wav",
    "vozSeg": 11.883,
@@ -676,7 +676,7 @@
   {
    "id": 3,
    "nombre": "Antes",
-   "inicio": 762,
+   "inicio": 740,
    "duracion": 397,
    "audio": "audio/voz/escena-03.wav",
    "vozSeg": 12.885,
@@ -938,7 +938,7 @@
   {
    "id": 4,
    "nombre": "El reto",
-   "inicio": 1159,
+   "inicio": 1137,
    "duracion": 241,
    "audio": "audio/voz/escena-04.wav",
    "vozSeg": 7.669,
@@ -1200,7 +1200,7 @@
   {
    "id": 5,
    "nombre": "El truco",
-   "inicio": 1400,
+   "inicio": 1378,
    "duracion": 445,
    "audio": "audio/voz/escena-05.wav",
    "vozSeg": 14.475,
@@ -1602,7 +1602,7 @@
   {
    "id": 6,
    "nombre": "La velocidad",
-   "inicio": 1845,
+   "inicio": 1823,
    "duracion": 315,
    "audio": "audio/voz/escena-06.wav",
    "vozSeg": 10.144,
@@ -1924,7 +1924,7 @@
   {
    "id": 7,
    "nombre": "La cámara",
-   "inicio": 2160,
+   "inicio": 2138,
    "duracion": 452,
    "audio": "audio/voz/escena-07.wav",
    "vozSeg": 14.72,
@@ -2296,7 +2296,7 @@
   {
    "id": 8,
    "nombre": "Lo lejano",
-   "inicio": 2612,
+   "inicio": 2590,
    "duracion": 365,
    "audio": "audio/voz/escena-08.wav",
    "vozSeg": 11.829,
@@ -2608,7 +2608,7 @@
   {
    "id": 9,
    "nombre": "Cuando falla",
-   "inicio": 2977,
+   "inicio": 2955,
    "duracion": 217,
    "audio": "audio/voz/escena-09.wav",
    "vozSeg": 6.891,
@@ -2825,7 +2825,7 @@
   {
    "id": 10,
    "nombre": "Cierre",
-   "inicio": 3194,
+   "inicio": 3172,
    "duracion": 249,
    "audio": "audio/voz/escena-10.wav",
    "vozSeg": 7.947,

@@ -1,0 +1,68 @@
+{
+ "01a": {
+  "n": 47,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 3.03,
+    "tipo": "carton-0",
+    "vol": 0.16
+   }
+  ],
+  "calidad": "anim-mini"
+ },
+ "01b": {
+  "n": 46,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 2.077,
+    "tipo": "carton-1",
+    "vol": 0.2
+   }
+  ],
+  "calidad": "anim-mini"
+ },
+ "01c": {
+  "n": 82,
+  "fps": 12,
+  "eventos": [
+   {
+    "t": 0.073,
+    "tipo": "pop",
+    "vol": 0.22
+   },
+   {
+    "t": 2.733,
+    "tipo": "carton-0",
+    "vol": 0.14
+   },
+   {
+    "t": 2.813,
+    "tipo": "carton-1",
+    "vol": 0.14
+   },
+   {
+    "t": 2.893,
+    "tipo": "carton-2",
+    "vol": 0.14
+   },
+   {
+    "t": 2.973,
+    "tipo": "carton-0",
+    "vol": 0.14
+   },
+   {
+    "t": 3.053,
+    "tipo": "carton-1",
+    "vol": 0.14
+   },
+   {
+    "t": 5.173,
+    "tipo": "pop",
+    "vol": 0.2
+   }
+  ],
+  "calidad": "anim-mini"
+ }
+}

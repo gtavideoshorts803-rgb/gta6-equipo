@@ -3,33 +3,24 @@
 // Si existe public/audio/musica.mp3, suena de fondo y baja unos 12 dB mientras habla la voz.
 import React from 'react';
 import { AbsoluteFill, Audio, Easing, Img, Sequence, getStaticFiles, interpolate, staticFile, useCurrentFrame } from 'remotion';
-import { TIEMPOS, enPalabra, escena } from './lib/tiempos';
-import { TOMAS, type Ancla, type Toma } from './data/tomas';
+import { TIEMPOS, escena } from './lib/tiempos';
+import { planCon } from './lib/plan';
+import { TOMAS, type Toma } from './data/tomas';
 import { Subtitulos } from './componentes/Subtitulos';
 import { Pelicula } from './componentes/Pelicula';
 import { Letra } from './componentes/Letra';
 import { Efectos, golpe, type Cue, type Tipo } from './componentes/Sonido';
 import { azar } from './lib/azar';
+import ANIMADAS from './data/anim.json';
+
+// Tomas animadas en Blender (stop motion): cuántos cuadros tienen, a cuántos por segundo y sus efectos.
+type Animada = { n: number; fps: number; eventos: { t: number; tipo: string; vol?: number; dura?: number }[] };
+const ANIM = ANIMADAS as unknown as Record<string, Animada>;
 
 const W = 1080;
 const H = 1920;
-// el corte entra un poquito antes de la palabra, para que la imagen ya esté cuando se dice
-const ANTES = 2;
-
-const cuadroDe = (id: number, a: Ancla) => (a === 0 ? 0 : enPalabra(id, a.p, a.n ?? 0) + (a.mas ?? 0));
-
 // Dónde empieza y termina cada toma de una escena, y dónde cada cuadro de su stop motion (en cuadros de la escena).
-export const planEscena = (id: number) => {
-  const e = escena(id);
-  const tomas = TOMAS[id];
-  const inicios = tomas.map((t, i) => (i === 0 ? 0 : Math.max(0, cuadroDe(id, t.cuadros[0].en) - ANTES)));
-  return tomas.map((t, i) => {
-    const desde = inicios[i];
-    const hasta = i + 1 < tomas.length ? inicios[i + 1] : e.duracion;
-    const cuadros = t.cuadros.map((c, k) => (k === 0 ? 0 : Math.max(1, cuadroDe(id, c.en) - desde)));
-    return { toma: t, desde, dura: Math.max(1, hasta - desde), cuadros };
-  });
-};
+export const planEscena = (id: number) => planCon(escena(id), TOMAS[id], TIEMPOS.fps);
 
 const suave = Easing.inOut(Easing.sin);
 
@@ -41,6 +32,10 @@ export const VistaToma: React.FC<{ toma: Toma; dura: number; cuadros: number[] }
     if (f >= c) k = i;
   });
   const img = toma.cuadros[k].img;
+  const anim = ANIM[img];
+  // en una toma animada, el cuadro de Blender que toca (a 12 por segundo, como stop motion)
+  const ka = anim ? Math.min(anim.n - 1, Math.floor((f / 30) * anim.fps)) : 0;
+  const src = anim ? `anim/${img}/${String(ka).padStart(3, '0')}.jpg` : `tomas/${img}.jpg`;
   const t = suave(interpolate(f, [0, Math.max(1, dura - 1)], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
   const [fx, fy] = toma.foco ?? [0.5, 0.5];
   let z = 1;
@@ -50,6 +45,7 @@ export const VistaToma: React.FC<{ toma: Toma; dura: number; cuadros: number[] }
   if (m === 'acerca') z = 1 + 0.075 * t;
   if (m === 'aleja') z = 1.075 - 0.075 * t;
   if (m === 'fijo') z = 1.02 + 0.015 * t;
+  if (m === 'nada') z = 1;
   if (m === 'izq' || m === 'der' || m === 'sube' || m === 'baja') {
     z = 1.075;
     const ax = ((z - 1) * W) / 2 * 0.9;
@@ -59,12 +55,15 @@ export const VistaToma: React.FC<{ toma: Toma; dura: number; cuadros: number[] }
     if (m === 'sube') ty = interpolate(t, [0, 1], [-ay, ay]);
     if (m === 'baja') ty = interpolate(t, [0, 1], [ay, -ay]);
   }
+  // al entrar la toma, un empujoncito de cámara: el corte se siente
+  z *= 1 + 0.03 * (1 - Easing.out(Easing.cubic)(Math.min(1, f / 9)));
   // el stop motion de verdad parpadea un poquito entre foto y foto
-  const brillo = toma.cuadros.length > 1 ? 1 + (azar(`parpadeo-${img}`) - 0.5) * 0.03 : 1;
+  const brillo =
+    toma.cuadros.length > 1 ? 1 + (azar(`parpadeo-${img}`) - 0.5) * 0.03 : anim ? 1 + (azar(`parpadeo-${img}-${ka}`) - 0.5) * 0.016 : 1;
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#1d1713' }}>
       <Img
-        src={staticFile(`tomas/${img}.jpg`)}
+        src={staticFile(src)}
         style={{
           width: W,
           height: H,
@@ -83,6 +82,11 @@ const CARTON: Tipo[] = ['carton-0', 'carton-1', 'carton-2'];
 const sonidosEscena = (id: number): Cue[] => {
   const cues: Cue[] = [];
   for (const p of planEscena(id)) {
+    // los de la animación caen justo en lo que pasa (blender/animadas.py)
+    for (const ev of ANIM[p.toma.cuadros[0].img]?.eventos ?? []) {
+      const en = p.desde + Math.round(ev.t * 30);
+      if (en < p.desde + p.dura) cues.push({ en, tipo: ev.tipo as Tipo, vol: ev.vol, dura: ev.dura });
+    }
     for (const s of p.toma.sonidos ?? []) {
       if (s.cadaCuadro) {
         p.cuadros.slice(1).forEach((c) => cues.push(golpe(p.desde + c, s.vol ?? 0.25)));

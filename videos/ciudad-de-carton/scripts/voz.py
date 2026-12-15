@@ -11,6 +11,7 @@ Lee src/data/guion.json y deja:
   y cuándo sale cada palabra del subtítulo.
 
 Si existe public/audio/voz.mp3 (voz propia), la usa: la transcribe con Whisper y la parte por escenas.
+Si existe public/audio/eleven/escena-XX.mp3 (voz de ElevenLabs de esa escena), la usa en lugar de Kokoro.
 La duración de cada escena sale de la voz; nunca se fija a mano.
 Si el total pasa de 120 s, sube la velocidad hasta 1.08 como máximo.
 """
@@ -117,6 +118,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--velocidad", type=float, default=None)
     ap.add_argument("--rehacer", action="store_true", help="vuelve a generar la voz aunque ya exista")
+    ap.add_argument("--velocidad-propia", type=float, default=1.0,
+                    help="velocidad de la voz propia o de ElevenLabs (Kokoro usa --velocidad)")
     a = ap.parse_args()
 
     g = json.load(open(os.path.join(RAIZ, "src/data/guion.json")))
@@ -135,6 +138,18 @@ def main():
     if os.path.exists(propia):
         partir_voz_propia(modelo, propia, g, carpeta)
         a.rehacer = True  # rehace escena-XX.wav desde los cortes de la voz propia
+    # voz de ElevenLabs por escena: se recorta el silencio (con margen) y queda como voz propia de esa escena
+    for e in g["escenas"]:
+        mp3 = os.path.join(RAIZ, f"public/audio/eleven/escena-{e['id']:02d}.mp3")
+        orig = os.path.join(carpeta, f"escena-{e['id']:02d}-propia.wav")
+        if os.path.exists(mp3) and (not os.path.exists(orig) or os.path.getmtime(mp3) > os.path.getmtime(orig)):
+            tmp = orig + ".tmp.wav"
+            subprocess.run([os.environ.get("FFMPEG", "ffmpeg"), "-y", "-loglevel", "error", "-i", mp3,
+                            "-ar", str(SR), "-ac", "1", tmp], check=True)
+            y, _ = sf.read(tmp, dtype="float32")
+            os.remove(tmp)
+            sf.write(orig, recortar(y), SR, subtype="PCM_16")
+            print(f"escena {e['id']}: voz de ElevenLabs")
 
     def generar(v):
         """Deja escena-XX.wav a la velocidad v (Kokoro o, con voz propia, ffmpeg atempo)."""
@@ -144,9 +159,10 @@ def main():
             ruta = os.path.join(carpeta, f"escena-{e['id']:02d}.wav")
             orig = os.path.join(carpeta, f"escena-{e['id']:02d}-propia.wav")
             if os.path.exists(orig):
-                if a.rehacer or not os.path.exists(ruta):
+                if a.rehacer or not os.path.exists(ruta) or os.path.getmtime(orig) > os.path.getmtime(ruta):
+                    vp = a.velocidad_propia
                     subprocess.run([os.environ.get("FFMPEG", "ffmpeg"), "-y", "-loglevel", "error", "-i", orig,
-                                    "-af", f"atempo={v}", "-ar", str(SR), "-ac", "1", ruta], check=True)
+                                    "-af", f"atempo={vp}", "-ar", str(SR), "-ac", "1", ruta], check=True)
             elif a.rehacer or not os.path.exists(ruta):
                 if k is None:
                     from kokoro_onnx import Kokoro

@@ -45,16 +45,20 @@ def limpia(calidad="prueba"):
     r = s.render
     r.engine = "CYCLES"
     r.fps = 30
-    r.resolution_x, r.resolution_y = {"final": (1188, 2112), "prueba": (594, 1056), "mini": (360, 640)}[calidad]
+    r.resolution_x, r.resolution_y = {"final": (1188, 2112), "prueba": (594, 1056), "mini": (360, 640),
+                                      "anim": (900, 1600), "anim-mini": (360, 640)}[calidad]
     r.resolution_percentage = 100
     r.film_transparent = False
     r.image_settings.file_format = "PNG"
     r.image_settings.color_depth = "8"
     c = s.cycles
     c.device = "CPU"
-    c.samples = 40 if calidad == "final" else 12
+    c.samples = {"final": 40, "anim": 10, "anim-mini": 6}.get(calidad, 12)
     c.use_adaptive_sampling = True
     c.adaptive_threshold = 0.02 if calidad == "final" else 0.06
+    if calidad.startswith("anim"):
+        # para animar, un cuarto más rápido sin que se note: pocas luces, sin árbol de luces
+        c.use_light_tree = False
     c.use_denoising = True
     c.denoiser = "OPENIMAGEDENOISE"
     c.max_bounces = 6
