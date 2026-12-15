@@ -1,0 +1,7 @@
+node_modules/
+out/*
+!out/portada.png
+!out/publicacion.md
+.env
+public/audio/voz/*-propia.wav
+public/audio/voz-propia.wav
