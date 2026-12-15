@@ -116,8 +116,9 @@ export const Subtitulos: React.FC<{ subs: Palabra[]; semilla: string }> = ({ sub
                         position: 'absolute',
                         left: -6 * s,
                         right: -6 * s,
-                        top: '18%',
-                        bottom: '8%',
+                        // cubre la línea completa: el acento y la tilde no se pierden contra la tira
+                        top: '-2%',
+                        bottom: '-2%',
                         background: PALETA.mostaza,
                         borderRadius: `${10 * s}px ${4 * s}px ${12 * s}px ${5 * s}px`,
                         transform: `skewX(-6deg) rotate(${(generador(`${semilla}-${i}-${k}`)() - 0.5) * 3}deg)`,
