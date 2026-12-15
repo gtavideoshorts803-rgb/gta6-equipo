@@ -253,3 +253,4 @@ Lo que se deduce:
 - Los datos son del 9 de diciembre: no cuentan el pico del 10 ni el video largo «Empantanado» (11 de diciembre). Las 0 horas son de antes del primer video largo.
 - La verificación en dos pasos sigue sin configurar. Es un requisito para poder solicitar: se hace ya, en la cuenta de Google del canal.
 - Si se mantienen unas 2,400 vistas al día, en 90 días serían unas 216,000 vistas de Shorts: el 7% de los 3 millones.
+- Nivel de anuncios («Ir más allá»), en la misma página: 1,000 suscriptores y 4,000 horas en 365 días, o 10 millones de vistas de Shorts en 90 días. Son los umbrales de hoy. Según la ayuda 12843009, desde el 1 de febrero de 2027 los canales que entren después pedirán 8,000 horas o 20 millones: Studio todavía no lo muestra.
