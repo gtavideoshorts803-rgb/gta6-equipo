@@ -40,6 +40,7 @@
   6. Commit y push a `main`; Vercel publica solo.
 - Después de publicar, prueba la página en celular. Sin sesión, `/api/tareas` debe responder 401 y `/api/version` debe dar el commit corto de `main` (también sale abajo en Más, "Versión publicada"; si una pantalla abierta es de antes, arriba sale "Hay una versión nueva del sitio" con Recargar). Si da otro commit, el dominio no se actualizó: en Vercel, en Deployments, promueve a producción el despliegue de ese commit.
 - Agente de edición (11 de diciembre de 2026): `.claude/skills/editar-clips/`. Toma lo nuevo de la carpeta de Drive "clips crudos", lo edita (subtítulos estilo "Texto", animaciones de "Misiones", color, velocidad, sin pausas ni acciones largas y narración con Kokoro), lo sube a "Editados" con `crudo:<id>` en la descripción y lo programa en Metricool a las 8 p. m. El conector de Drive no puede borrar archivos que no creó: los crudos los manda a la papelera `limpiar-crudos.gs` (Apps Script del dueño). Nunca uses el estilo del Reel "Misión HULK" ni la edición "del tigre" (stickers, textos de grito, bip, música). Las carpetas se buscan por nombre: nunca pongas ids de Drive ni de Metricool en el repo. La tarea programada todavía no existe: se crea cuando el dueño lo pida, con la skill ya en `main`.
+- Skill de investigación (15 de diciembre de 2026): `.claude/skills/investigacion-estrategia/`. Investiga una pregunta de estrategia (cobro, redes, idiomas, horarios, formatos o temas) con fuentes de hoy, cita cada dato con su fecha y su fuente, y entrega un informe en `docs/investigacion/` con recomendaciones. Su base es `docs/investigacion/formato.md`: si cambia el formato, cambian también `plantilla.md` y `herramientas/revisar.py` de la skill.
 
 ## Cómo está hecho
 
@@ -72,4 +73,4 @@ console.log(c.tareas.filter((t) => t.fecha === c.hoy).map((t) => t.id));"
 ```
 
 - No hay servidor local con datos: el token de Blob solo está en Vercel. El estado real se lee con `/api/estado` (ver `docs/automatizacion-claude.md`).
-- Skills: `bash .claude/skills/editar-clips/herramientas/instalar.sh` prepara la edición, y `python3 .claude/skills/editar-clips/herramientas/validar.py post.json` revisa una publicación antes de programarla.
+- Skills: `bash .claude/skills/editar-clips/herramientas/instalar.sh` prepara la edición, y `python3 .claude/skills/editar-clips/herramientas/validar.py post.json` revisa una publicación antes de programarla. `python3 .claude/skills/investigacion-estrategia/herramientas/revisar.py docs/investigacion/<informe>.md` revisa un informe de investigación antes de entregarlo.

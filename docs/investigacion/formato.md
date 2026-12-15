@@ -9,7 +9,7 @@ Versión del 14 de diciembre de 2026, ajustada con lo que salió en la segunda i
 - **Un fragmento de búsqueda no es la página.** Varios datos (TikTok LIVE, regalos en México) solo salieron en fragmentos. Van con confianza media.
 - **Todo requisito tiene dos condiciones o más.** "500 suscriptores" sin "y 3,000 horas" lleva a metas que no abren nada. Escribe siempre la escalera completa.
 - **Revisa también qué dice Rockstar.** Un programa fácil (Shopping, TikTok Shop) puede chocar con su política.
-- **`support.google.com` no abre con WebFetch.** Con TinyFish `fetch_content` sí abre.
+- **`support.google.com` no está en la red permitida del entorno del equipo en la nube.** Por eso WebFetch no lo abre. Con TinyFish `fetch_content` sí abre.
 
 ## 1. Plantilla para copiar
 
@@ -91,6 +91,8 @@ Escribe **todas** las condiciones. Si hay un «y además» o un «o», va en fil
 15. **Corto y con tus palabras.** No copies párrafos enteros de una página.
 
 ## 3. Texto para pegarle a Claude en una sesión nueva
+
+En este repo ya no hace falta pegarlo: di «investiga [pregunta]» y Claude usa la skill `investigacion-estrategia` (`.claude/skills/investigacion-estrategia/`). Esa skill parte de este formato, con su propia plantilla y un revisor que frena el informe si falta una cita o una fecha. El texto de abajo sirve fuera del repo.
 
 ```text
 Soy [Emiliano / Fernando / Hugo], del canal de GTA 6. Quiero investigar UNA pregunta con el formato del equipo:

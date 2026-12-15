@@ -5,6 +5,7 @@
 - **Fecha:** AAAA-MM-DD
 - **Tipo:** [requisito de cobro / tema de video / red / horario / idioma / estrategia / otro]
 - **Revisar de nuevo:** AAAA-MM-DD ([por qué esa fecha: 30 días, o antes de un cambio anunciado])
+- **Nivel de la respuesta:** [confirmado / probable / sin confirmar]
 
 ## Respuesta en 5 líneas
 
@@ -20,12 +21,12 @@ Ordenadas por lo que acerca el cobro antes. A igual efecto, primero la que cuest
 1. **[Qué hacer, en una frase].**
    - **Por qué:** [el dato que la sostiene, con su fecha] [F1]
    - **Acerca el cobro:** [qué paso de la escalera mueve y cuánto] [F#] o [cuenta][F#]
-   - **Costo:** [horas a la semana] (estimado)
+   - **Costo:** [horas a la semana] (estimado) y [dinero al mes, si algo se paga] [F#]
    - **Quién y cuándo:** [papel del tablero o «el dueño de la cuenta»], desde el AAAA-MM-DD
    - **Se mide con:** [qué número, en qué pantalla y en qué periodo]
    - **Funciona si:** [el umbral que diría que sí] (meta)
    - **Se revisa el:** AAAA-MM-DD
-   - **Confianza:** [confirmado / probable / sin confirmar]
+   - **Confianza:** [confirmado (oficial abierta completa o dato propio) / probable (fragmento oficial o dos guías que coinciden) / sin confirmar]
    - **Decide:** [junta / es un dato]
    - **Cambiaría:** [archivos del repo, o «nada en el repo»]
 
@@ -56,15 +57,17 @@ Creo que [respuesta], porque [razón].
 ### 1. [Subpregunta, en una frase]
 
 - **Respuesta:** [una o dos frases, con sus citas] [F2]
-- **Nivel:** [confirmado / probable / sin confirmar]
+- **Nivel:** [confirmado (oficial abierta completa o dato propio) / probable (fragmento oficial o dos guías que coinciden) / sin confirmar]
 - **Si las fuentes chocan:** [cuál pesa más y por qué, o «no chocan»]
 - **Contradice al repo:** [no / sí: archivo, línea, qué dice y qué debería decir]
 
+<!-- En «Contradice al repo», lo que dice el repo va con su `archivo:línea`, y la cifra que debería decir lleva su propia cita [F#]. -->
+
 ## Escalera hasta cobrar
 
-<!-- Solo si el tipo es «requisito de cobro». Si no, borra esta sección. Una tabla por red, cada una bajo un «### Red». En «Dónde estamos», cada número lleva su fecha y su cita. -->
+<!-- Solo si el tipo es «requisito de cobro». Si no, borra esta sección. Una tabla por red, cada una bajo un «### Red». En «Dónde estamos», cada número lleva su fecha y su cita. Si los números llevan un «y» y además un «o», pon cada condición en su fila (ej. «Números: suscriptores» y «Números: horas o vistas de Shorts»). -->
 
-| Paso | Qué pide la red | Dónde estamos (fecha y fuente) | Cuánto falta | Ritmo que hace falta |
+| Paso | Qué pide la red | Dónde estamos (fecha y fuente) | Cuánto falta | Ritmo que hace falta (al día o a la semana) |
 |---|---|---|---|---|
 | Números (todas las condiciones) | [ej. 500 suscriptores **y** 3,000 h **o** 3 millones de Shorts en 90 días] [F#] | | | |
 | Cuenta | [personal o de empresa, país, edad, verificación en 2 pasos] | | | |
@@ -83,6 +86,8 @@ Creo que [respuesta], porque [razón].
 
 - [Qué puede salir mal con las recomendaciones, con su cita si trae cifra.]
 
+<!-- Si alguna recomendación gana dinero con tomas del juego, di aquí qué dice la política de Rockstar. -->
+
 ## Lo que sigue sin confirmar
 
 - [El dato, qué falta para confirmarlo y quién lo puede ver.]
@@ -97,8 +102,11 @@ Creo que [respuesta], porque [razón].
 <!--
 Niveles: oficial-específica, oficial-general, propio (Studio, Metricool, tablero), repo (un archivo del repo), guía, prensa, terceros y foro.
 Abrió: sí, fragmento, no abrió, o — (solo en propio y repo).
-Fecha del dato: la de la página o del dato, como AAAA-MM-DD, AAAA-MM, AAAA, un periodo («2026-12-05 a 2026-12-13») o «sin fecha». Si es de hace más de un año, agrega «viejo».
-Consultada: la fecha en que la abriste (la de hoy).
+Fecha del dato: la de la página o del dato, como AAAA-MM-DD, AAAA-MM, AAAA, un periodo («2026-12-05 a 2026-12-13») o «sin fecha».
+  - Si es de hace más de un año, agrega «viejo». Si es la página oficial de reglas que sigue en vigor, agrega «vigente».
+  - En propio, el periodo o el día de la captura: nunca «sin fecha».
+  - En repo, la fecha que trae el dato o la del commit (git log -1 --format=%cs -- archivo): nunca «sin fecha».
+Consultada: la fecha en que la abriste (la de hoy, con un día de margen).
 Una fuente del repo lleva su archivo y línea entre comillas invertidas; las demás, el enlace completo.
 -->
 

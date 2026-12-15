@@ -1,6 +1,7 @@
 # Investigación del equipo
 
 - `formato.md`: cómo investigar una pregunta. Copia la plantilla, sigue las reglas o pégale a Claude el texto de la sección 3.
+- Con Claude: di «investiga [pregunta]»; usa la skill `investigacion-estrategia` y su plantilla (`.claude/skills/investigacion-estrategia/`).
 - `segunda-investigacion-2026-12-14.md`: la segunda investigación del plan para cobrar, con lo que pide cada red para pagar.
 - Cada ficha nueva va aquí como `AAAA-MM-DD-tema-corto.md`, una pregunta por ficha.
 
