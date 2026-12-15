@@ -5,7 +5,7 @@
 - **Fecha:** 2026-12-14
 - **Tipo:** requisito de cobro
 - **Revisar de nuevo:** 2027-01-13 (30 días; antes, si la cuenta llega a 1,000 seguidores)
-- **Nivel de la respuesta:** probable
+- **Nivel de la respuesta:** sin confirmar (la edad está confirmada; los 1,000 seguidores salen de una ayuda vieja; que México tenga regalos, sin confirmar)
 
 ## Respuesta en 5 líneas
 
