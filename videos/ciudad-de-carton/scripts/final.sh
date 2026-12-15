@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Video final por partes: cada escena se renderiza aparte (out/partes/escena-XX.mp4) y al final se juntan.
 # Si una escena ya existe, no se vuelve a hacer; para rehacerla, bórrala o pásala: final.sh 3 7
-# Al juntar: imagen en H.264 (CRF 18, yuv420p, BT.709) y audio normalizado a -14 LUFS y -1 dBTP (dos pasadas de loudnorm).
+# Al juntar: imagen en H.264 (CRF 18 con tope de 12 Mbps, yuv420p, BT.709) y audio normalizado a -14 LUFS y -1 dBTP (dos pasadas de loudnorm).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source ~/.maqueta3d/env.sh
@@ -30,7 +30,7 @@ vargs=(); vfil=""; k=0
 for r in "${RANGOS[@]}"; do read -r id _ _ <<<"$r"; vargs+=(-i "out/partes/escena-$id.mp4"); vfil+="[$k:v]"; k=$((k + 1)); done
 "$FFMPEG" -loglevel error -y "${vargs[@]}" \
   -filter_complex "${vfil}concat=n=$k:v=1:a=0,scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" \
-  -map "[v]" -c:v libx264 -preset medium -crf 18 -profile:v high -r 30 \
+  -map "[v]" -c:v libx264 -preset medium -crf 18 -maxrate 12M -bufsize 24M -profile:v high -r 30 \
   -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv out/partes/imagen.mp4
 esperados=$(node -e 'const t = require("./src/data/tiempos.json"); console.log(t.escenas.reduce((s, e) => s + e.duracion, 0))')
 salen=$("$FFPROBE" -v error -select_streams v -count_frames -show_entries stream=nb_read_frames -of csv=p=0 out/partes/imagen.mp4 | tr -d ',')
