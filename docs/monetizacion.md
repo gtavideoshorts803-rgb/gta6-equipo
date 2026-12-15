@@ -10,6 +10,8 @@ Es una **propuesta**. Lo que cambia reglas del repo (`REDES`, `api/_plan.js`, `C
 
 **Segunda investigación (14 de diciembre):** `docs/investigacion/segunda-investigacion-2026-12-14.md`. La hicieron agentes que no vieron este documento. Trae todo lo que pide cada red para cobrar y corrige este plan en varios puntos: el nivel de 500 de YouTube pide también 3,000 horas o 3 millones de Shorts, los Shorts de más de 1 minuto con reclamo se bloquean en todo el mundo, y la puerta de TikTok pide 3 veces el ritmo. Para investigar cada quien: `docs/investigacion/formato.md`.
 
+**Idiomas, redes y duraciones (15 de diciembre):** `docs/investigacion/idiomas-redes-duraciones-2026-12-15.md`, con los números de YouTube Studio.
+
 ## En corto
 
 1. **En estas 12 semanas ninguna red va a pagar.** Hay 14 suscriptores en YouTube, 7 seguidores en TikTok y 0.0 de ingresos. Los umbrales están lejos.

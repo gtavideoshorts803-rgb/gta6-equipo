@@ -516,3 +516,11 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Mínimos de pago: AdSense 1,200 pesos o 100 dólares; TikTok 50 dólares, el día 15 de cada mes.
 - Rockstar solo tolera el uso no comercial y ocasional. Shopping, TikTok Shop, afiliados y patrocinios con tomas del juego quedan fuera. Escribir a Take-Two, solo con asesoría.
 - Fernando hace hoy la voz, la subida, la aprobación y los números. El 15 de diciembre el dueño aclaró que Emiliano y Hugo ya tienen los mismos permisos: falta repartir quién hace cada cosa y una narración de respaldo.
+
+### 15 de diciembre de 2026: idiomas, redes y duraciones con los números de YouTube Studio
+
+**Qué pidió el dueño:** con todo el contexto, en qué idiomas y en qué redes ir, qué duraciones y cómo usar los Shorts para llevar gente al video largo, para monetizar lo antes posible. También pasó capturas de YouTube Studio (ya están en la segunda investigación) y pidió una página con gráficas de lo que falta en cada red (artefacto privado «Cuánto falta para cobrar en cada red»).
+
+**Dónde quedó:** `docs/investigacion/idiomas-redes-duraciones-2026-12-15.md` (4 agentes, un juez y un verificador con 46 correcciones). Es propuesta para la junta del 17.
+
+**Lo principal:** más idiomas no acercan el cobro: el freno es el video largo (22 vistas) y que nadie regresa (0%). Un solo canal en español de México; inglés, portugués y árabe solo por el doblaje automático y los textos del largo, sin canales ni cuentas por idioma. Shorts de YouTube de 60 s o menos, sacados del largo y ligados con «Video relacionado»; TikTok de 61 a 75 s (solo pagan vistas de 8 países: de habla hispana, México y EE. UU.). Se para la prueba de TikTok en inglés, los directos salvo uno, la guía aparte y los cortos de las 2 p. m. Pendiente del dueño: verificación en dos pasos y revisar en Studio si el canal tiene doblaje automático (`u-revisar`).
