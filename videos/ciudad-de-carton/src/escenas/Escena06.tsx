@@ -229,8 +229,8 @@ export const Escena06: React.FC = () => {
   const cam = camino(frame, [
     { f: 0, pos: [-0.25, 1.45, 3.4], mira: [-0.62, 0.72, 0.1], fov: 36 },
     { f: fCien - 30, pos: [-0.3, 1.4, 3.2], mira: [-0.62, 0.7, 0.1], fov: 36 },
-    { f: fCien + 8, pos: [0.75, 1.15, 3.2], mira: [0.4, 0.36, 0], fov: 36 },
-    { f: fAncho - 10, pos: [0.8, 1.1, 3.0], mira: [0.42, 0.35, 0], fov: 36 },
+    { f: fCien + 8, pos: [0.75, 1.2, 3.6], mira: [0.38, 0.36, 0], fov: 36 },
+    { f: fAncho - 10, pos: [0.8, 1.15, 3.4], mira: [0.4, 0.35, 0], fov: 36 },
     { f: fAncho + 24, pos: [0.0, 1.95, 5.9], mira: [-0.05, 0.4, 0.05], fov: 38 },
     { f: 315, pos: [0.0, 1.95, 5.65], mira: [-0.05, 0.4, 0.05], fov: 38 },
   ]);
