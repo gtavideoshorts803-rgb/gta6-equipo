@@ -299,7 +299,7 @@ def a02a(s, a):
     """«El juego pide más de doscientos gigas.» La puerta del refri se abre de golpe: está retacado de ciudad.
     El letrero brota en «doscientos» y la figurita brinca del susto."""
     T.cocina(con_tabla=False)
-    T.letrero("+200 GB", -0.012, -0.04, ancho=0.065, palillo=0.1, giro=-8)
+    T.letrero("+200 GB", -0.012, -0.04, ancho=0.065, palillo=0.145, giro=-8)
     t.camara(s, (0.0, -0.36, 0.17), (-0.045, 0.05, 0.16), lente=35, foco=0.4, f=8)
     refri = bpy.data.objects["refri"]
     puerta = bpy.data.objects["refri-puerta-g"]
