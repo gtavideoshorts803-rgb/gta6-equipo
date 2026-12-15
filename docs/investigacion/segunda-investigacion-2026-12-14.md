@@ -218,3 +218,25 @@ Afiliados y terceros (confianza menor):
 Cuando dos informes chocan, pesa más: 1) la página oficial abierta completa sobre el fragmento de búsqueda; 2) la página específica del tema (12843009 para los cambios de 2027) sobre la general (72851); 3) la fecha más nueva; 4) el dato propio de Studio sobre Metricool para YouTube.
 
 Nota para quien investigue con Claude: en estas sesiones `support.google.com` no abrió con WebFetch, pero sí con TinyFish `fetch_content`.
+## Números de YouTube Studio (15 de diciembre de 2026)
+
+Los pasó el dueño en capturas de «Métricas del canal», últimos 28 días (del 16 de noviembre al 13 de diciembre). El canal empezó a tener vistas hacia el 5 de diciembre.
+
+| Dato | Valor |
+|---|---|
+| Visualizaciones | 13,800 |
+| Tiempo de visualización | 63.9 horas (todos los formatos) |
+| Suscriptores | +14 (14 en total) |
+| Visualizaciones en 48 horas | 4,779 |
+| Audiencia mensual | 5,800 personas: 99% nuevas, 0% ocasionales, 0% habituales |
+| Cómo llegan | Exploración 66%, página del canal 19%, búsqueda de YouTube 14% |
+| Lo más visto (28 días) | «Liberaron a un OSO POLAR…» 1,300; «No era un gatito» 1,200; «Misterios del pantano» 1,200 |
+| Público principal | hombres de 25 a 34 años |
+
+Lo que se deduce:
+- Cada vista dura unos 17 segundos en promedio (63.9 h ÷ 13,800). Casi todo es Short, y las horas de los Shorts no cuentan para el Programa de Socios.
+- Aun si las 63.9 h fueran de video largo, a ese ritmo (2.3 h al día) las 3,000 h tardarían unos 3.6 años. Hacen falta unas 8.2 h al día de video largo.
+- Shorts: a unas 2,400 vistas al día (las de 48 horas), los 3 millones en 90 días piden unas 14 veces más.
+- Suscriptores: 1 por cada 1,000 vistas. Con 2,400 vistas al día, los 500 llegarían hacia julio de 2027.
+- Nadie regresa (0% de habituales): falta una serie que dé razones para volver.
+- Falta todavía: la página «Ganar dinero» (horas públicas de video largo en 365 días y vistas válidas de Shorts en 90 días) y la pestaña «Contenido», con videos largos y Shorts por separado.
