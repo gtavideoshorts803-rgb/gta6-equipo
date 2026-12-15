@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dos caminos para cobrar · GTA 6 y finanzas</title>
+<style>:root{--color-fg:#1f1e1c;--color-fg-muted:#5f5d57;--color-panel:#fff;--color-border-line:#e3e0d8;--color-ok:#2f7d3a;--color-warn:#a8650a;--color-bad:#c0392b;--cds-surface-popover:#fff;--cds-border:#ddd;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.15)}
+body{margin:0;background:#f6f5f1;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}button,input,select{font-family:inherit}
+@media (prefers-color-scheme:dark){:root{--color-fg:#ecebe6;--color-fg-muted:#a3a19a;--color-panel:#26262a;--color-border-line:#3a3a40;--color-ok:#5cb870;--color-warn:#e0a03a;--color-bad:#ef6b5b;--cds-surface-popover:#2c2c30;--cds-border:#444}body{background:#1b1b1e}}</style>
+<script src="d3.min.js"></script>
+<script>
+// Versión fija del tablero de estrategia: los datos van aquí mismo, sin conexión a nada.
+window.__D={"videos": [{"id": "s1", "video": "Short 1", "tipo": "Short", "vistas": 579}, {"id": "s2", "video": "Short 2", "tipo": "Short", "vistas": 1217}, {"id": "s3", "video": "Short 3", "tipo": "Short", "vistas": 289}, {"id": "s4", "video": "Short 4", "tipo": "Short", "vistas": 1278}, {"id": "s5", "video": "Short 5", "tipo": "Short", "vistas": 1275}, {"id": "s6", "video": "Short 6", "tipo": "Short", "vistas": 1248}, {"id": "s7", "video": "Short 7", "tipo": "Short", "vistas": 1263}, {"id": "s8", "video": "Short 8", "tipo": "Short", "vistas": 1368}, {"id": "s9", "video": "Short 9", "tipo": "Short", "vistas": 1089}, {"id": "s10", "video": "Short 10", "tipo": "Short", "vistas": 1220}, {"id": "s11", "video": "Short 11", "tipo": "Short", "vistas": 1134}, {"id": "s12", "video": "Short 12", "tipo": "Short", "vistas": 941}, {"id": "largo", "video": "Video largo sin voz", "tipo": "Largo", "vistas": 22}], "requisitos": [{"id": "ypp_subs", "programa": "ypp", "que": "Suscriptores", "actual": 14, "meta": 1000, "unidad": "suscriptores", "fecha": "2026-12-14", "fuente": "F1"}, {"id": "ypp_horas", "programa": "ypp", "que": "Horas de video largo", "actual": 0, "meta": 8000, "unidad": "horas", "fecha": "2026-12-09", "fuente": "F1"}, {"id": "y500_subs", "programa": "y500", "que": "Suscriptores", "actual": 14, "meta": 500, "unidad": "suscriptores", "fecha": "2026-12-14", "fuente": "F1"}, {"id": "y500_horas", "programa": "y500", "que": "Horas de video largo", "actual": 0, "meta": 3000, "unidad": "horas", "fecha": "2026-12-09", "fuente": "F1"}, {"id": "tt_seg", "programa": "ttrew", "que": "Seguidores", "actual": 7, "meta": 10000, "unidad": "seguidores", "fecha": "2026-12-13", "fuente": "F2"}, {"id": "ig_seg", "programa": "igreg", "que": "Seguidores", "actual": 1, "meta": 500, "unidad": "seguidores", "fecha": "2026-12-15", "fuente": "F2"}], "horas": [{"id": "guia", "formato": "Guía de 2 a 5 minutos", "minutos": 1.5, "nota": "si cada vista retiene 1.5 minutos (estimado)"}, {"id": "largo", "formato": "«Lo comprobamos», de 8 a 10 minutos", "minutos": 3, "nota": "si cada vista retiene 3 minutos (estimado)"}, {"id": "hoy", "tipo": "hoy", "formato": "Hoy: el largo sin voz", "vistas_dia_hoy": 5.5, "nota": "22 vistas en sus 4 días"}], "programas": [{"id": "ypp", "orden": 1, "red": "YouTube", "programa": "Anuncios (Programa de Socios)", "paga": "Anuncios en los videos largos. Es lo que más paga.", "pide": "1,000 suscriptores y 8,000 horas de video largo en 365 días (regla para quien entre desde el 1 de febrero de 2027). O 20 millones de vistas de Shorts en 90 días. Cada canal cuenta por separado.", "medible": true, "confianza": "probable", "fuente": "F19, F36"}, {"id": "y500", "orden": 2, "red": "YouTube", "programa": "Nivel de entrada", "paga": "Apoyos de fans (membresías y Super Thanks). No paga anuncios.", "pide": "500 suscriptores, 3 videos en 90 días y 3,000 horas en 12 meses. O 3 millones de vistas de Shorts en 90 días.", "medible": true, "confianza": "probable", "fuente": "F3"}, {"id": "ttrew", "orden": 3, "red": "TikTok", "programa": "Recompensas para Creadores", "paga": "Paga por vistas de videos de 1 minuto o más.", "pide": "18 años, 10,000 seguidores, 100,000 vistas en 30 días y videos de al menos 1 minuto. Va por cuenta.", "medible": true, "confianza": "confirmado", "fuente": "F45"}, {"id": "igreg", "orden": 4, "red": "Instagram", "programa": "Regalos en Reels", "paga": "1 centavo de dólar por cada estrella que mandan los fans.", "pide": "Cuenta profesional, 18 años y unos 500 seguidores (la página es vieja: el número no está confirmado).", "medible": true, "confianza": "sin confirmar", "fuente": "F3"}, {"id": "ttlive", "orden": 5, "red": "TikTok", "programa": "LIVE (regalos en directo)", "paga": "Regalos de los fans durante el directo.", "pide": "18 años y los seguidores que pida la región: TikTok no publica el número. No dice si México tiene regalos.", "medible": false, "confianza": "confirmado", "fuente": "F3"}, {"id": "fb", "orden": 6, "red": "Facebook", "programa": "Monetización de contenido", "paga": "Anuncios y pagos de Meta.", "pide": "Solo por invitación. El pago fijo de Fast Track no existe en México.", "medible": false, "confianza": "probable", "fuente": "F3"}], "pagos": [{"id": "flux_gta", "grupo": "Shorts", "fuente_txt": "Shorts de juegos (guía de Fluxnote)", "tema": "GTA", "min": 0.02, "max": 0.08, "nota": "rango", "fuente": "F35"}, {"id": "flux_fin", "grupo": "Shorts", "fuente_txt": "Shorts de finanzas (guía de Fluxnote)", "tema": "Finanzas", "min": 0.08, "max": 0.35, "nota": "rango", "fuente": "F35"}, {"id": "mx_todo", "grupo": "Largo", "fuente_txt": "Público de México, cualquier tema (Dynamoi)", "tema": "Cualquiera", "min": 0.26, "max": 0.26, "nota": "video largo", "fuente": "F3"}, {"id": "air_fin", "grupo": "Largo", "fuente_txt": "Muestra de canales reales (AIR): finanzas", "tema": "Finanzas", "min": 2.01, "max": 2.01, "nota": "mediana; solo 3 canales de finanzas", "fuente": "F3"}, {"id": "air_gta", "grupo": "Largo", "fuente_txt": "Muestra de canales reales (AIR): GTA", "tema": "GTA", "min": 2.05, "max": 2.05, "nota": "mediana", "fuente": "F3"}], "comparacion": [{"id": "arranque", "tema": "De dónde empieza", "gta": "Lleva una semana: 14 suscriptores y 12 Shorts con 12,901 vistas.", "fin": "Desde cero. Los 14 suscriptores de GTA no le sirven: YouTube revisa cada canal aparte.", "gana": "gta", "confianza": "probable (los 14 suscriptores, confirmado)", "fuente": "F1, F36"}, {"id": "pide", "tema": "Qué pide YouTube para pagar", "gta": "1,000 suscriptores y 8,000 horas de video largo.", "fin": "Lo mismo: las reglas no cambian por tema.", "gana": "empate", "confianza": "probable", "fuente": "F19"}, {"id": "dura", "tema": "Cuánto dura el interés", "gta": "El furor ya bajó: la gente viendo directos cayó cerca de 88% en 9 días. El bache sigue hasta la versión de PC y el modo en línea, que la prensa pone en 2027.", "fin": "De todo el año, con picos fijos: aguinaldo en diciembre, cuesta de enero y declaración anual en abril.", "gana": "fin", "confianza": "sin confirmar", "fuente": "F4, F10, F11, F27, F29, F30"}, {"id": "largo", "tema": "A largo plazo", "gta": "GTA dura años: en 2025, GTA V fue el 2.º juego más visto en directos, 12 años después de salir.", "fin": "Hay mucha competencia y vieja: Moris Dieck tiene unos 946 mil suscriptores.", "gana": "gta", "confianza": "sin confirmar", "fuente": "F6, F7, F33"}, {"id": "busca", "tema": "Qué busca la gente", "gta": "Respuestas exactas: «gta 6 map» unas 430,000 veces al mes (en inglés). Una guía horizontal corta suma horas; un Short no.", "fin": "Muchas ramas: pensión, Cetes, aguinaldo, impuestos.", "gana": "empate", "confianza": "probable", "fuente": "F15, F17, F25, F31, F32"}, {"id": "ia", "tema": "Con voz de IA", "gta": "Puede cobrar si el video es original y enseña algo. Depende también de que Rockstar lo tolere.", "fin": "No cobra si un personaje de IA se presenta como experto en dinero (desde el 16 de julio de 2026). Por eso recomendamos voz humana.", "gana": "gta", "confianza": "probable", "fuente": "F3, F36, F37"}, {"id": "reglas", "tema": "Reglas que lo frenan", "gta": "Rockstar solo permite el uso no comercial: cobrar depende de que lo tolere.", "fin": "Dar recomendaciones de inversión a cada persona pide registro ante la CNBV. Temas generales sí.", "gana": "empate", "confianza": "probable", "fuente": "F3, F40, F41"}, {"id": "pago", "tema": "Cuánto paga cada 1,000 vistas", "gta": "En Shorts de juegos, de 2 a 8 centavos de dólar.", "fin": "En Shorts de finanzas, de 8 a 35 centavos. Las fuentes no coinciden: se anota aparte y no cuenta para decidir.", "gana": "empate", "confianza": "sin confirmar", "fuente": "F34, F35"}, {"id": "trabajo", "tema": "Trabajo para arrancar", "gta": "Ya armado: tomas, voz, edición con el agente y cuentas.", "fin": "Todo nuevo, pero con tope: de 4 a 6 horas por semana.", "gana": "gta", "confianza": "estimado", "fuente": "—"}], "redes": [{"id": "yt", "orden": 1, "red": "YouTube", "que": "Shorts", "videos": 12, "vistas": 12901, "seguidores": 14, "seg_txt": "suscriptores", "periodo": "Studio, al 14 de diciembre. Sin el video largo (22 vistas).", "fuente": "F1"}, {"id": "tt", "orden": 2, "red": "TikTok", "que": "videos", "videos": 14, "vistas": 10755, "seguidores": 7, "seg_txt": "seguidores", "periodo": "Metricool: vistas del 5 al 15 de diciembre; seguidores al 13.", "fuente": "F2"}, {"id": "ig", "orden": 3, "red": "Instagram", "que": "reels", "videos": 12, "vistas": 4678, "seguidores": 1, "seg_txt": "seguidor", "periodo": "Metricool, del 5 al 15 de diciembre.", "fuente": "F2"}, {"id": "fin", "orden": 4, "red": "Finanzas", "que": "videos", "videos": 0, "vistas": 0, "seguidores": 0, "seg_txt": "suscriptores", "periodo": "Todavía no hay canal: arrancaría el 21 de diciembre si la junta lo aprueba.", "fuente": "—"}], "ritmo": [{"id": "subs", "que": "Suscriptores nuevos al día", "unidad": "al día", "hoy": 1.4, "falta": 2.7, "hoy_nota": "14 en 10 días, del 5 al 14 de diciembre", "falta_nota": "(1,000 − 14) ÷ 365 días, para llegar en un año", "fuente": "F1"}, {"id": "horas", "que": "Horas de video largo vistas al día", "unidad": "horas al día", "hoy": 0.75, "falta": 21.9, "hoy_nota": "estimado: 22 vistas del largo de 8 min 10 s en 4 días, como mucho (las 0 horas de Studio son del 9 de diciembre, antes de que saliera)", "falta_nota": "8,000 horas ÷ 365 días", "fuente": "F1, F19"}, {"id": "shorts", "que": "Vistas de Shorts al día", "unidad": "vistas al día", "hoy": 1539, "falta": 222222, "hoy_nota": "10,775 vistas de YouTube del 5 al 11 de diciembre", "falta_nota": "20 millones ÷ 90 días (la otra ruta, desde febrero de 2027)", "fuente": "F2, F19"}], "fuentes": [{"id": "F1", "nivel": "propio", "fuente": "Capturas de YouTube Studio del dueño de la cuenta", "abrio": "—", "fecha": "2026-12-14", "dice": "14 suscriptores; 12 Shorts con 12,901 vistas en total; un largo sin voz con 22 vistas en 4 días; 0 horas válidas."}, {"id": "F2", "nivel": "propio", "fuente": "Metricool, YouTube, TikTok e Instagram", "abrio": "—", "fecha": "2026-12-05 a 2026-12-15", "dice": "YouTube: 14 videos y 10,775 vistas del 5 al 11. TikTok: 14 videos, 10,755 vistas y 7 seguidores. Instagram: 12 reels, 4,678 vistas y 1 seguidor."}, {"id": "F3", "nivel": "repo", "fuente": "docs/investigacion/2026-12-15-gta-o-finanzas.md:34", "abrio": "—", "fecha": "2026-12-15", "dice": "Informe anterior: no abrir finanzas hasta el 25 de febrero; pagos por tema de terceros; política de Rockstar."}, {"id": "F4", "nivel": "prensa", "fuente": "https://www.noobfeed.com/articles/gta-6-viewership-drops-88-percent", "abrio": "fragmento", "fecha": "2026-11-28", "dice": "El máximo de gente viendo GTA 6 a la vez bajó de unos 7.1 millones a unos 863 mil en 9 días, cerca de 88%."}, {"id": "F5", "nivel": "terceros", "fuente": "https://cut.pro/en/blog/gta-6-streams-viewership-drops-88-percent-2026", "abrio": "fragmento", "fecha": "2026-11-28", "dice": "Los canales que transmitían GTA 6 subieron de 26,970 a 47,614 en 9 días."}, {"id": "F6", "nivel": "prensa", "fuente": "https://rockstarintel.com/gta-v-2nd-most-watched-game-2025/", "abrio": "fragmento", "fecha": "2026-01-30", "dice": "GTA V, segundo juego más visto en directos en 2025."}, {"id": "F7", "nivel": "terceros", "fuente": "https://streamhatchet.com/blog/top-games-on-live-streaming-for-2025/", "abrio": "fragmento", "fecha": "2026-01", "dice": "Unos 1,900 millones de horas vistas de GTA V en 2025."}, {"id": "F8", "nivel": "prensa", "fuente": "https://www.vgchartz.com/article/469605/gta-series-sales-near-480m-rdr-series-tops-118m-gta5-nears-235m/", "abrio": "fragmento", "fecha": "2026-11", "dice": "GTA V cerca de 235 millones de copias al 30 de septiembre de 2026."}, {"id": "F9", "nivel": "prensa", "fuente": "https://www.pcgamesn.com/grand-theft-auto-v/twitch-viewership-2019", "abrio": "fragmento", "fecha": "2019-12, viejo", "dice": "GTA V sumó unos 523 millones de horas en Twitch en 2019, 277% más que en 2018, por el rol en PC."}, {"id": "F10", "nivel": "prensa", "fuente": "https://gamesbeat.com/grand-theft-auto-vis-pc-release-is-slated-for-q1-2027/", "abrio": "fragmento", "fecha": "2026-10-13", "dice": "Versión de PC en el primer trimestre de 2027, según cuatro fuentes anónimas; Rockstar no respondió."}, {"id": "F11", "nivel": "prensa", "fuente": "https://www.vice.com/en/article/gta-6-online-release-window-bloomberg/", "abrio": "fragmento", "fecha": "2026-10-14", "dice": "Bloomberg: el modo en línea se espera en 2027, sin confirmar."}, {"id": "F12", "nivel": "prensa", "fuente": "https://www.forbes.com/sites/paultassi/2026/12/10/the-gta-6-online-release-date-is-further-than-you-think-says", "abrio": "fragmento", "fecha": "2026-12-10", "dice": "El modo en línea podría llegar en el verano de 2027 o más tarde."}, {"id": "F13", "nivel": "terceros", "fuente": "https://streamscharts.com/news/magic-over-how-hogwarts-legacys-popularity-changed-twitch-month-after-games-rel", "abrio": "fragmento", "fecha": "2023-03, viejo", "dice": "Hogwarts Legacy: de 53 millones de horas en su primera semana a 1.28 millones un mes después."}, {"id": "F14", "nivel": "oficial-general", "fuente": "https://blog.youtube/news-and-events/youtube-rockstar-games-gta-vi-launch/", "abrio": "fragmento", "fecha": "2026-11-24", "dice": "Más de 3,500 millones de vistas el 19 de noviembre en videos con GTA VI en el título."}, {"id": "F15", "nivel": "oficial-específica", "fuente": "https://support.google.com/youtube/answer/15424877", "abrio": "fragmento", "fecha": "sin fecha, vigente", "dice": "Un Short es vertical o cuadrado y dura hasta 3 minutos."}, {"id": "F16", "nivel": "oficial-general", "fuente": "https://blog.youtube/news-and-events/tall-updates-coming-to-shorts/", "abrio": "fragmento", "fecha": "2024-10 vigente", "dice": "Desde el 15 de octubre de 2024, los Shorts llegan a 3 minutos; lo horizontal es video normal."}, {"id": "F17", "nivel": "oficial-específica", "fuente": "https://support.google.com/youtube/answer/72851", "abrio": "fragmento", "fecha": "sin fecha, vigente", "dice": "Las horas válidas salen de videos largos públicos y directos archivados; las de los Shorts no cuentan."}, {"id": "F18", "nivel": "oficial-general", "fuente": "https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/", "abrio": "fragmento", "fecha": "2026-08", "dice": "Desde el 1 de febrero de 2027, los Shorts solo pagan con 10 millones de vistas en 90 días."}, {"id": "F19", "nivel": "oficial-específica", "fuente": "https://support.google.com/youtube/answer/12843009", "abrio": "fragmento", "fecha": "2026-08-10", "dice": "Desde el 1 de febrero de 2027, quien entra nuevo necesita 1,000 suscriptores y 8,000 horas en 365 días o 20 millones de vistas de Shorts en 90 días."}, {"id": "F20", "nivel": "terceros", "fuente": "https://air.io/en/audience-growth/do-youtube-shorts-help-your-long-form-videos-grow-data-from-18000-channels", "abrio": "fragmento", "fecha": "2026", "dice": "En juegos, los canales de puro largo tienen 85% más suscriptores; los Shorts, menos de 20% de lo que se sube. Correlación."}, {"id": "F21", "nivel": "terceros", "fuente": "https://metricool.com/youtube-study/", "abrio": "fragmento", "fecha": "2026", "dice": "Con unos 5 Shorts al mes, el largo saca 46% más vistas; con 35 o más, la ventaja se pierde."}, {"id": "F22", "nivel": "terceros", "fuente": "https://air.io/en/audience-growth/ideal-youtube-video-length-by-niche-data-from-18000-channels", "abrio": "fragmento", "fecha": "2026", "dice": "En juegos, la interacción sube con la duración; los de 5 a 10 minutos tienen la peor."}, {"id": "F23", "nivel": "terceros", "fuente": "https://air.io/en/air-data-findings/best-day-and-time-to-post-on-youtube-by-niche-2026-data", "abrio": "fragmento", "fecha": "2026", "dice": "En juegos ganan los de 3 a 10 minutos y las guías rápidas, en vistas medianas."}, {"id": "F24", "nivel": "oficial-general", "fuente": "https://blog.youtube/creator-and-artist-stories/youtube-related-videos-traffic-guide/", "abrio": "fragmento", "fecha": "sin fecha", "dice": "«Video relacionado» lleva de un Short a un video largo del canal."}, {"id": "F25", "nivel": "guía", "fuente": "https://vidiq.com/blog/post/gta-6-youtube-channel/", "abrio": "fragmento", "fecha": "2026-11-13", "dice": "«gta 6 map» unas 430,000 búsquedas al mes y «gta 6 cars» unas 154,000."}, {"id": "F26", "nivel": "prensa", "fuente": "https://revistamercado.do/technology/devices/trucos-gta-6-ps5-xbox-codigos-como-desbloquear/", "abrio": "fragmento", "fecha": "2026-11", "dice": "«trucos gta 6 ps5» subió 300% en un día en Google Trends, cerca del lanzamiento."}, {"id": "F27", "nivel": "prensa", "fuente": "https://www.debate.com.mx/viral/las-8-cosas-que-los-mexicanos-mas-buscan-en-google-cada-diciembre-tradiciones-", "abrio": "fragmento", "fecha": "2026-12-05", "dice": "En diciembre suben las búsquedas de aguinaldo: cuánto me toca y cómo calcularlo."}, {"id": "F28", "nivel": "prensa", "fuente": "https://elceo.com/actualidad/aguinaldo-2025-13-6-millones-de-trabajadores-se-quedaran-sin-esta-prestacion-en-m", "abrio": "fragmento", "fecha": "2025-12", "dice": "Con datos del Inegi, unos 26.5 millones de asalariados cobran aguinaldo."}, {"id": "F29", "nivel": "prensa", "fuente": "https://elcongresista.mx/economia/seis-de-cada-10-mexicanos-enfrentan-la-cuesta-de-enero-en-2026-gastos-decemb", "abrio": "fragmento", "fecha": "2026-01", "dice": "La cuesta de enero pegó a 6 de cada 10 mexicanos."}, {"id": "F30", "nivel": "prensa", "fuente": "https://amp.milenio.com/negocios/declaraciones-anuales-caen-13-6-2026", "abrio": "fragmento", "fecha": "2026-05", "dice": "Al 30 de abril de 2026 se presentaron 10,783,158 declaraciones anuales."}, {"id": "F31", "nivel": "prensa", "fuente": "https://www.milenio.com/virales/que-buscaron-mexicanos-google-trends-personas-virales-preguntas", "abrio": "fragmento", "fecha": "2026-12", "dice": "Google México 2026: «Pensión» en 2.º lugar de lo que más creció."}, {"id": "F32", "nivel": "prensa", "fuente": "https://expansion.mx/finanzas-personales/2026/11/26/cetesdirecto-cumple-16-anos-con-3-millones-clientes", "abrio": "fragmento", "fecha": "2026-11-26", "dice": "Cetesdirecto con más de 3 millones de clientes."}, {"id": "F33", "nivel": "terceros", "fuente": "https://www.nexlev.io/youtube-stats/@morisdieck", "abrio": "fragmento", "fecha": "2026-11-16", "dice": "Moris Dieck, unos 946 mil suscriptores."}, {"id": "F34", "nivel": "terceros", "fuente": "https://tubetools.online/cpm-youtube-por-nicho.html", "abrio": "fragmento", "fecha": "2026", "dice": "Finanzas en México, de 3 a 5 dólares por cada 1,000 vistas."}, {"id": "F35", "nivel": "terceros", "fuente": "https://fluxnote.io/guides/youtube-shorts-niche-selection-income-2026", "abrio": "fragmento", "fecha": "2026", "dice": "Shorts de finanzas, de 0.08 a 0.35 dólares por cada 1,000 vistas; juegos, de 0.02 a 0.08."}, {"id": "F36", "nivel": "oficial-específica", "fuente": "https://support.google.com/youtube/answer/1311392", "abrio": "fragmento", "fecha": "sin fecha, vigente", "dice": "Revisión de todo el canal; no cobra el contenido no auténtico ni los personajes de IA como expertos en dinero."}, {"id": "F37", "nivel": "prensa", "fuente": "https://techrepublic.com/article/news-youtube-ai-video-monetization-rules", "abrio": "fragmento", "fecha": "2026-07", "dice": "Desde el 16 de julio de 2026, tres categorías: genérico o con plantilla, manipulación emocional y personajes de IA en temas sensibles."}, {"id": "F38", "nivel": "oficial-específica", "fuente": "https://support.google.com/youtube/answer/14328491", "abrio": "fragmento", "fecha": "sin fecha, vigente", "dice": "Lo sintético realista se declara en Studio; declararlo no quita el cobro."}, {"id": "F39", "nivel": "terceros", "fuente": "https://sloptvnews.com/youtube-demonetization-wave-ai-faceless-channels/", "abrio": "fragmento", "fecha": "2026-11-24", "dice": "Del 16 al 23 de noviembre, creadores reportaron canales de IA sin cara sin cobro."}, {"id": "F40", "nivel": "terceros", "fuente": "https://mley.mx/LMV/articulo/225/", "abrio": "fragmento", "fecha": "sin fecha, vigente", "dice": "Ley del Mercado de Valores, artículo 225: asesor en inversiones es quien da recomendaciones individuales de forma habitual y profesional."}, {"id": "F41", "nivel": "oficial-específica", "fuente": "https://cnbv.gob.mx/SECTORES-SUPERVISADOS/ASESORES_EN_INVERSIONES/Paginas/PreguntasFrecuentes.aspx", "abrio": "fragmento", "fecha": "sin fecha", "dice": "El asesor en inversiones debe registrarse ante la CNBV."}, {"id": "F42", "nivel": "oficial-específica", "fuente": "https://www.condusef.gob.mx/documentos/prensa/Comunicado%20135.pdf", "abrio": "fragmento", "fecha": "2026-11-03", "dice": "Alerta por anuncios falsos de cursos de inversión en Facebook."}, {"id": "F43", "nivel": "oficial-específica", "fuente": "https://support.google.com/youtube/answer/3046356", "abrio": "fragmento", "fecha": "sin fecha", "dice": "Una cuenta de Google puede manejar hasta 100 canales."}, {"id": "F44", "nivel": "oficial-específica", "fuente": "https://support.google.com/youtube/answer/9914702", "abrio": "fragmento", "fecha": "sin fecha", "dice": "Varios canales con una sola cuenta de AdSense; una segunda por titular se rechaza."}, {"id": "F45", "nivel": "oficial-específica", "fuente": "https://www.tiktok.com/legal/page/global/creator-rewards-program-mx/en", "abrio": "sí", "fecha": "2025-08 vigente", "dice": "Recompensas en México: 18 años, 10,000 seguidores, 100,000 vistas en 30 días y videos de al menos 1 minuto."}, {"id": "F46", "nivel": "oficial-específica", "fuente": "https://help.metricool.com/main-differences-between-free-and-paid-plans-bl0v9", "abrio": "fragmento", "fecha": "sin fecha", "dice": "Plan gratis: 1 marca y 20 publicaciones al mes."}, {"id": "F47", "nivel": "oficial-específica", "fuente": "https://help.metricool.com/plans-add-ons-and-api-access-explained-xux1u", "abrio": "fragmento", "fecha": "sin fecha", "dice": "Starter trae 5 o 10 marcas; Advanced, hasta 50."}, {"id": "F48", "nivel": "terceros", "fuente": "https://contentstudio.io/blog/metricool-pricing", "abrio": "fragmento", "fecha": "2026", "dice": "Starter de 5 marcas, unos 20 dólares al mes con pago anual o 25 con pago mensual."}, {"id": "F49", "nivel": "oficial-específica", "fuente": "https://support.claude.com/en/articles/11049741-what-is-the-max-plan", "abrio": "sí", "fecha": "2026-10-30", "dice": "Max: 100 dólares al mes y 5 veces el uso de Pro, con límite cada 5 horas y semanal."}, {"id": "F50", "nivel": "oficial-específica", "fuente": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work", "abrio": "sí", "fecha": "2026-12", "dice": "El chat y Claude Code gastan del mismo límite; no se publica cuántos mensajes caben."}, {"id": "F51", "nivel": "terceros", "fuente": "https://vidiq.com/research/youtube-first-10-videos-study/", "abrio": "fragmento", "fecha": "2026-07", "dice": "Canal nuevo típico: primer Short unas 1,362 vistas y primer largo unas 180, a 30 días; solo el 30.2% de los largos pasa de 1,000."}, {"id": "F52", "nivel": "guía", "fuente": "https://fluxnote.io/guides/run-multiple-youtube-channels-usa", "abrio": "fragmento", "fecha": "2026", "dice": "Un segundo canal empieza de cero, pide casi el mismo trabajo y divide las horas."}], "prueba": [{"id": "cuentas", "fecha": "2026-12-16", "que": "Revisar cuentas", "detalle": "Sin gastar nada: ver que el canal nuevo cabe en la misma cuenta de Google y de AdSense, y cómo abrir un TikTok aparte. Ver el uso de Claude cada lunes.", "camino": "ambos"}, {"id": "junta1", "fecha": "2026-12-17", "que": "La junta aprueba o cambia este plan", "detalle": "La junta de cada jueves. Lo de la parte 7 se decide aquí.", "camino": "ambos"}, {"id": "arranque", "fecha": "2026-12-21", "que": "Sale el canal de finanzas", "detalle": "Chico: de 4 a 6 horas por semana, con voz humana. Llega tarde al aguinaldo (se paga a más tardar el 20), pero a tiempo para la cuesta de enero.", "camino": "fin"}, {"id": "guia1", "fecha": "2026-12-27", "que": "Primera guía corta de GTA 6", "detalle": "Video horizontal de 2 a 5 minutos, con una sola pregunta.", "camino": "gta"}, {"id": "rev0", "fecha": "2026-12-28", "que": "Revisión de arranque", "detalle": "Finanzas debe tener al menos 3 Shorts y 1 video largo.", "camino": "fin"}, {"id": "inicio", "fecha": "2027-01-04", "que": "Empieza la prueba", "detalle": "Las mismas piezas por semana en los dos canales. Se anotan los números cada lunes.", "camino": "ambos"}, {"id": "rev1", "fecha": "2027-01-31", "que": "Revisión de medio camino", "detalle": "Si un canal baja de 300 vistas medianas por Short, se cambia su formato. No se cierra.", "camino": "ambos"}, {"id": "guias28", "fecha": "2027-01-31", "que": "Revisar las guías cortas", "detalle": "Si a 28 días cada guía suma más horas que un «Lo comprobamos», se queda el formato corto.", "camino": "gta"}, {"id": "fuentes31", "fecha": "2027-01-31", "que": "Revisar los videos de finanzas", "detalle": "Ninguno sin su fuente en pantalla y en la descripción, y ninguno igual a otro.", "camino": "fin"}, {"id": "yt27", "fecha": "2027-02-01", "que": "Cambia la regla de YouTube", "detalle": "Desde aquí, para cobrar anuncios se piden 8,000 horas de video largo en un año.", "camino": "ambos"}, {"id": "fin", "fecha": "2027-02-28", "que": "Termina la prueba", "detalle": "8 semanas de datos de los dos canales.", "camino": "ambos"}, {"id": "decide", "fecha": "2027-03-08", "que": "La junta decide", "detalle": "A qué canal van las horas desde marzo, con la regla de la parte 6.", "camino": "ambos"}], "textos": [{"id": "fecha", "valor": "2026-12-15"}, {"id": "decide", "valor": "2027-03-08"}], "planes": [{"id": "meta", "orden": 1, "aspecto": "Para qué", "gta": "Llegar a 1,000 suscriptores y 8,000 horas de video largo en un año, para que YouTube pague anuncios.", "fin": "Lo mismo, en un canal aparte: los suscriptores y las horas de GTA no le cuentan.", "fuente": "F19, F36"}, {"id": "arranca", "orden": 2, "aspecto": "Desde cuándo", "gta": "Ya publica desde el 5 de diciembre de 2026. Para comparar parejo, los dos canales se miden desde el 4 de enero.", "fin": "Desde el 21 de diciembre de 2026, si la junta lo aprueba. Antes hay que mover la fecha de inicio del plan guardado en el tablero, que hoy dice 7 de diciembre.", "fuente": "repo, F1"}, {"id": "donde", "orden": 3, "aspecto": "Dónde se publica", "gta": "YouTube (Shorts y videos largos), TikTok, Instagram y Facebook, a las 8 p. m.", "fin": "Un canal nuevo de YouTube en la misma cuenta de Google y con la misma cuenta de AdSense. TikTok aparte; parece que pide otro correo u otro teléfono (sin confirmar).", "fuente": "repo, F43, F44"}, {"id": "semana", "orden": 4, "aspecto": "Qué se sube cada semana", "gta": "El plan dice 4 clips con voz (miércoles a sábado), 3 cortos de solo texto y 1 video largo el domingo. Desde el 13 de enero, también una guía de búsqueda cada 15 días (aparte de la propuesta del domingo).", "fin": "El plan guardado dice 3 clips (lunes, miércoles y viernes) y 1 video largo el fin de semana. Para la prueba, la junta fija cuántas piezas sube cada canal: las mismas en los dos. Con 4 a 6 horas, finanzas sube pocas.", "fuente": "repo"}, {"id": "largo", "orden": 5, "aspecto": "El video largo", "gta": "El plan: «Lo comprobamos», de 8 a 10 minutos, desde el 20 de diciembre (hasta hoy solo salió la misión sin voz). Propuesta: guías horizontales de 2 a 5 minutos, con una sola pregunta exacta. Sus horas también cuentan para cobrar, pero cada vista deja menos (estimado).", "fin": "De 6 a 10 minutos sobre un tema práctico, con cada cifra y su fuente en pantalla.", "fuente": "repo, F15, F17"}, {"id": "temas", "orden": 6, "aspecto": "De qué habla", "gta": "Preguntas exactas del juego: dónde está algo, cómo se consigue, qué pasa si… Sin spoilers de la historia.", "fin": "Temas generales que siguen la temporada: aguinaldo (diciembre), cuesta de enero, declaración anual (abril), pensión y Cetes.", "fuente": "F25, F27, F29, F30, F31, F32"}, {"id": "voz", "orden": 7, "aspecto": "La voz", "gta": "La voz de Fernando. Los clips que arma el agente de edición llevan narración con voz de IA.", "fin": "Propuesta: siempre voz humana, porque YouTube no paga a personajes de IA que se presentan como expertos en dinero. Falta decidir quién la pone.", "fuente": "repo, F36, F37"}, {"id": "horas", "orden": 8, "aspecto": "Horas por semana", "gta": "De 34 a 36 horas entre los tres, con el plan de hoy (estimado). Otro cálculo da unas 20 horas disponibles: hay que cuadrarlo en la junta.", "fin": "De 4 a 6 horas, con tope (estimado). Salen de las mismas tres personas.", "fuente": "repo"}, {"id": "quien", "orden": 9, "aspecto": "Quién lo hace", "gta": "Los papeles del tablero: grabar tomas, voz, editar, publicar, armar el video largo y llevar los números. Claude escribe los guiones.", "fin": "Los papeles del plan de finanzas: revisar datos y cifras, la voz del canal, editar, publicar, armar el video largo y llevar los números.", "fuente": "repo"}, {"id": "costo", "orden": 10, "aspecto": "Lo que cuesta", "gta": "Las horas del plan. Las herramientas ya las tenemos.", "fin": "Las horas. Si Metricool no alcanza para dos marcas, el plan Starter cuesta unos 20 dólares al mes (terceros).", "fuente": "F46, F48"}, {"id": "mide", "orden": 11, "aspecto": "Cómo sabemos si va bien", "gta": "Propuesta: cada lunes en Studio, vistas por Short a 7 días, suscriptores por cada 1,000 vistas y horas de cada guía a 28 días (hoy los números se llevan el jueves).", "fin": "Propuesta: cada lunes en Studio, vistas por Short a 7 días y suscriptores por cada 1,000 vistas, con la misma pantalla que GTA (el plan guardado los lleva el viernes).", "fuente": "—"}, {"id": "frena", "orden": 12, "aspecto": "Lo que lo frena", "gta": "Rockstar solo permite el uso no comercial. Hasta 2027 solo hay modo historia, y el furor ya bajó.", "fin": "Mucha competencia, con canales grandes. Las reglas de IA de YouTube y la CNBV para quien recomienda inversiones a cada persona.", "fuente": "F3, F4, F11, F33, F36, F40, F41"}, {"id": "no", "orden": 13, "aspecto": "Lo que no hacemos", "gta": "Misiones completas sin voz. Contar con TikTok LIVE o con Facebook e Instagram para cobrar.", "fin": "Plantillas, voz de IA y cifras sin fuente. Decirle a alguien en qué invertir.", "fuente": "F3, F36, F40"}]};window.__C={};window.__W={};
+window.dash={calc:(id,o)=>{__C[id]=o},draw:(n,f)=>{__W[n]=typeof f==='function'?{update:f}:f},
+ data:(id)=>{if(__D[id])return{status:'ok',data:__D[id]};const c=__C[id];if(c){const a=c.inputs.map(i=>dash.data(i));if(a.some(x=>x.status!=='ok'))return{status:'error',data:[]};return{status:'ok',data:c.fn(...a.map(x=>x.data))}}return{status:'error',data:[]}}};
+</script>
+</head>
+<body>
+<div id="dash-root">
+<style>
+#dash-root{--dash-gutter:0}
+.pg{--gta:#2f7de1;--fin:#e8742f;--neu:#8a929c;--ok:var(--color-ok);--warn:var(--color-warn);--bad:var(--color-bad);
+  --fg:var(--color-fg);--mu:var(--color-fg-muted);--panel:var(--color-panel);--line:var(--color-border-line);
+  font-family:var(--font-anthropic-sans),system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);
+  font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums;box-sizing:border-box;
+  padding:clamp(18px,4vw,44px) clamp(14px,4vw,36px) 64px}
+.pg *{box-sizing:border-box}
+.pg-w{max-width:1040px;margin:0 auto}
+.pg a{color:var(--gta);text-underline-offset:3px}
+.pg b,.pg strong{font-weight:650}
+.pg p{margin:0}
+
+/* Encabezado */
+.pg-top{padding-bottom:28px;border-bottom:1px solid var(--line)}
+.pg-marca{font-size:13px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.pg h1{font-size:clamp(30px,5vw,42px);line-height:1.12;font-weight:750;margin:8px 0 14px;letter-spacing:-.01em}
+.pg-lead{font-size:clamp(18px,2.4vw,21px);line-height:1.5;max-width:46em}
+.pg-lead b{white-space:nowrap}
+.pg-fecha{margin-top:12px;font-size:14px;color:var(--mu)}
+.pg-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pg-nav a{font-size:14px;font-weight:600;color:var(--fg);text-decoration:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.pg-nav a:hover{border-color:var(--gta)}
+
+/* Secciones: el nivel más alto se ve distinto */
+.sec{margin-top:clamp(44px,7vw,72px)}
+.sec-h{padding:18px 20px;border-radius:12px;background:color-mix(in srgb,var(--gta) 10%,transparent);border-left:6px solid var(--gta);margin-bottom:22px}
+.sec-k{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gta)}
+.sec-h h2{font-size:clamp(24px,3.6vw,30px);line-height:1.2;font-weight:750;margin:4px 0 6px}
+.sec-h p{font-size:17px;color:var(--fg);opacity:.85;max-width:44em}
+.pg h3{font-size:19px;line-height:1.3;font-weight:700;margin:0 0 6px}
+.para{font-size:14.5px;color:var(--mu);margin:0 0 14px}
+.para b{color:var(--fg);font-weight:600}
+.lbl{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,22px)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+/* Caja «Qué quiere decir» */
+.dice{margin-top:16px;padding:14px 16px;border-radius:10px;background:color-mix(in srgb,var(--fg) 5%,transparent);border-left:4px solid var(--fg)}
+.dice .lbl{color:var(--fg);display:block;margin-bottom:4px}
+.dice p{font-size:16px}
+
+/* Respuesta corta */
+.r3 .card{display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--gta)}
+.r3 .card.c-ok{border-top-color:var(--ok)}
+.r3 .card.c-warn{border-top-color:var(--warn)}
+.r3 .card.c-bad{border-top-color:var(--bad)}
+.r3 .big{font-size:22px;font-weight:750;line-height:1.25}
+.r3 p{font-size:15.5px}
+
+
+.r3 .card.c-neu{border-top-color:var(--fg)}
+.r3 .card.c-gta{border-top-color:var(--gta)}
+.r3 .card.c-fin{border-top-color:var(--fin)}
+
+/* Cada red */
+.redes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.red{border:1px solid var(--line);border-top:5px solid var(--gta);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.red.fin{border-top-color:var(--fin)}
+.red .rn{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.red .rv{font-size:30px;font-weight:750;line-height:1.1}
+.red .rv small{font-size:14px;font-weight:500;color:var(--mu)}
+.red dl{margin:4px 0 0;display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}
+.red dt{color:var(--mu)} .red dd{margin:0;font-weight:650;text-align:right}
+.red .rp{font-size:12.5px;color:var(--mu);margin-top:auto;padding-top:6px}
+.red .vacio{font-size:15px;padding:10px 0}
+
+/* Fechas de la prueba */
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:128px 1fr;gap:12px;padding:10px 0 10px;border-bottom:1px solid var(--line);position:relative}
+.tl li:last-child{border-bottom:0}
+.tl .tf{font-size:14px;font-weight:700;line-height:1.3}
+.tl .tf small{display:block;font-weight:500;font-size:12.5px;color:var(--mu)}
+.tl .tq{font-size:15.5px;font-weight:650;line-height:1.35}
+.tl .tq i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.tl .tq .nx{display:inline-block;margin-left:8px;vertical-align:2px}
+.tl .td{font-size:14px;color:var(--mu);margin-top:2px}
+.tl li.ya{opacity:.55}
+.tl li.sig{background:color-mix(in srgb,var(--gta) 9%,transparent);border-radius:10px;padding-left:10px;padding-right:10px;border-bottom-color:transparent}
+.tl .nx{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gta);border:1px solid currentColor;border-radius:999px;padding:1px 8px}
+
+.regla{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:15.5px}
+.regla li::marker{font-weight:750}
+.cmp.mk td.t{width:34%}
+
+/* Partes de cada camino */
+.s-fin .sec-h{background:color-mix(in srgb,var(--fin) 11%,transparent);border-left-color:var(--fin)}
+.s-fin .sec-k{color:var(--fin)}
+.pg h3.sub{font-size:21px;margin:30px 0 12px}
+.plan-g{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.plan{margin:0;display:flex;flex-direction:column}
+.plan div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.plan div:last-child{border-bottom:0}
+.plan dt{font-weight:700;font-size:14.5px}
+.plan dd{margin:0;font-size:15px}
+.cmp.pl td.t{width:18%}
+.pg details.in{border:0;padding:0;background:none}
+.pg details.in summary{color:var(--gta)}
+.junta{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:14px;font-size:16px}
+.junta li::marker{font-weight:750}
+.junta span{display:block;font-size:14px;color:var(--mu);margin-top:2px}
+
+/* Pastillas de estado: el color dice el estado */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:999px;white-space:nowrap;border:1px solid currentColor}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.p-ok{color:var(--ok)} .p-warn{color:var(--warn)} .p-bad{color:var(--bad)} .p-neu{color:var(--mu)}
+.p-gta{color:var(--gta)} .p-fin{color:var(--fin)}
+
+/* Comparación GTA contra finanzas */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+.cmp th{text-align:left;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border-bottom:2px solid var(--line)}
+.cmp th.h-gta{color:var(--gta)} .cmp th.h-fin{color:var(--fin)}
+.cmp td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp td.t{font-weight:650;width:20%}
+.cmp td.w-gta{background:color-mix(in srgb,var(--gta) 9%,transparent)}
+.cmp td.w-fin{background:color-mix(in srgb,var(--fin) 11%,transparent)}
+.cmp .c{display:block;margin-top:4px;font-size:12.5px;color:var(--mu)}
+.cmp td.g{width:14%}
+.marcador{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.marcador .m{flex:1 1 140px;border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+.marcador .m b{display:block;font-size:30px;font-weight:750;line-height:1.1}
+.marcador .m span{font-size:14px;color:var(--mu)}
+.m-gta{border-left:5px solid var(--gta)!important} .m-fin{border-left:5px solid var(--fin)!important} .m-neu{border-left:5px solid var(--neu)!important}
+
+/* Barras */
+.bars{display:flex;flex-direction:column;gap:12px}
+.brow{display:grid;grid-template-columns:minmax(120px,30%) 1fr auto;gap:10px;align-items:center}
+.brow .bl{font-size:14.5px;font-weight:600}
+.brow .bl small{display:block;font-weight:400;color:var(--mu);font-size:12.5px}
+.trk{position:relative;height:22px;border-radius:6px;background:color-mix(in srgb,var(--fg) 7%,transparent);overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;min-width:3px}
+.bv{font-size:15px;font-weight:700;min-width:64px;text-align:right}
+.big2 .trk{height:34px}
+.vids .brow{grid-template-columns:minmax(90px,34%) 1fr auto}
+.grupo{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:6px 0 -2px}
+.big2 .bv{font-size:22px}
+.f-gta{background:var(--gta)} .f-fin{background:var(--fin)} .f-neu{background:var(--neu)}
+.f-ok{background:var(--ok)} .f-warn{background:var(--warn)} .f-bad{background:var(--bad)}
+.f-meta{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--fg) 30%,transparent) 0 6px,color-mix(in srgb,var(--fg) 14%,transparent) 6px 12px)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:0 0 12px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+/* Rango de pagos */
+.rng .trk{overflow:visible;background:none;border-bottom:1px dashed var(--line);border-radius:0;height:26px}
+.rng .seg{position:absolute;top:5px;height:16px;border-radius:8px;min-width:16px}
+.rng .brow,.eje{grid-template-columns:minmax(120px,30%) 1fr 110px}
+.eje{display:grid;gap:10px;font-size:12.5px;color:var(--mu)}
+.eje .ticks{position:relative;height:16px}
+.eje .ticks span{position:absolute;transform:translateX(-50%)}
+
+/* Tarjetas de cada red */
+.prog{display:flex;flex-direction:column;gap:10px}
+.prog-top{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.prog-red{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.prog h3{margin:2px 0 0}
+.prog .q{font-size:14.5px}
+.prog .q b{font-weight:650}
+.req{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.req-l{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+.req-l b{font-size:16px}
+.req .trk{height:14px}
+.req-f{font-size:13.5px;color:var(--mu)}
+.nomed{font-size:14.5px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.conf{font-size:12.5px;color:var(--mu)}
+
+/* Pasos de la estrategia */
+.pasos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));counter-reset:paso}
+
+.gl{display:grid;gap:12px 24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0}
+.gl div{padding:12px 14px;border-radius:10px;border:1px solid var(--line)}
+.gl dt{font-weight:700;font-size:15.5px}
+.gl dd{margin:4px 0 0;font-size:14.5px}
+
+.pg details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--panel)}
+.pg summary{cursor:pointer;font-weight:700;font-size:16px}
+.tw{overflow-x:auto;margin-top:12px}
+.ft{width:100%;border-collapse:collapse;font-size:13.5px}
+.ft th{text-align:left;font-weight:700;padding:8px;border-bottom:2px solid var(--line)}
+.ft td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.err{color:var(--bad);font-size:14.5px}
+.tipb{position:relative}
+.tip{position:absolute;z-index:5;pointer-events:none;max-width:260px;font-size:13.5px;padding:8px 10px;border-radius:8px;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);color:var(--fg)}
+
+@media (max-width:700px){
+  .brow,.eje{grid-template-columns:1fr auto}
+  .brow .bl{grid-column:1/-1}
+  .eje .el{display:none}
+  .rng .brow,.eje{grid-template-columns:1fr 110px}
+  .vids .brow{grid-template-columns:1fr auto}
+  .cmp thead{display:none}
+  .cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:100%!important}
+  .cmp tr{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+  .cmp td{border-bottom:1px solid var(--line)}
+  .cmp td.t{font-size:16px;background:color-mix(in srgb,var(--fg) 5%,transparent)}
+  .cmp td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:2px}
+  .sec-h{padding:14px 14px}
+  .tl li{grid-template-columns:104px 1fr;gap:10px}
+  .plan div{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:900px){.plan-g{grid-template-columns:1fr}}
+</style>
+
+<div class="pg"><div class="pg-w">
+
+<header class="pg-top" id="inicio">
+  <div class="pg-marca">GTA 6 · Hex Records</div>
+  <h1>Dos caminos para cobrar</h1>
+  <p class="pg-lead" id="resumen-lead">El canal de GTA 6 lleva una semana y los Shorts sí jalan: <b data-draw="lead-prom" data-source="resumen" data-field="valor" data-where="id=prom_shorts" class="dash-skeleton">—</b> vistas cada uno, en promedio. El video largo sin voz no: <b data-draw="lead-largo" data-source="resumen" data-field="valor" data-where="id=largo" class="dash-skeleton">—</b> vistas. Para no apostar todo a un solo juego, proponemos un segundo camino chico: <b>finanzas personales</b>. Se aprueba en la junta del jueves 17 de diciembre. Los dos se miden igual del 4 de enero al 28 de febrero, y la junta escoge al ganador el <b data-draw="lead-decide" data-source="textos" data-field="valor" data-where="id=decide" class="dash-skeleton">—</b>.</p>
+  <p class="pg-fecha">Números al <span data-draw="lead-fecha" data-source="textos" data-field="valor" data-where="id=fecha" class="dash-skeleton">—</span>, de YouTube Studio y Metricool. Es una propuesta: lo que cambia el plan lo decide la junta. Lo que no está confirmado lo dice.</p>
+  <nav class="pg-nav" aria-label="Secciones">
+    <a href="#corto">En 1 minuto</a>
+    <a href="#hoy">1 · Lo que ya tenemos</a>
+    <a href="#cuanto-falta">2 · Lo que piden las redes</a>
+    <a href="#plan-gta">3 · Plan GTA 6</a>
+    <a href="#plan-fin">4 · Plan finanzas</a>
+    <a href="#lado">5 · Lado a lado</a>
+    <a href="#prueba">6 · La prueba</a>
+    <a href="#junta">7 · Lo que decide la junta</a>
+    <a href="#palabras">Palabras</a>
+  </nav>
+</header>
+
+<section class="sec" id="corto">
+  <div class="sec-h">
+    <div class="sec-k">En 1 minuto</div>
+    <h2>La respuesta corta</h2>
+    <p>Qué proponemos, qué cambia en cada camino y a qué número vamos. El detalle va en las 7 partes de abajo, en orden.</p>
+  </div>
+  <div class="grid r3">
+    <div class="card c-neu" id="corto-decision" data-embeddable>
+      <span class="lbl">La propuesta</span>
+      <p class="big">Probar los dos caminos</p>
+      <p>GTA 6 sigue. Finanzas abre chico el 21 de diciembre: llega tarde al aguinaldo, pero a tiempo para la cuesta de enero. Si uno no pega, el otro ya lleva dos meses.</p>
+    </div>
+    <div class="card c-gta" id="corto-gta" data-embeddable>
+      <span class="lbl">En GTA 6</span>
+      <p class="big">Guías cortas y exactas</p>
+      <p>El video largo pasa a ser guías horizontales de 2 a 5 minutos, con una sola pregunta. Sus horas cuentan para cobrar; las de los Shorts no. El Short del mismo tema lleva a su guía.</p>
+    </div>
+    <div class="card c-fin" id="corto-fin" data-embeddable>
+      <span class="lbl">En finanzas</span>
+      <p class="big">Chico y con voz humana</p>
+      <p>De 4 a 6 horas por semana. Sin plantilla, con la cifra y su fuente en pantalla, y sin consejos de inversión a nadie en particular.</p>
+    </div>
+    <div class="card c-bad" id="corto-meta" data-embeddable>
+      <span class="lbl">La meta que paga, en cada canal</span>
+      <p class="big"><span data-draw="corto-subs" data-source="requisitos" data-field="meta" data-where="id=ypp_subs" class="dash-skeleton">—</span> suscriptores y <span data-draw="corto-horas" data-source="requisitos" data-field="meta" data-where="id=ypp_horas" class="dash-skeleton">—</span> horas</p>
+      <p>GTA va en <b data-draw="corto-pct" data-source="avance" data-field="pct" data-where="id=ypp_subs" class="dash-skeleton">—</b> de los suscriptores y <b data-draw="corto-pcth" data-source="avance" data-field="pct" data-where="id=ypp_horas" class="dash-skeleton">—</b> de las horas. Finanzas empezaría en cero.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="hoy">
+  <div class="sec-h">
+    <div class="sec-k">Parte 1 · Nuestros números</div>
+    <h2>Lo que ya tenemos</h2>
+    <p>Lo que trajo la primera semana de GTA 6 en cada red. Finanzas todavía no tiene canal: empieza en cero.</p>
+  </div>
+  <div class="card" id="redes-card" data-embeddable>
+    <h3>Cada red, en números</h3>
+    <p class="para"><b>Para qué sirve:</b> ver cuánto trae cada red y cuánta gente se queda a seguirnos. YouTube sale de Studio; TikTok e Instagram, de Metricool. Los periodos no son iguales: cada tarjeta dice el suyo.</p>
+    <div class="redes" data-draw="redes" data-source="redes redcalc"></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card" id="porvideo-card" data-embeddable>
+      <h3>Vistas por video</h3>
+      <p class="para"><b>Para qué sirve:</b> comparar redes sin que pese cuántos videos subió cada una.</p>
+      <div class="bars tipb" data-draw="porvideo" data-source="redes redcalc" style="min-height:130px"></div>
+    </div>
+    <div class="card" id="pormil-card" data-embeddable>
+      <h3>Seguidores por cada 1,000 vistas</h3>
+      <p class="para"><b>Para qué sirve:</b> ver qué red convierte vistas en gente que regresa. Es la medida de la prueba.</p>
+      <div class="bars tipb" data-draw="pormil" data-source="redes redcalc" style="min-height:130px"></div>
+    </div>
+  </div>
+  <div class="dice"><span class="lbl">Qué quiere decir</span><p>TikTok trae casi tantas vistas como YouTube, pero casi nadie sigue la cuenta. YouTube es donde más gente se queda. Instagram, casi nada todavía. Es solo una semana: todavía no hay estrategia que juzgar.</p></div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card" id="shorts-largo" data-embeddable>
+      <h3>Un Short contra el video largo</h3>
+      <p class="para"><b>Para qué sirve:</b> comparar lo que trae un Short normal con lo que trajo la misión larga sin voz.</p>
+      <div class="bars big2" data-draw="comp2" data-source="resumen" style="min-height:120px"></div>
+      <div class="dice"><span class="lbl">Qué quiere decir</span><p>Un Short trae <b data-draw="veces" data-source="resumen" data-field="valor" data-where="id=veces" class="dash-skeleton">—</b> veces más vistas que el largo sin voz. Ojo: el largo llevaba 4 días publicado y los Shorts más. Aun así, la misión sin voz casi no jala.</p></div>
+    </div>
+    <div class="card" id="cada-video" data-embeddable>
+      <h3>Cada Short de YouTube y el video largo</h3>
+      <p class="para"><b>Para qué sirve:</b> ver si los Shorts son parejos o si uno solo jala todo. La línea es el promedio de los Shorts; la barra roja es el video largo.</p>
+      <div class="tipb vids" data-draw="videos" data-source="videos resumen" style="min-height:330px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cuanto-falta">
+  <div class="sec-h">
+    <div class="sec-k">Parte 2 · Las metas</div>
+    <h2>Lo que piden las redes para pagar</h2>
+    <p>Es igual para los dos canales: cada uno tiene que llegar por su cuenta. Abajo va lo que lleva GTA 6 hoy y lo que haría falta cada día.</p>
+  </div>
+  <div class="leg" aria-hidden="true"><span><span class="pill p-bad">Lejos</span> menos de 10%</span><span><span class="pill p-warn">En camino</span> de 10% a 99%</span><span><span class="pill p-ok">Listo</span> 100%</span><span><span class="pill p-neu">No se puede medir</span> la red no da el número</span></div>
+  <div class="grid2" data-draw="programas" data-source="programas requisitos avance estados"></div>
+  <div class="dice"><span class="lbl">Qué quiere decir</span><p>Ninguna red paga todavía y todas están lejos. Lo que más paga son los anuncios de YouTube, y ahí lo que falta son horas de video largo. Finanzas empezaría en cero y le piden lo mismo, con su propia cuenta en cada red.</p></div>
+
+  <h3 class="sub">Cuánto hace falta cada día</h3>
+  <div class="card" id="ritmo-card" data-embeddable>
+    <p class="para"><b>Para qué sirve:</b> ver cuántas veces hay que crecer. La barra rayada es lo que hace falta; la azul, lo que hacemos hoy.</p>
+    <div class="leg" aria-hidden="true"><span><i class="f-gta"></i>Hoy</span><span><i class="f-meta"></i>Hace falta</span></div>
+    <div class="stack" data-draw="ritmo" data-source="ritmo ritmocalc" style="min-height:300px"></div>
+    <div class="dice"><span class="lbl">Qué quiere decir</span><p>En suscriptores, el ritmo tiene que crecer casi al doble: de 1.4 a 2.7 al día. En horas de video largo, unas 29 veces: por eso cada video largo tiene que retener gente. La ruta de Shorts pide tantas vistas que no es realista para un canal chico.</p></div>
+  </div>
+</section>
+
+<section class="sec s-gta" id="plan-gta">
+  <div class="sec-h">
+    <div class="sec-k">Parte 3 · Camino 1</div>
+    <h2>El plan de GTA 6</h2>
+    <p>Qué se hace, cuánto cuesta en horas y cómo sabremos si funciona. Lo marcado como propuesta lo decide la junta.</p>
+  </div>
+  <div class="grid2 plan-g">
+    <div class="card" id="plan-gta-card" data-embeddable>
+      <h3>El plan de GTA 6, punto por punto</h3>
+      <p class="para"><b>Para qué sirve:</b> saber qué hace este camino, con quién, cuánto tiempo pide y qué lo frena. Los dos planes tienen los mismos puntos, para compararlos fácil.</p>
+      <dl class="plan" data-draw="plan-gta" data-source="planes"></dl>
+    </div>
+    <div class="card" id="fechas-gta-card" data-embeddable>
+      <h3>Sus fechas</h3>
+      <p class="para"><b>Para qué sirve:</b> saber qué sigue en este camino. Lo marcado es lo próximo; lo gris ya pasó. Todas las fechas juntas van en la parte 6.</p>
+      <div class="leg" aria-hidden="true"><span><i class="f-gta"></i>GTA 6</span><span><i class="f-neu"></i>Los dos</span></div>
+      <ol class="tl" data-draw="tl-gta" data-source="prueba pruebacalc"></ol>
+    </div>
+  </div>
+
+  <div class="card" id="horas-card" data-embeddable style="margin-top:16px">
+    <h3>¿Guía de 2 a 5 minutos o «Lo comprobamos» de 8 a 10? Lo que pide cada uno para llegar a las horas</h3>
+    <p class="para"><b>Para qué sirve:</b> ver cuántas vistas al día haría falta para juntar 8,000 horas en un año con cada formato. Lo que retiene cada vista es estimado.</p>
+    <div class="bars tipb" data-draw="horas" data-source="horas horascalc resumen" style="min-height:150px"></div>
+    <div class="dice"><span class="lbl">Qué quiere decir</span><p>Las dos son video largo y sus horas cuentan. Pero una guía corta pide el doble de vistas para sumar las mismas horas. Conviene si la gente la encuentra buscando la respuesta. Se revisa el 31 de enero: si a 28 días cada guía suma más horas que un «Lo comprobamos», se queda.</p></div>
+  </div>
+</section>
+
+<section class="sec s-fin" id="plan-fin">
+  <div class="sec-h">
+    <div class="sec-k">Parte 4 · Camino 2</div>
+    <h2>El plan de finanzas personales</h2>
+    <p>Los mismos 13 puntos que el plan de GTA 6, para comparar fácil. Es un canal que empieza en cero. Todo es propuesta: lo decide la junta.</p>
+  </div>
+  <div class="grid2 plan-g">
+    <div class="card" id="plan-fin-card" data-embeddable>
+      <h3>El plan de finanzas, punto por punto</h3>
+      <p class="para"><b>Para qué sirve:</b> saber qué hace este camino, con quién, cuánto tiempo pide y qué lo frena. Los dos planes tienen los mismos puntos, para compararlos fácil.</p>
+      <dl class="plan" data-draw="plan-fin" data-source="planes"></dl>
+    </div>
+    <div class="card" id="fechas-fin-card" data-embeddable>
+      <h3>Sus fechas</h3>
+      <p class="para"><b>Para qué sirve:</b> saber qué sigue en este camino. Lo marcado es lo próximo; lo gris ya pasó. Todas las fechas juntas van en la parte 6.</p>
+      <div class="leg" aria-hidden="true"><span><i class="f-fin"></i>Finanzas</span><span><i class="f-neu"></i>Los dos</span></div>
+      <ol class="tl" data-draw="tl-fin" data-source="prueba pruebacalc"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="lado">
+  <div class="sec-h">
+    <div class="sec-k">Parte 5 · Comparar</div>
+    <h2>Los dos caminos, lado a lado</h2>
+    <p>Primero los dos planes juntos. Después, en qué gana cada uno y cuánto paga cada tema.</p>
+  </div>
+  <div class="card" id="planes-card" data-embeddable>
+    <h3>Los dos planes, uno junto al otro</h3>
+    <p class="para"><b>Para qué sirve:</b> ver en una sola tabla en qué se parecen y en qué no los dos caminos. Es lo mismo de las partes 3 y 4, junto.</p>
+    <details class="in">
+      <summary>Ver los dos planes en una sola tabla (13 puntos)</summary>
+    <div class="tw">
+      <table class="cmp pl" data-source="planes" data-row-key="id" id="planes-tabla">
+        <thead><tr><th data-field="aspecto">Punto</th><th data-field="gta" class="h-gta">GTA 6</th><th data-field="fin" class="h-fin">Finanzas</th></tr></thead>
+        <tbody data-draw="planes"></tbody>
+      </table>
+    </div>
+    </details>
+  </div>
+
+  <div class="card" id="comparacion-card" data-embeddable style="margin-top:16px">
+    <h3>¿En qué gana cada camino?</h3>
+    <p class="para"><b>Para qué sirve:</b> ver en qué gana cada camino. La celda de color es la que gana ese punto. Abajo de la celda que gana va qué tan seguro es el dato; si quedan igual, va abajo de la de GTA y vale para la fila.</p>
+    <div class="marcador" data-draw="marcador" data-source="comparacion"></div>
+    <div class="tw">
+      <table class="cmp" data-source="comparacion" data-row-key="id" id="comparacion-tabla">
+        <thead><tr><th data-field="tema">Punto</th><th data-field="gta" class="h-gta">GTA 6</th><th data-field="fin" class="h-fin">Finanzas</th><th data-field="gana">Gana</th></tr></thead>
+        <tbody data-draw="comparacion"></tbody>
+      </table>
+    </div>
+    <div class="dice"><span class="lbl">Qué quiere decir</span><p>GTA gana en lo que ya tenemos. Finanzas gana en que no depende de un solo juego ni de lo que salga en 2027. Ninguno gana claro: por eso conviene probar los dos y que decidan los números.</p></div>
+  </div>
+
+  <div class="card" id="pagos-card" data-embeddable style="margin-top:16px">
+    <h3>¿Finanzas paga más por cada 1,000 vistas?</h3>
+    <p class="para"><b>Para qué sirve:</b> ver cuánto le llega al canal por cada 1,000 vistas, según quién lo mida. Todo es de terceros, en dólares. Shorts y video largo van con escalas distintas, porque los Shorts pagan centavos.</p>
+    <div class="leg" aria-hidden="true"><span><i class="f-gta"></i>GTA y videojuegos</span><span><i class="f-fin"></i>Finanzas</span><span><i class="f-neu"></i>Cualquier tema</span></div>
+    <div class="tipb" data-draw="pagos" data-source="pagos" style="min-height:260px"></div>
+    <div class="dice"><span class="lbl">Qué quiere decir</span><p>En Shorts, finanzas paga unas 4 veces más, pero son centavos. En video largo, lo que llega al canal va de 0.26 a 2 dólares, y la muestra real da casi lo mismo para los dos temas. Por eso no se decide por el pago: se anota aparte.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="prueba">
+  <div class="sec-h">
+    <div class="sec-k">Parte 6 · La prueba</div>
+    <h2>La prueba: cómo sabremos cuál gana</h2>
+    <p>Las fechas de los dos caminos juntas, la regla para decidir y el marcador de hoy.</p>
+  </div>
+  <div class="grid2">
+    <div class="card" id="fechas-card" data-embeddable>
+      <h3>Las fechas</h3>
+      <p class="para"><b>Para qué sirve:</b> saber qué sigue. Lo marcado es lo próximo; lo gris ya pasó.</p>
+      <div class="leg" aria-hidden="true"><span><i class="f-gta"></i>GTA 6</span><span><i class="f-fin"></i>Finanzas</span><span><i class="f-neu"></i>Los dos</span></div>
+      <ol class="tl" data-draw="prueba" data-source="prueba pruebacalc"></ol>
+    </div>
+    <div class="stack">
+      <div class="card" id="regla-card" data-embeddable>
+        <h3>Cómo sabremos cuál gana</h3>
+        <p class="para"><b>Para qué sirve:</b> que la decisión salga de los números y no de una corazonada. Se compara video por video a la misma edad, porque GTA empezó a publicar 16 días antes (el 5 contra el 21 de diciembre).</p>
+        <ol class="regla">
+          <li><b>Gana el que saque 1.5 veces las vistas del otro.</b> Se usa la mediana de vistas por Short a 7 días, de las semanas 5 a 8 de la prueba (del 1 al 28 de febrero), en los dos canales.</li>
+          <li><b>Sin perder gente.</b> El ganador no puede tener menos suscriptores por cada 1,000 vistas que el otro.</li>
+          <li><b>Si ninguno llega, gana el de más horas.</b> Desde febrero, YouTube pide 8,000 horas de video largo.</li>
+        </ol>
+        <p class="nomed" style="margin-top:12px"><b>Red de seguridad, el 31 de enero:</b> si un canal baja de 300 vistas medianas por Short, se cambia su formato. No se cierra.</p>
+      </div>
+      <div class="card" id="marcador-card" data-embeddable>
+        <h3>El marcador de hoy</h3>
+        <p class="para"><b>Para qué sirve:</b> ver de dónde sale cada camino. La prueba empieza el 4 de enero: hoy todavía no hay con qué comparar.</p>
+        <div class="tw">
+          <table class="cmp mk" data-source="caminos" data-row-key="id" id="caminos-tabla">
+            <thead><tr><th data-field="metrica">Medida</th><th data-field="gta" class="h-gta">GTA 6 hoy</th><th data-field="fin" class="h-fin">Finanzas hoy</th></tr></thead>
+            <tbody data-draw="caminos"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dice"><span class="lbl">Qué quiere decir</span><p>Un canal nuevo típico saca unas 1,362 vistas en su primer Short, a 30 días (terceros, F51). Los nuestros llevan una mediana de 1,219 con menos de 10 días. Con la misma regla para los dos, el 8 de marzo sabremos a qué canal le ponemos las horas.</p></div>
+</section>
+
+<section class="sec" id="junta">
+  <div class="sec-h">
+    <div class="sec-k">Parte 7 · Para la junta</div>
+    <h2>Lo que decide la junta</h2>
+    <p>Cada punto con lo que cuesta, en el orden de las recomendaciones del informe.</p>
+  </div>
+  <div class="card" id="junta-card" data-embeddable>
+    <p class="para"><b>Para qué sirve:</b> lo que hay que aprobar para que este plan arranque. Se vota en la junta del jueves 17 de diciembre; nada está decidido todavía. La junta del 8 de marzo es otra: esa escoge al ganador de la prueba.</p>
+    <ol class="junta">
+      <li><b>Abrir el canal de finanzas el 21 de diciembre</b>, con tope de 4 a 6 horas por semana. <span>Cuesta: horas del equipo.</span></li>
+      <li><b>La prueba del 4 de enero al 28 de febrero</b>, con la regla de la parte 6 y la decisión el 8 de marzo. <span>Cuesta: 1 hora por semana para anotar los números (estimado).</span></li>
+      <li><b>Cuántas piezas sube cada canal en la prueba</b>, las mismas en los dos. <span>El plan de GTA dice 7 Shorts y 1 largo por semana; el de finanzas, 3 y 1. Con 4 a 6 horas, finanzas no llega a 7: lo parejo sería bajar los dos a lo mismo.</span></li>
+      <li><b>Cambiar el video del domingo de GTA</b> («Lo comprobamos», de 8 a 10 minutos) por guías de 2 a 5 minutos, con una sola pregunta. <span>Las dos cuentan como video largo.</span></li>
+      <li><b>Voz humana en finanzas</b>, en lugar de ElevenLabs, y quién la pone. <span>Cuesta: de 1 a 2 horas por semana de grabar (estimado).</span></li>
+      <li><b>Cuadrar las horas.</b> El plan de GTA pide de 34 a 36 por semana y finanzas suma de 4 a 6; otro cálculo da unas 20 disponibles. <span>Si no alcanzan, se recorta en el orden que ya está acordado: prueba en inglés, directos, guía y cortos.</span></li>
+      <li><b>Pagar Metricool Starter</b>, solo si el plan de hoy no alcanza para dos marcas. <span>Cuesta: unos 20 dólares al mes (terceros).</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="palabras">
+  <div class="sec-h">
+    <div class="sec-k">Para leerlo igual todos</div>
+    <h2>Palabras que usamos</h2>
+    <p>Qué quiere decir cada término de esta página.</p>
+  </div>
+  <dl class="gl">
+    <div><dt>Short</dt><dd>Video vertical o cuadrado de 3 minutos o menos. Trae gente, pero sus horas no cuentan para cobrar anuncios.</dd></div>
+    <div><dt>Video largo</dt><dd>Cualquier video horizontal de YouTube, aunque dure 2 minutos. Sus horas vistas son las que pide YouTube para pagar.</dd></div>
+    <div><dt>Guía corta</dt><dd>Video largo de 2 a 5 minutos que contesta una sola pregunta exacta del juego.</dd></div>
+    <div><dt>Horas válidas</dt><dd>Horas que la gente vio de nuestros videos largos públicos en los últimos 12 meses. Lo privado o borrado no cuenta.</dd></div>
+    <div><dt>Prueba de dos caminos</dt><dd>Correr GTA 6 y finanzas a la vez, medirlos igual del 4 de enero al 28 de febrero y quedarnos con el que crezca más.</dd></div>
+    <div><dt>Mediana</dt><dd>El número de en medio: la mitad de los videos saca más y la mitad menos. Un solo video que pega mucho no la mueve.</dd></div>
+    <div><dt>A la misma edad</dt><dd>Comparar cada video a los mismos días de publicado (7 días, 28 días), no el total de cada canal.</dd></div>
+    <div><dt>Seguidores por cada 1,000 vistas</dt><dd>Cuánta gente se queda a seguirnos de cada mil que nos ven. Dice si las vistas se vuelven público.</dd></div>
+    <div><dt>«Lo comprobamos»</dt><dd>El video del domingo de GTA 6 en el plan de hoy: de 8 a 10 minutos, con 8 pruebas de real o falso.</dd></div>
+    <div><dt>Guía de búsqueda</dt><dd>Video de GTA 6 cada 15 días desde el 13 de enero, ya en el plan. Es aparte de las guías cortas que se proponen para el domingo.</dd></div>
+    <div><dt>AdSense</dt><dd>La cuenta de Google donde llega el pago de YouTube. Una por titular sirve para varios canales.</dd></div>
+    <div><dt>ElevenLabs</dt><dd>El programa de voz de IA que estaba pensado para finanzas.</dd></div>
+    <div><dt>Marca (Metricool)</dt><dd>Cada canal que se maneja en Metricool. El plan gratis trae una.</dd></div>
+    <div><dt>Programa de Socios</dt><dd>El programa de YouTube que reparte el dinero de los anuncios. Se entra con suscriptores y horas.</dd></div>
+    <div><dt>Nivel de entrada</dt><dd>Un paso antes del programa completo: deja recibir apoyos de los fans, pero no paga anuncios.</dd></div>
+    <div><dt>Pago por cada 1,000 vistas</dt><dd>Lo que le llega al canal por cada mil vistas, ya descontada la parte de YouTube. En inglés le dicen RPM.</dd></div>
+    <div><dt>Recompensas de TikTok</dt><dd>El programa de TikTok que paga por vistas de videos de 1 minuto o más.</dd></div>
+    <div><dt>CNBV</dt><dd>La Comisión Nacional Bancaria y de Valores. Quien da recomendaciones de inversión a cada persona, como trabajo, debe registrarse ahí.</dd></div>
+    <div><dt>Confirmado</dt><dd>Lo dice una página oficial que abrimos completa, o un número nuestro.</dd></div>
+    <div><dt>Probable</dt><dd>Lo dice un pedazo de una página oficial, o dos guías que coinciden.</dd></div>
+    <div><dt>Sin confirmar</dt><dd>Lo dice una sola guía, la prensa o una empresa que vende datos. Úsalo con cuidado.</dd></div>
+    <div><dt>Estimado</dt><dd>Una cuenta nuestra, no un dato medido.</dd></div>
+  </dl>
+</section>
+
+<section class="sec" id="fuentes">
+  <details>
+    <summary>De dónde sale cada dato (fuentes)</summary>
+    <p class="para" style="margin-top:10px">El informe completo está en el repo: docs/investigacion/2026-12-15-dos-caminos-gta-y-finanzas.md. Cuando dice F3, el dato viene del informe anterior (docs/investigacion/2026-12-15-gta-o-finanzas.md). Muchas ayudas oficiales solo se leyeron en pedazos, porque la red de la sesión no las deja abrir.</p>
+    <div class="tw">
+      <table class="ft" data-source="fuentes" data-row-key="id" id="fuentes-tabla">
+        <thead><tr><th data-field="id">#</th><th data-field="nivel">Tipo</th><th data-field="dice">Qué dice</th><th data-field="fecha">Fecha</th><th data-field="fuente">Fuente</th></tr></thead>
+        <tbody data-draw="fuentes"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+</div></div>
+
+<script>
+window.pg = (() => {
+  const n0 = d3.format(',');
+  const vacio = (v) => v === null || v === undefined || v === '';
+  const num = (v) => {
+    if (vacio(v)) return '—';
+    const x = Number(v);
+    if (!Number.isFinite(x)) return String(v);
+    if (Number.isInteger(x)) return n0(x);
+    return d3.format(',.2~f')(x);
+  };
+  const corto = (v) => {
+    const x = Number(v);
+    if (vacio(v) || !Number.isFinite(x)) return '—';
+    if (x >= 1e6) return (x / 1e6).toLocaleString('es-MX', {maximumFractionDigits: 1}) + ' millones';
+    if (x >= 1e4) return (x / 1e3).toLocaleString('es-MX', {maximumFractionDigits: 1}) + ' mil';
+    return num(x);
+  };
+  const pct = (v) => {
+    const x = Number(v);
+    if (vacio(v) || !Number.isFinite(x)) return '—';
+    if (x === 0) return '0%';
+    if (x < 0.1) return x.toFixed(2) + '%';
+    if (x < 10) return x.toFixed(1).replace(/\.0$/, '') + '%';
+    return Math.round(x) + '%';
+  };
+  const usd = (v) => { const x = Number(v); return Number.isFinite(x) ? '$' + (x < 1 ? x.toFixed(2) : d3.format(',.2~f')(x)) : '—'; };
+  const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const fecha = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? Number(s.slice(8, 10)) + ' de ' + MESES[Number(s.slice(5, 7)) - 1] + ' de ' + s.slice(0, 4) : (s ? String(s) : '—');
+  const fila = (d, id) => d && d.status === 'ok' && Array.isArray(d.data) ? d.data.find((r) => String(r.id) === String(id)) || null : null;
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+  const mark = (e, src, field, id) => { e.dataset.source = src; e.dataset.field = field; e.dataset.where = 'id=' + encodeURIComponent(id); return e; };
+  const listo = (box, d, msg) => {
+    if (d.status === 'loading') return false;
+    box.classList.remove('dash-skeleton');
+    if (d.status !== 'ok' || !Array.isArray(d.data)) { box.replaceChildren(el('p', 'err', d.status === 'error' ? msg : '—')); return false; }
+    return true;
+  };
+  const tip = (box) => {
+    let t = box.querySelector(':scope > .tip');
+    if (!t) { t = el('div', 'tip'); t.hidden = true; t.setAttribute('role', 'tooltip'); box.append(t); }
+    const show = (ev, txt) => {
+      t.textContent = txt; t.hidden = false;
+      const r = box.getBoundingClientRect();
+      let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 14;
+      x = Math.max(0, Math.min(x, box.clientWidth - t.offsetWidth - 4));
+      if (y + t.offsetHeight > box.clientHeight) y = Math.max(0, ev.clientY - r.top - t.offsetHeight - 10);
+      t.style.left = x + 'px'; t.style.top = y + 'px';
+    };
+    return {el: t, on: (target, txt) => {
+      for (const k of ['pointerenter', 'pointermove', 'pointerdown']) target.addEventListener(k, (e) => show(e, txt));
+      target.addEventListener('pointerleave', () => { t.hidden = true; });
+    }};
+  };
+  const fillw = (f, p) => { const x = Number(p); f.style.width = (Number.isFinite(x) ? Math.max(0, Math.min(100, x)) : 0) + '%'; return f; };
+  const estadoCls = (e) => e === 'Listo' ? 'p-ok' : e === 'En camino' ? 'p-warn' : e === 'Lejos' ? 'p-bad' : 'p-neu';
+  return {num, corto, pct, usd, fecha, fila, el, mark, listo, tip, fillw, estadoCls};
+})();
+
+dash.calc('avance', {
+  title: 'Avance de cada requisito',
+  description: 'Lo que tenemos entre lo que pide la red, en porcentaje (con tope de 100), y cuánto falta.',
+  inputs: ['requisitos'],
+  fn: (requisitos) => requisitos.map((r) => {
+    const a = Number(r.actual), m = Number(r.meta);
+    const ok = Number.isFinite(a) && Number.isFinite(m) && m > 0;
+    return {id: r.id, programa: r.programa, pct: ok ? Math.round(Math.min(100, a / m * 100) * 100) / 100 : null, falta: ok ? Math.max(0, m - a) : null};
+  })
+});
+
+dash.calc('estados', {
+  title: 'Estado de cada programa',
+  description: 'Cada programa pide todos sus requisitos: manda el que va más atrás. Menos de 10% es «Lejos», de 10% a 99% «En camino» y 100% «Listo». Si la red no da el número, «No se puede medir».',
+  inputs: ['programas', 'avance'],
+  fn: (programas, avance) => programas.map((p) => {
+    const rs = avance.filter((a) => a.programa === p.id && a.pct !== null);
+    if (!p.medible || !rs.length) return {id: p.id, pct: null, estado: 'No se puede medir'};
+    const min = Math.min(...rs.map((r) => r.pct));
+    return {id: p.id, pct: min, estado: min >= 100 ? 'Listo' : min >= 10 ? 'En camino' : 'Lejos'};
+  })
+});
+
+dash.calc('resumen', {
+  title: 'Shorts contra video largo',
+  description: 'Vistas totales, promedio y mediana de los Shorts (la mediana se redondea), vistas del largo y cuántas veces más trae un Short (promedio entre largo).',
+  inputs: ['videos'],
+  fn: (videos) => {
+    const s = videos.filter((r) => r.tipo === 'Short').map((r) => Number(r.vistas)).filter(Number.isFinite);
+    const l = videos.filter((r) => r.tipo === 'Largo').map((r) => Number(r.vistas)).filter(Number.isFinite);
+    const total = s.reduce((t, x) => t + x, 0);
+    const prom = s.length ? Math.round(total / s.length) : null;
+    const largo = l.length ? l[0] : null;
+    const o = s.slice().sort((a, b) => a - b), k = o.length;
+    const med = k ? (k % 2 ? o[(k - 1) / 2] : Math.round((o[k / 2 - 1] + o[k / 2]) / 2)) : null;
+    return [
+      {id: 'mediana_shorts', valor: med},
+      {id: 'total_shorts', valor: total},
+      {id: 'n_shorts', valor: s.length},
+      {id: 'prom_shorts', valor: prom},
+      {id: 'largo', valor: largo},
+      {id: 'veces', valor: prom !== null && largo ? Math.round(prom / largo) : null}
+    ];
+  }
+});
+
+dash.calc('ritmocalc', {
+  title: 'Cuántas veces hay que crecer',
+  description: 'Lo que hace falta al día entre lo que sube hoy, y lo de hoy como porcentaje de lo que hace falta.',
+  inputs: ['ritmo'],
+  fn: (ritmo) => ritmo.map((r) => {
+    const h = Number(r.hoy), f = Number(r.falta);
+    return {id: r.id, veces: h > 0 ? Math.round(f / h * 10) / 10 : null, pct: f > 0 ? Math.round(h / f * 10000) / 100 : null};
+  })
+});
+
+dash.calc('redcalc', {
+  title: 'Cada red, en proporción',
+  description: 'Vistas entre videos, y seguidores entre vistas por 1,000. Vacío si la red no tiene videos o vistas.',
+  inputs: ['redes'],
+  fn: (redes) => redes.map((r) => {
+    const v = Number(r.vistas), n = Number(r.videos), s = Number(r.seguidores);
+    return {id: r.id, por_video: n > 0 ? Math.round(v / n) : null, por_mil: v > 0 ? Math.round(s / v * 100000) / 100 : null};
+  })
+});
+
+dash.calc('pruebacalc', {
+  title: 'Días para cada fecha de la prueba',
+  description: 'Días entre la fecha de los datos y cada fecha. Negativo: ya pasó. La primera que no ha pasado es «Lo que sigue».',
+  inputs: ['prueba', 'textos'],
+  fn: (prueba, textos) => {
+    const f = (textos.find((t) => t.id === 'fecha') || {}).valor;
+    const d0 = Date.parse(f + 'T12:00:00Z');
+    let sig = false;
+    return prueba.slice().sort((a, b) => String(a.fecha).localeCompare(String(b.fecha))).map((r) => {
+      const dias = Number.isFinite(d0) ? Math.round((Date.parse(r.fecha + 'T12:00:00Z') - d0) / 864e5) : null;
+      let estado = 'Después';
+      if (dias !== null && dias < 0) estado = 'Pasó';
+      else if (!sig) { estado = 'Lo que sigue'; sig = true; }
+      return {id: r.id, dias, estado};
+    });
+  }
+});
+
+dash.calc('horascalc', {
+  title: 'Vistas al día para 8,000 horas',
+  description: '8,000 horas × 60 minutos ÷ 365 días ÷ los minutos que retiene cada vista (estimado), redondeado. La fila de hoy no se calcula.',
+  inputs: ['horas'],
+  fn: (horas) => horas.map((r) => {
+    const m = Number(r.minutos);
+    return {id: r.id, vistas_dia: r.tipo !== 'hoy' && m > 0 ? Math.round(8000 * 60 / 365 / m) : null};
+  })
+});
+
+dash.calc('caminos', {
+  title: 'El marcador de hoy',
+  description: 'Las medidas de la prueba con lo que tiene cada camino hoy. Finanzas va vacío hasta que tenga canal.',
+  inputs: ['resumen', 'redcalc', 'requisitos', 'redes'],
+  fn: (resumen, redcalc, requisitos, redes) => {
+    const v = (rows, id, f) => { const r = rows.find((x) => x.id === id); return r ? r[f] : null; };
+    const fin = redes.find((r) => r.id === 'fin');
+    const hay = fin && Number(fin.videos) > 0;
+    return [
+      {id: 'mediana', metrica: 'Vistas por Short (mediana)', gta: v(resumen, 'mediana_shorts', 'valor'), gta_nota: 'de los ' + pg.num(v(resumen, 'n_shorts', 'valor')) + ' Shorts de YouTube, sin edad fija', fin: null, fin_nota: hay ? 'falta el dato por video' : ''},
+      {id: 'pormil', metrica: 'Suscriptores por cada 1,000 vistas', gta: v(redcalc, 'yt', 'por_mil'), gta_nota: 'YouTube', fin: hay ? v(redcalc, 'fin', 'por_mil') : null, fin_nota: ''},
+      {id: 'horas', metrica: 'Horas válidas de video largo', gta: v(requisitos, 'ypp_horas', 'actual'), gta_nota: 'de ' + pg.num(v(requisitos, 'ypp_horas', 'meta')) + ', al ' + pg.fecha(v(requisitos, 'ypp_horas', 'fecha')), fin: null, fin_nota: hay ? 'falta el dato' : ''}
+    ];
+  }
+});
+</script>
+
+<script>
+// Números sueltos dentro de las frases
+const pgNum = (name, src, id, field, fmt) => dash.draw(name, (e) => {
+  const d = dash.data(src);
+  if (d.status === 'loading') return;
+  e.classList.remove('dash-skeleton');
+  const r = pg.fila(d, id);
+  e.textContent = r ? fmt(r[field]) : '—';
+});
+pgNum('lead-decide', 'textos', 'decide', 'valor', pg.fecha);
+pgNum('lead-prom', 'resumen', 'prom_shorts', 'valor', pg.num);
+pgNum('lead-largo', 'resumen', 'largo', 'valor', pg.num);
+pgNum('lead-fecha', 'textos', 'fecha', 'valor', pg.fecha);
+pgNum('corto-subs', 'requisitos', 'ypp_subs', 'meta', pg.num);
+pgNum('corto-horas', 'requisitos', 'ypp_horas', 'meta', pg.num);
+pgNum('corto-pct', 'avance', 'ypp_subs', 'pct', pg.pct);
+pgNum('corto-pcth', 'avance', 'ypp_horas', 'pct', pg.pct);
+pgNum('veces', 'resumen', 'veces', 'valor', pg.num);
+
+// Marcador: cuántos puntos gana cada camino
+dash.draw('marcador', (box) => {
+  const d = dash.data('comparacion');
+  if (!pg.listo(box, d, 'No se pudo cargar la comparación.')) return;
+  const c = {gta: 0, fin: 0, empate: 0};
+  for (const r of d.data) if (r.gana in c) c[r.gana]++;
+  const m = (cls, n, txt) => { const x = pg.el('div', 'm ' + cls); x.append(pg.el('b', '', String(n)), pg.el('span', '', txt)); return x; };
+  const pl = (n, uno, varios) => n === 1 ? uno : varios;
+  box.replaceChildren(m('m-gta', c.gta, pl(c.gta, 'punto gana GTA 6', 'puntos gana GTA 6')), m('m-fin', c.fin, pl(c.fin, 'punto gana finanzas', 'puntos gana finanzas')), m('m-neu', c.empate, pl(c.empate, 'punto queda igual', 'puntos quedan igual')));
+});
+
+dash.draw('comparacion', (tb) => {
+  const d = dash.data('comparacion');
+  if (d.status === 'loading') return;
+  if (d.status !== 'ok') { const tr = pg.el('tr'); const td = pg.el('td', 'err', d.status === 'error' ? 'No se pudo cargar la comparación.' : '—'); td.colSpan = 4; tr.append(td); tb.replaceChildren(tr); return; }
+  const gana = {gta: ['GTA 6', 'p-gta'], fin: ['Finanzas', 'p-fin'], empate: ['Igual', 'p-neu']};
+  tb.replaceChildren(...d.data.map((r) => {
+    const tr = pg.el('tr'); tr.dataset.key = encodeURIComponent(r.id);
+    const t = pg.el('td', 't', r.tema);
+    const cel = (txt, cls, l) => { const td = pg.el('td', cls); td.dataset.l = l; td.append(document.createTextNode(txt)); return td; };
+    const g = cel(r.gta, r.gana === 'gta' ? 'w-gta' : '', 'GTA 6');
+    const f = cel(r.fin, r.gana === 'fin' ? 'w-fin' : '', 'Finanzas');
+    const conf = pg.el('span', 'c', 'Dato: ' + r.confianza);
+    (r.gana === 'fin' ? f : g).append(conf);
+    const w = pg.el('td', 'g'); w.dataset.l = 'Gana';
+    const gg = gana[r.gana] || [String(r.gana), 'p-neu'];
+    w.append(pg.el('span', 'pill ' + gg[1], gg[0]));
+    tr.append(t, g, f, w); return tr;
+  }));
+});
+
+// Rango de pagos por cada 1,000 vistas: Shorts y video largo, cada uno con su escala
+dash.draw('pagos', (box) => {
+  const d = dash.data('pagos');
+  if (!pg.listo(box, d, 'No se pudieron cargar los pagos.')) return;
+  const cls = {GTA: 'f-gta', Finanzas: 'f-fin', Cualquiera: 'f-neu'};
+  const T = pg.tip(box);
+  const wrap = pg.el('div', 'bars rng');
+  const grupos = [['Shorts', 'Shorts', 0.4, [0, 0.1, 0.2, 0.3, 0.4]], ['Largo', 'Video largo', 2.5, [0, 0.5, 1, 1.5, 2, 2.5]]];
+  for (const [g, titulo, max, ticks] of grupos) {
+    const rows = d.data.filter((r) => r.grupo === g);
+    if (!rows.length) continue;
+    wrap.append(pg.el('div', 'grupo', titulo));
+    for (const r of rows) {
+      const row = pg.el('div', 'brow');
+      const l = pg.el('div', 'bl', r.fuente_txt); l.append(pg.el('small', '', r.nota));
+      const trk = pg.el('div', 'trk');
+      const a = Number(r.min), b = Number(r.max);
+      const seg = pg.el('div', 'seg ' + (cls[r.tema] || 'f-neu'));
+      seg.style.left = `calc(${a / max * 100}% - ${a === b ? 8 : 0}px)`;
+      seg.style.width = a === b ? '16px' : `max(16px, ${(b - a) / max * 100}%)`;
+      trk.append(seg);
+      const v = pg.el('div', 'bv');
+      v.append(pg.mark(pg.el('span', '', pg.usd(a)), 'pagos', 'min', r.id));
+      if (a !== b) { v.append(document.createTextNode(' a ')); v.append(pg.mark(pg.el('span', '', pg.usd(b)), 'pagos', 'max', r.id)); }
+      const txt = a === b ? pg.usd(a) : pg.usd(a) + ' a ' + pg.usd(b);
+      T.on(row, `${r.fuente_txt}: ${txt} por cada 1,000 vistas (${r.tema}, ${r.nota}).`);
+      row.append(l, trk, v); wrap.append(row);
+    }
+    const eje = pg.el('div', 'eje'); eje.append(pg.el('span', 'el', ''));
+    const tk = pg.el('div', 'ticks');
+    for (const t of ticks) { const sp = pg.el('span', '', '$' + t); sp.style.left = (t / max * 100) + '%'; tk.append(sp); }
+    eje.append(tk, pg.el('span', '', ''));
+    wrap.append(eje);
+  }
+  box.replaceChildren(wrap, T.el);
+});
+
+// Un Short contra el largo
+dash.draw('comp2', (box) => {
+  const d = dash.data('resumen');
+  if (!pg.listo(box, d, 'No se pudieron cargar los videos.')) return;
+  const p = pg.fila(d, 'prom_shorts'), l = pg.fila(d, 'largo');
+  const max = Math.max(Number(p && p.valor) || 0, Number(l && l.valor) || 0) || 1;
+  const row = (lbl, sub, r, id, cls) => {
+    const x = pg.el('div', 'brow'); const a = pg.el('div', 'bl', lbl); a.append(pg.el('small', '', sub));
+    const t = pg.el('div', 'trk'); t.append(pg.fillw(pg.el('div', 'fill ' + cls), (Number(r && r.valor) || 0) / max * 100));
+    const v = pg.el('div', 'bv'); v.append(pg.mark(pg.el('span', '', pg.num(r && r.valor)), 'resumen', 'valor', id));
+    x.append(a, t, v); return x;
+  };
+  box.replaceChildren(row('Un Short, en promedio', 'vistas de cada uno', p, 'prom_shorts', 'f-gta'), row('Video largo sin voz', 'vistas en 4 días', l, 'largo', 'f-bad'));
+});
+
+// Cada video
+dash.draw('videos', (box) => {
+  const d = dash.data('videos'), s = dash.data('resumen');
+  if (!pg.listo(box, d, 'No se pudieron cargar los videos.')) return;
+  const prom = Number((pg.fila(s, 'prom_shorts') || {}).valor);
+  const max = d3.max(d.data, (r) => Number(r.vistas)) || 1;
+  const T = pg.tip(box);
+  const wrap = pg.el('div', 'bars'); wrap.style.gap = '7px'; wrap.style.position = 'relative';
+  for (const r of d.data) {
+    const x = pg.el('div', 'brow');
+    const a = pg.el('div', 'bl', r.video); a.style.fontSize = '13.5px';
+    const t = pg.el('div', 'trk'); t.style.height = '16px';
+    t.append(pg.fillw(pg.el('div', 'fill ' + (r.tipo === 'Largo' ? 'f-bad' : 'f-gta')), Number(r.vistas) / max * 100));
+    if (Number.isFinite(prom)) { const ln = pg.el('div'); ln.style.cssText = `position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--fg);left:${prom / max * 100}%`; t.style.overflow = 'visible'; t.append(ln); }
+    const v = pg.el('div', 'bv'); v.style.fontSize = '13.5px'; v.append(pg.mark(pg.el('span', '', pg.num(r.vistas)), 'videos', 'vistas', r.id));
+    T.on(x, `${r.video}: ${pg.num(r.vistas)} vistas${Number.isFinite(prom) ? ' (promedio de los Shorts: ' + pg.num(prom) + ')' : ''}.`);
+    x.append(a, t, v); wrap.append(x);
+  }
+  box.replaceChildren(wrap, T.el);
+});
+
+// Cada programa con sus requisitos
+dash.draw('programas', (box) => {
+  const p = dash.data('programas'), a = dash.data('avance'), e = dash.data('estados'), rq = dash.data('requisitos');
+  if (!pg.listo(box, p, 'No se pudieron cargar las metas.')) return;
+  if (!pg.listo(box, a, 'No se pudo calcular.') || !pg.listo(box, e, 'No se pudo calcular.') || !pg.listo(box, rq, 'No se pudieron cargar los requisitos.')) return;
+  const cards = p.data.slice().sort((x, y) => Number(x.orden) - Number(y.orden)).map((r) => {
+    const c = pg.el('div', 'card prog'); c.id = 'meta-' + r.id;
+    const top = pg.el('div', 'prog-top');
+    const h = pg.el('div'); h.append(pg.el('div', 'prog-red', r.red), pg.el('h3', '', r.programa));
+    const est = pg.fila(e, r.id) || {estado: 'No se puede medir'};
+    top.append(h, pg.mark(pg.el('span', 'pill ' + pg.estadoCls(est.estado), est.estado), 'estados', 'estado', r.id));
+    const q1 = pg.el('p', 'q'); q1.append(pg.el('b', '', 'Qué paga: '), document.createTextNode(r.paga));
+    const q2 = pg.el('p', 'q'); q2.append(pg.el('b', '', 'Qué pide: '), document.createTextNode(r.pide));
+    c.append(top, q1, q2);
+    const reqs = rq.data.filter((x) => x.programa === r.id);
+    if (!r.medible || !reqs.length) c.append(pg.el('p', 'nomed', 'No hay un número que medir: la red no lo publica o es por invitación.'));
+    for (const x of reqs) {
+      const av = pg.fila(a, x.id) || {};
+      const w = pg.el('div', 'req');
+      const l = pg.el('div', 'req-l');
+      const left = pg.el('span', '', x.que + ': ');
+      left.append(pg.mark(pg.el('b', '', pg.num(x.actual)), 'requisitos', 'actual', x.id), document.createTextNode(' de '), pg.mark(pg.el('span', '', pg.num(x.meta)), 'requisitos', 'meta', x.id));
+      l.append(left, pg.mark(pg.el('b', '', pg.pct(av.pct)), 'avance', 'pct', x.id));
+      const t = pg.el('div', 'trk');
+      const cls = av.pct >= 100 ? 'f-ok' : av.pct >= 10 ? 'f-warn' : 'f-bad';
+      t.append(pg.fillw(pg.el('div', 'fill ' + cls), av.pct));
+      const f = pg.el('div', 'req-f'); f.append(document.createTextNode('Faltan '), pg.mark(pg.el('span', '', pg.num(av.falta)), 'avance', 'falta', x.id), document.createTextNode(' ' + x.unidad + ' · dato del ' + pg.fecha(x.fecha)));
+      w.append(l, t, f); c.append(w);
+    }
+    c.append(pg.el('p', 'conf', 'Requisitos: ' + r.confianza + ' (' + r.fuente + ')'));
+    return c;
+  });
+  box.replaceChildren(...cards);
+});
+
+// Ritmo de hoy contra lo que hace falta
+dash.draw('ritmo', (box) => {
+  const d = dash.data('ritmo'), c = dash.data('ritmocalc');
+  if (!pg.listo(box, d, 'No se pudo cargar el ritmo.')) return;
+  if (!pg.listo(box, c, 'No se pudo calcular.')) return;
+  box.replaceChildren(...d.data.map((r) => {
+    const k = pg.fila(c, r.id) || {};
+    const w = pg.el('div'); w.style.cssText = 'padding:14px 0;border-bottom:1px solid var(--line)';
+    const head = pg.el('div'); head.style.cssText = 'display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px';
+    head.append(pg.el('h3', '', r.que));
+    const vc = pg.el('span', 'pill ' + pg.estadoCls(k.pct >= 100 ? 'Listo' : k.pct >= 10 ? 'En camino' : 'Lejos')); vc.append(document.createTextNode('hay que crecer '), pg.mark(pg.el('span', '', pg.num(k.veces)), 'ritmocalc', 'veces', r.id), document.createTextNode(' veces'));
+    head.append(vc);
+    const max = Number(r.falta) || 1;
+    const fila = (lbl, nota, val, field, cls, pc) => {
+      const x = pg.el('div', 'brow'); const a = pg.el('div', 'bl', lbl); a.append(pg.el('small', '', nota));
+      const t = pg.el('div', 'trk'); t.append(pg.fillw(pg.el('div', 'fill ' + cls), pc));
+      const v = pg.el('div', 'bv'); v.append(pg.mark(pg.el('span', '', pg.corto(val)), 'ritmo', field, r.id)); v.append(pg.el('small', '', ' ' + r.unidad));
+      v.querySelector('small').style.cssText = 'display:block;font-weight:400;font-size:12px;color:var(--mu)';
+      x.append(a, t, v); return x;
+    };
+    w.append(head, fila('Hoy', r.hoy_nota, r.hoy, 'hoy', 'f-gta', Number(r.hoy) / max * 100), fila('Hace falta', r.falta_nota, r.falta, 'falta', 'f-meta', 100));
+    return w;
+  }));
+});
+
+// Cada red, en tarjetas
+dash.draw('redes', (box) => {
+  const d = dash.data('redes'), c = dash.data('redcalc');
+  if (!pg.listo(box, d, 'No se pudieron cargar las redes.')) return;
+  if (!pg.listo(box, c, 'No se pudo calcular.')) return;
+  box.replaceChildren(...d.data.slice().sort((a, b) => Number(a.orden) - Number(b.orden)).map((r) => {
+    const k = pg.fila(c, r.id) || {};
+    const t = pg.el('div', 'red' + (r.id === 'fin' ? ' fin' : ''));
+    t.append(pg.el('div', 'rn', r.red));
+    if (!(Number(r.videos) > 0)) {
+      t.append(pg.el('p', 'vacio', 'Sin canal todavía.'), pg.el('p', 'rp', r.periodo));
+      return t;
+    }
+    const big = pg.el('div', 'rv'); big.append(pg.mark(pg.el('span', '', pg.num(r.vistas)), 'redes', 'vistas', r.id), pg.el('small', '', ' vistas'));
+    const dl = pg.el('dl');
+    const par = (dt, node) => { const a = pg.el('dt', '', dt), b = pg.el('dd'); b.append(node); dl.append(a, b); };
+    par(r.que.charAt(0).toUpperCase() + r.que.slice(1), pg.mark(pg.el('span', '', pg.num(r.videos)), 'redes', 'videos', r.id));
+    par(r.seg_txt.charAt(0).toUpperCase() + r.seg_txt.slice(1), pg.mark(pg.el('span', '', pg.num(r.seguidores)), 'redes', 'seguidores', r.id));
+    par('Vistas por video', pg.mark(pg.el('span', '', pg.num(k.por_video)), 'redcalc', 'por_video', r.id));
+    par('Por cada 1,000 vistas', pg.mark(pg.el('span', '', pg.num(k.por_mil)), 'redcalc', 'por_mil', r.id));
+    t.append(big, dl, pg.el('p', 'rp', r.periodo));
+    return t;
+  }));
+});
+
+// Barras por red: una medida de redcalc
+const barrasRed = (name, field, fmt, txt) => dash.draw(name, (box) => {
+  const d = dash.data('redes'), c = dash.data('redcalc');
+  if (!pg.listo(box, d, 'No se pudieron cargar las redes.')) return;
+  if (!pg.listo(box, c, 'No se pudo calcular.')) return;
+  const rows = d.data.slice().sort((a, b) => Number(a.orden) - Number(b.orden)).map((r) => ({r, v: (pg.fila(c, r.id) || {})[field]}));
+  const max = d3.max(rows, (x) => Number(x.v) || 0) || 1;
+  const T = pg.tip(box);
+  const wrap = pg.el('div', 'bars');
+  for (const {r, v} of rows) {
+    const x = pg.el('div', 'brow'); const a = pg.el('div', 'bl', r.red);
+    const t = pg.el('div', 'trk');
+    const b = pg.el('div', 'bv');
+    if (v === null || v === undefined) { a.append(pg.el('small', '', 'sin canal todavía')); b.textContent = '—'; }
+    else { t.append(pg.fillw(pg.el('div', 'fill ' + (r.id === 'fin' ? 'f-fin' : 'f-gta')), Number(v) / max * 100)); b.append(pg.mark(pg.el('span', '', fmt(v)), 'redcalc', field, r.id)); T.on(x, `${r.red}: ${fmt(v)} ${txt}.`); }
+    x.append(a, t, b); wrap.append(x);
+  }
+  box.replaceChildren(wrap, T.el);
+});
+barrasRed('porvideo', 'por_video', pg.num, 'vistas por video');
+barrasRed('pormil', 'por_mil', pg.num, 'seguidores por cada 1,000 vistas');
+
+// Fechas: todas (prueba) o las de un camino con las de los dos
+const linea = (name, caminos) => dash.draw(name, (box) => {
+  const d = dash.data('prueba'), c = dash.data('pruebacalc');
+  if (!pg.listo(box, d, 'No se pudieron cargar las fechas.')) return;
+  if (!pg.listo(box, c, 'No se pudo calcular.')) return;
+  const col = {gta: 'var(--gta)', fin: 'var(--fin)', ambos: 'var(--neu)'};
+  const quien = {gta: 'GTA 6', fin: 'Finanzas', ambos: 'Los dos'};
+  const rows = d.data.filter((r) => !caminos || caminos.includes(r.camino)).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
+  const prox = rows.find((r) => { const k = pg.fila(c, r.id); return k && k.dias !== null && k.dias >= 0; });
+  box.replaceChildren(...rows.map((r) => {
+    const k = pg.fila(c, r.id) || {};
+    const sig = prox && prox.fecha === r.fecha;
+    const li = pg.el('li', k.estado === 'Pasó' ? 'ya' : sig ? 'sig' : '');
+    li.dataset.key = encodeURIComponent(r.id);
+    const f = pg.el('div', 'tf'); f.append(pg.mark(pg.el('span', '', pg.fecha(r.fecha).replace(/ de 20\d\d$/, '')), 'prueba', 'fecha', r.id));
+    const dd = k.dias === null || k.dias === undefined ? '' : k.dias < 0 ? 'ya pasó' : k.dias === 0 ? 'hoy' : k.dias === 1 ? 'mañana' : 'en ' + k.dias + ' días';
+    f.append(pg.el('small', '', dd + ' · ' + (quien[r.camino] || '')));
+    const m = pg.el('div');
+    const q = pg.el('div', 'tq'); const dot = pg.el('i'); dot.style.background = col[r.camino] || 'var(--neu)';
+    q.append(dot, pg.mark(pg.el('span', '', r.que), 'prueba', 'que', r.id));
+    if (sig) q.append(pg.el('span', 'nx', 'Lo que sigue'));
+    m.append(q, pg.el('div', 'td', r.detalle));
+    li.append(f, m); return li;
+  }));
+});
+linea('prueba', null);
+linea('tl-gta', ['gta', 'ambos']);
+linea('tl-fin', ['fin', 'ambos']);
+
+// Cada plan, punto por punto
+const planDe = (name, field) => dash.draw(name, (box) => {
+  const d = dash.data('planes');
+  if (!pg.listo(box, d, 'No se pudo cargar el plan.')) return;
+  box.replaceChildren(...d.data.slice().sort((a, b) => Number(a.orden) - Number(b.orden)).map((r) => {
+    const w = pg.el('div'); w.dataset.key = encodeURIComponent(r.id);
+    w.append(pg.el('dt', '', r.aspecto), pg.mark(pg.el('dd', '', r[field]), 'planes', field, r.id));
+    return w;
+  }));
+});
+planDe('plan-gta', 'gta');
+planDe('plan-fin', 'fin');
+
+dash.draw('planes', (tb) => {
+  const d = dash.data('planes');
+  if (d.status === 'loading') return;
+  if (d.status !== 'ok') { const tr = pg.el('tr'); const td = pg.el('td', 'err', d.status === 'error' ? 'No se pudieron cargar los planes.' : '—'); td.colSpan = 3; tr.append(td); tb.replaceChildren(tr); return; }
+  tb.replaceChildren(...d.data.slice().sort((a, b) => Number(a.orden) - Number(b.orden)).map((r) => {
+    const tr = pg.el('tr'); tr.dataset.key = encodeURIComponent(r.id);
+    const g = pg.el('td', '', r.gta); g.dataset.l = 'GTA 6';
+    const f = pg.el('td', '', r.fin); f.dataset.l = 'Finanzas';
+    tr.append(pg.el('td', 't', r.aspecto), g, f); return tr;
+  }));
+});
+
+// Marcador de la prueba
+dash.draw('caminos', (tb) => {
+  const d = dash.data('caminos');
+  if (d.status === 'loading') return;
+  if (d.status !== 'ok') { const tr = pg.el('tr'); const td = pg.el('td', 'err', d.status === 'error' ? 'No se pudo cargar el marcador.' : '—'); td.colSpan = 3; tr.append(td); tb.replaceChildren(tr); return; }
+  tb.replaceChildren(...d.data.map((r) => {
+    const tr = pg.el('tr'); tr.dataset.key = encodeURIComponent(r.id);
+    const g = pg.el('td'); g.dataset.l = 'GTA 6 hoy';
+    g.append(pg.mark(pg.el('b', '', pg.num(r.gta)), 'caminos', 'gta', r.id), pg.el('span', 'c', r.gta_nota));
+    const f = pg.el('td'); f.dataset.l = 'Finanzas hoy';
+    if (r.fin === null || r.fin === undefined) f.append(pg.el('span', '', r.fin_nota ? 'Sin dato' : 'Sin canal todavía'), pg.el('span', 'c', r.fin_nota || ''));
+    else f.append(pg.mark(pg.el('b', '', pg.num(r.fin)), 'caminos', 'fin', r.id));
+    tr.append(pg.el('td', 't', r.metrica), g, f); return tr;
+  }));
+});
+
+// Vistas al día para 8,000 horas
+dash.draw('horas', (box) => {
+  const d = dash.data('horas'), c = dash.data('horascalc');
+  if (!pg.listo(box, d, 'No se pudo cargar la cuenta de horas.')) return;
+  if (!pg.listo(box, c, 'No se pudo calcular.')) return;
+  const rows = d.data.map((r) => {
+    const hoy = r.tipo === 'hoy';
+    return {id: r.id, lbl: r.formato, nota: r.nota, cls: hoy ? 'f-gta' : 'f-meta', src: hoy ? 'horas' : 'horascalc', field: hoy ? 'vistas_dia_hoy' : 'vistas_dia', v: hoy ? r.vistas_dia_hoy : (pg.fila(c, r.id) || {}).vistas_dia};
+  });
+  const max = d3.max(rows, (x) => Number(x.v) || 0) || 1;
+  const T = pg.tip(box);
+  const wrap = pg.el('div', 'bars');
+  for (const r of rows) {
+    const x = pg.el('div', 'brow'); const a = pg.el('div', 'bl', r.lbl); a.append(pg.el('small', '', r.nota));
+    const t = pg.el('div', 'trk'); t.append(pg.fillw(pg.el('div', 'fill ' + r.cls), Number(r.v) / max * 100));
+    const b = pg.el('div', 'bv'); b.append(pg.mark(pg.el('span', '', pg.num(r.v)), r.src, r.field, r.id));
+    const u = pg.el('small', '', ' al día'); u.style.cssText = 'display:block;font-weight:400;font-size:12px;color:var(--mu)'; b.append(u);
+    T.on(x, `${r.lbl}: ${pg.num(r.v)} vistas al día.`);
+    x.append(a, t, b); wrap.append(x);
+  }
+  box.replaceChildren(wrap, T.el);
+});
+
+dash.draw('fuentes', (tb) => {
+  const d = dash.data('fuentes');
+  if (d.status === 'loading') return;
+  if (d.status !== 'ok') { const tr = pg.el('tr'); const td = pg.el('td', 'err', d.status === 'error' ? 'No se pudieron cargar las fuentes.' : '—'); td.colSpan = 5; tr.append(td); tb.replaceChildren(tr); return; }
+  tb.replaceChildren(...d.data.map((r) => {
+    const tr = pg.el('tr'); tr.dataset.key = encodeURIComponent(r.id);
+    const src = pg.el('td');
+    if (/^https?:\/\//.test(r.fuente)) { const a = pg.el('a', '', r.fuente.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60)); a.href = r.fuente; a.target = '_blank'; a.rel = 'noopener'; src.append(a); } else src.textContent = r.fuente;
+    tr.append(pg.el('td', '', r.id), pg.el('td', '', r.nivel + (r.abrio && r.abrio !== '—' ? ' · ' + r.abrio : '')), pg.el('td', '', r.dice), pg.el('td', '', r.fecha), src);
+    return tr;
+  }));
+});
+</script>
+
+</div>
+<script>
+for(const el of document.querySelectorAll('[data-draw]')){const w=__W[el.dataset.draw];if(!w)continue;try{w.update(el)}catch(e){console.error(el.dataset.draw,e)}}
+</script>
+</body>
+</html>
