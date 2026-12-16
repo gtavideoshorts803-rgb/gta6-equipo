@@ -85,6 +85,7 @@ Antes de esta decisión el plan generaba voces en portugués e inglés con Eleve
 - 1 dic 2026: página del equipo en Vercel con el repo como fuente de todo el contexto.
 - 4 dic 2026: estrategia global de redes, países, idiomas y VPN: volumen hispano primero y el inglés dentro del mismo video (ver al final).
 - 14 dic 2026: análisis para cobrar con lo que ya corre y candados de la automatización (propuesta para la junta del 17; ver al final y `docs/monetizacion.md`).
+- 16 dic 2026: la estrategia para cobrar va en su propio sitio, aparte de la planeación del contenido: «Dos caminos para cobrar» (GTA 6 y finanzas), sin clave, en el proyecto de Vercel `gta6-estrategia` (carpeta `estrategia/`).
 
 ## Pendientes
 
