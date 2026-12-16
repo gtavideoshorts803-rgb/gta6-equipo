@@ -1,0 +1,2363 @@
+{
+  "marca": "HEX RECORDS",
+  "voz": {
+    "motor": "kokoro",
+    "voz": "em_alex",
+    "idioma": "es",
+    "velocidad": 0.9,
+    "pausaFrases": 0.48,
+    "aireCuadros": 10
+  },
+  "escenas": [
+    {
+      "id": 1,
+      "nombre": "Gancho",
+      "texto": "Mira esta ciudad. Parece completa, ¿verdad? Pues dale la vuelta: puro cartón. [GTA 6|Ge te a seis] hace algo parecido: lo que no estás viendo, tu consola no lo dibuja en pantalla.",
+      "piezas": [
+        {
+          "sub": [
+            "Mira"
+          ],
+          "voz": [
+            "Mira"
+          ]
+        },
+        {
+          "sub": [
+            "esta"
+          ],
+          "voz": [
+            "esta"
+          ]
+        },
+        {
+          "sub": [
+            "ciudad."
+          ],
+          "voz": [
+            "ciudad."
+          ]
+        },
+        {
+          "sub": [
+            "Parece"
+          ],
+          "voz": [
+            "Parece"
+          ]
+        },
+        {
+          "sub": [
+            "completa,"
+          ],
+          "voz": [
+            "completa,"
+          ]
+        },
+        {
+          "sub": [
+            "¿verdad?"
+          ],
+          "voz": [
+            "¿verdad?"
+          ]
+        },
+        {
+          "sub": [
+            "Pues"
+          ],
+          "voz": [
+            "Pues"
+          ]
+        },
+        {
+          "sub": [
+            "dale"
+          ],
+          "voz": [
+            "dale"
+          ]
+        },
+        {
+          "sub": [
+            "la"
+          ],
+          "voz": [
+            "la"
+          ]
+        },
+        {
+          "sub": [
+            "vuelta:"
+          ],
+          "voz": [
+            "vuelta:"
+          ]
+        },
+        {
+          "sub": [
+            "puro"
+          ],
+          "voz": [
+            "puro"
+          ]
+        },
+        {
+          "sub": [
+            "cartón."
+          ],
+          "voz": [
+            "cartón."
+          ]
+        },
+        {
+          "sub": [
+            "GTA",
+            "6"
+          ],
+          "voz": [
+            "Ge",
+            "te",
+            "a",
+            "seis"
+          ]
+        },
+        {
+          "sub": [
+            "hace"
+          ],
+          "voz": [
+            "hace"
+          ]
+        },
+        {
+          "sub": [
+            "algo"
+          ],
+          "voz": [
+            "algo"
+          ]
+        },
+        {
+          "sub": [
+            "parecido:"
+          ],
+          "voz": [
+            "parecido:"
+          ]
+        },
+        {
+          "sub": [
+            "lo"
+          ],
+          "voz": [
+            "lo"
+          ]
+        },
+        {
+          "sub": [
+            "que"
+          ],
+          "voz": [
+            "que"
+          ]
+        },
+        {
+          "sub": [
+            "no"
+          ],
+          "voz": [
+            "no"
+          ]
+        },
+        {
+          "sub": [
+            "estás"
+          ],
+          "voz": [
+            "estás"
+          ]
+        },
+        {
+          "sub": [
+            "viendo,"
+          ],
+          "voz": [
+            "viendo,"
+          ]
+        },
+        {
+          "sub": [
+            "tu"
+          ],
+          "voz": [
+            "tu"
+          ]
+        },
+        {
+          "sub": [
+            "consola"
+          ],
+          "voz": [
+            "consola"
+          ]
+        },
+        {
+          "sub": [
+            "no"
+          ],
+          "voz": [
+            "no"
+          ]
+        },
+        {
+          "sub": [
+            "lo"
+          ],
+          "voz": [
+            "lo"
+          ]
+        },
+        {
+          "sub": [
+            "dibuja"
+          ],
+          "voz": [
+            "dibuja"
+          ]
+        },
+        {
+          "sub": [
+            "en"
+          ],
+          "voz": [
+            "en"
+          ]
+        },
+        {
+          "sub": [
+            "pantalla."
+          ],
+          "voz": [
+            "pantalla."
+          ]
+        }
+      ],
+      "voz": "Mira esta ciudad. Parece completa, ¿verdad? Pues dale la vuelta: puro cartón. Ge te a seis hace algo parecido: lo que no estás viendo, tu consola no lo dibuja en pantalla."
+    },
+    {
+      "id": 2,
+      "nombre": "El problema",
+      "texto": "El juego pide más de [200 GB|doscientos gigas]. La memoria de una [PS5|pe ese cinco] es de [16 GB|dieciséis]. Es como un refri lleno y una tabla de picar chiquita: solo sacas lo que vas a cocinar.",
+      "piezas": [
+        {
+          "sub": [
+            "El"
+          ],
+          "voz": [
+            "El"
+          ]
+        },
+        {
+          "sub": [
+            "juego"
+          ],
+          "voz": [
+            "juego"
+          ]
+        },
+        {
+          "sub": [
+            "pide"
+          ],
+          "voz": [
+            "pide"
+          ]
+        },
+        {
+          "sub": [
+            "más"
+          ],
+          "voz": [
+            "más"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "200",
+            "GB."
+          ],
+          "voz": [
+            "doscientos",
+            "gigas."
+          ]
+        },
+        {
+          "sub": [
+            "La"
+          ],
+          "voz": [
+            "La"
+          ]
+        },
+        {
+          "sub": [
+            "memoria"
+          ],
+          "voz": [
+            "memoria"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "una"
+          ],
+          "voz": [
+            "una"
+          ]
+        },
+        {
+          "sub": [
+            "PS5"
+          ],
+          "voz": [
+            "pe",
+            "ese",
+            "cinco"
+          ]
+        },
+        {
+          "sub": [
+            "es"
+          ],
+          "voz": [
+            "es"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "16",
+            "GB."
+          ],
+          "voz": [
+            "dieciséis."
+          ]
+        },
+        {
+          "sub": [
+            "Es"
+          ],
+          "voz": [
+            "Es"
+          ]
+        },
+        {
+          "sub": [
+            "como"
+          ],
+          "voz": [
+            "como"
+          ]
+        },
+        {
+          "sub": [
+            "un"
+          ],
+          "voz": [
+            "un"
+          ]
+        },
+        {
+          "sub": [
+            "refri"
+          ],
+          "voz": [
+            "refri"
+          ]
+        },
+        {
+          "sub": [
+            "lleno"
+          ],
+          "voz": [
+            "lleno"
+          ]
+        },
+        {
+          "sub": [
+            "y"
+          ],
+          "voz": [
+            "y"
+          ]
+        },
+        {
+          "sub": [
+            "una"
+          ],
+          "voz": [
+            "una"
+          ]
+        },
+        {
+          "sub": [
+            "tabla"
+          ],
+          "voz": [
+            "tabla"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "picar"
+          ],
+          "voz": [
+            "picar"
+          ]
+        },
+        {
+          "sub": [
+            "chiquita:"
+          ],
+          "voz": [
+            "chiquita:"
+          ]
+        },
+        {
+          "sub": [
+            "solo"
+          ],
+          "voz": [
+            "solo"
+          ]
+        },
+        {
+          "sub": [
+            "sacas"
+          ],
+          "voz": [
+            "sacas"
+          ]
+        },
+        {
+          "sub": [
+            "lo"
+          ],
+          "voz": [
+            "lo"
+          ]
+        },
+        {
+          "sub": [
+            "que"
+          ],
+          "voz": [
+            "que"
+          ]
+        },
+        {
+          "sub": [
+            "vas"
+          ],
+          "voz": [
+            "vas"
+          ]
+        },
+        {
+          "sub": [
+            "a"
+          ],
+          "voz": [
+            "a"
+          ]
+        },
+        {
+          "sub": [
+            "cocinar."
+          ],
+          "voz": [
+            "cocinar."
+          ]
+        }
+      ],
+      "voz": "El juego pide más de doscientos gigas. La memoria de una pe ese cinco es de dieciséis. Es como un refri lleno y una tabla de picar chiquita: solo sacas lo que vas a cocinar."
+    },
+    {
+      "id": 3,
+      "nombre": "Antes",
+      "texto": "Antes, los juegos hacían trampa. Puertas lentísimas. Pasillos en zigzag. Un tranvía donde no pasaba nada. No era suspenso: era el disco, cargando a escondidas.",
+      "piezas": [
+        {
+          "sub": [
+            "Antes,"
+          ],
+          "voz": [
+            "Antes,"
+          ]
+        },
+        {
+          "sub": [
+            "los"
+          ],
+          "voz": [
+            "los"
+          ]
+        },
+        {
+          "sub": [
+            "juegos"
+          ],
+          "voz": [
+            "juegos"
+          ]
+        },
+        {
+          "sub": [
+            "hacían"
+          ],
+          "voz": [
+            "hacían"
+          ]
+        },
+        {
+          "sub": [
+            "trampa."
+          ],
+          "voz": [
+            "trampa."
+          ]
+        },
+        {
+          "sub": [
+            "Puertas"
+          ],
+          "voz": [
+            "Puertas"
+          ]
+        },
+        {
+          "sub": [
+            "lentísimas."
+          ],
+          "voz": [
+            "lentísimas."
+          ]
+        },
+        {
+          "sub": [
+            "Pasillos"
+          ],
+          "voz": [
+            "Pasillos"
+          ]
+        },
+        {
+          "sub": [
+            "en"
+          ],
+          "voz": [
+            "en"
+          ]
+        },
+        {
+          "sub": [
+            "zigzag."
+          ],
+          "voz": [
+            "zigzag."
+          ]
+        },
+        {
+          "sub": [
+            "Un"
+          ],
+          "voz": [
+            "Un"
+          ]
+        },
+        {
+          "sub": [
+            "tranvía"
+          ],
+          "voz": [
+            "tranvía"
+          ]
+        },
+        {
+          "sub": [
+            "donde"
+          ],
+          "voz": [
+            "donde"
+          ]
+        },
+        {
+          "sub": [
+            "no"
+          ],
+          "voz": [
+            "no"
+          ]
+        },
+        {
+          "sub": [
+            "pasaba"
+          ],
+          "voz": [
+            "pasaba"
+          ]
+        },
+        {
+          "sub": [
+            "nada."
+          ],
+          "voz": [
+            "nada."
+          ]
+        },
+        {
+          "sub": [
+            "No"
+          ],
+          "voz": [
+            "No"
+          ]
+        },
+        {
+          "sub": [
+            "era"
+          ],
+          "voz": [
+            "era"
+          ]
+        },
+        {
+          "sub": [
+            "suspenso:"
+          ],
+          "voz": [
+            "suspenso:"
+          ]
+        },
+        {
+          "sub": [
+            "era"
+          ],
+          "voz": [
+            "era"
+          ]
+        },
+        {
+          "sub": [
+            "el"
+          ],
+          "voz": [
+            "el"
+          ]
+        },
+        {
+          "sub": [
+            "disco,"
+          ],
+          "voz": [
+            "disco,"
+          ]
+        },
+        {
+          "sub": [
+            "cargando"
+          ],
+          "voz": [
+            "cargando"
+          ]
+        },
+        {
+          "sub": [
+            "a"
+          ],
+          "voz": [
+            "a"
+          ]
+        },
+        {
+          "sub": [
+            "escondidas."
+          ],
+          "voz": [
+            "escondidas."
+          ]
+        }
+      ],
+      "voz": "Antes, los juegos hacían trampa. Puertas lentísimas. Pasillos en zigzag. Un tranvía donde no pasaba nada. No era suspenso: era el disco, cargando a escondidas."
+    },
+    {
+      "id": 4,
+      "nombre": "El reto",
+      "texto": "Pero este mapa es más o menos el doble que el de [GTA 5|ge te a cinco]. Y en plena carretera no puedes poner una puerta lenta.",
+      "piezas": [
+        {
+          "sub": [
+            "Pero"
+          ],
+          "voz": [
+            "Pero"
+          ]
+        },
+        {
+          "sub": [
+            "este"
+          ],
+          "voz": [
+            "este"
+          ]
+        },
+        {
+          "sub": [
+            "mapa"
+          ],
+          "voz": [
+            "mapa"
+          ]
+        },
+        {
+          "sub": [
+            "es"
+          ],
+          "voz": [
+            "es"
+          ]
+        },
+        {
+          "sub": [
+            "más"
+          ],
+          "voz": [
+            "más"
+          ]
+        },
+        {
+          "sub": [
+            "o"
+          ],
+          "voz": [
+            "o"
+          ]
+        },
+        {
+          "sub": [
+            "menos"
+          ],
+          "voz": [
+            "menos"
+          ]
+        },
+        {
+          "sub": [
+            "el"
+          ],
+          "voz": [
+            "el"
+          ]
+        },
+        {
+          "sub": [
+            "doble"
+          ],
+          "voz": [
+            "doble"
+          ]
+        },
+        {
+          "sub": [
+            "que"
+          ],
+          "voz": [
+            "que"
+          ]
+        },
+        {
+          "sub": [
+            "el"
+          ],
+          "voz": [
+            "el"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "GTA",
+            "5."
+          ],
+          "voz": [
+            "ge",
+            "te",
+            "a",
+            "cinco."
+          ]
+        },
+        {
+          "sub": [
+            "Y"
+          ],
+          "voz": [
+            "Y"
+          ]
+        },
+        {
+          "sub": [
+            "en"
+          ],
+          "voz": [
+            "en"
+          ]
+        },
+        {
+          "sub": [
+            "plena"
+          ],
+          "voz": [
+            "plena"
+          ]
+        },
+        {
+          "sub": [
+            "carretera"
+          ],
+          "voz": [
+            "carretera"
+          ]
+        },
+        {
+          "sub": [
+            "no"
+          ],
+          "voz": [
+            "no"
+          ]
+        },
+        {
+          "sub": [
+            "puedes"
+          ],
+          "voz": [
+            "puedes"
+          ]
+        },
+        {
+          "sub": [
+            "poner"
+          ],
+          "voz": [
+            "poner"
+          ]
+        },
+        {
+          "sub": [
+            "una"
+          ],
+          "voz": [
+            "una"
+          ]
+        },
+        {
+          "sub": [
+            "puerta"
+          ],
+          "voz": [
+            "puerta"
+          ]
+        },
+        {
+          "sub": [
+            "lenta."
+          ],
+          "voz": [
+            "lenta."
+          ]
+        }
+      ],
+      "voz": "Pero este mapa es más o menos el doble que el de ge te a cinco. Y en plena carretera no puedes poner una puerta lenta."
+    },
+    {
+      "id": 5,
+      "nombre": "El truco",
+      "texto": "Piensa en un trenecito con pocas vías. Quitas las de atrás y las pones adelante, antes de que llegue. El mapa funciona igual: solo están puestos los pedazos que tienes cerca. Con la gente y los coches, lo mismo.",
+      "piezas": [
+        {
+          "sub": [
+            "Piensa"
+          ],
+          "voz": [
+            "Piensa"
+          ]
+        },
+        {
+          "sub": [
+            "en"
+          ],
+          "voz": [
+            "en"
+          ]
+        },
+        {
+          "sub": [
+            "un"
+          ],
+          "voz": [
+            "un"
+          ]
+        },
+        {
+          "sub": [
+            "trenecito"
+          ],
+          "voz": [
+            "trenecito"
+          ]
+        },
+        {
+          "sub": [
+            "con"
+          ],
+          "voz": [
+            "con"
+          ]
+        },
+        {
+          "sub": [
+            "pocas"
+          ],
+          "voz": [
+            "pocas"
+          ]
+        },
+        {
+          "sub": [
+            "vías."
+          ],
+          "voz": [
+            "vías."
+          ]
+        },
+        {
+          "sub": [
+            "Quitas"
+          ],
+          "voz": [
+            "Quitas"
+          ]
+        },
+        {
+          "sub": [
+            "las"
+          ],
+          "voz": [
+            "las"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "atrás"
+          ],
+          "voz": [
+            "atrás"
+          ]
+        },
+        {
+          "sub": [
+            "y"
+          ],
+          "voz": [
+            "y"
+          ]
+        },
+        {
+          "sub": [
+            "las"
+          ],
+          "voz": [
+            "las"
+          ]
+        },
+        {
+          "sub": [
+            "pones"
+          ],
+          "voz": [
+            "pones"
+          ]
+        },
+        {
+          "sub": [
+            "adelante,"
+          ],
+          "voz": [
+            "adelante,"
+          ]
+        },
+        {
+          "sub": [
+            "antes"
+          ],
+          "voz": [
+            "antes"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "que"
+          ],
+          "voz": [
+            "que"
+          ]
+        },
+        {
+          "sub": [
+            "llegue."
+          ],
+          "voz": [
+            "llegue."
+          ]
+        },
+        {
+          "sub": [
+            "El"
+          ],
+          "voz": [
+            "El"
+          ]
+        },
+        {
+          "sub": [
+            "mapa"
+          ],
+          "voz": [
+            "mapa"
+          ]
+        },
+        {
+          "sub": [
+            "funciona"
+          ],
+          "voz": [
+            "funciona"
+          ]
+        },
+        {
+          "sub": [
+            "igual:"
+          ],
+          "voz": [
+            "igual:"
+          ]
+        },
+        {
+          "sub": [
+            "solo"
+          ],
+          "voz": [
+            "solo"
+          ]
+        },
+        {
+          "sub": [
+            "están"
+          ],
+          "voz": [
+            "están"
+          ]
+        },
+        {
+          "sub": [
+            "puestos"
+          ],
+          "voz": [
+            "puestos"
+          ]
+        },
+        {
+          "sub": [
+            "los"
+          ],
+          "voz": [
+            "los"
+          ]
+        },
+        {
+          "sub": [
+            "pedazos"
+          ],
+          "voz": [
+            "pedazos"
+          ]
+        },
+        {
+          "sub": [
+            "que"
+          ],
+          "voz": [
+            "que"
+          ]
+        },
+        {
+          "sub": [
+            "tienes"
+          ],
+          "voz": [
+            "tienes"
+          ]
+        },
+        {
+          "sub": [
+            "cerca."
+          ],
+          "voz": [
+            "cerca."
+          ]
+        },
+        {
+          "sub": [
+            "Con"
+          ],
+          "voz": [
+            "Con"
+          ]
+        },
+        {
+          "sub": [
+            "la"
+          ],
+          "voz": [
+            "la"
+          ]
+        },
+        {
+          "sub": [
+            "gente"
+          ],
+          "voz": [
+            "gente"
+          ]
+        },
+        {
+          "sub": [
+            "y"
+          ],
+          "voz": [
+            "y"
+          ]
+        },
+        {
+          "sub": [
+            "los"
+          ],
+          "voz": [
+            "los"
+          ]
+        },
+        {
+          "sub": [
+            "coches,"
+          ],
+          "voz": [
+            "coches,"
+          ]
+        },
+        {
+          "sub": [
+            "lo"
+          ],
+          "voz": [
+            "lo"
+          ]
+        },
+        {
+          "sub": [
+            "mismo."
+          ],
+          "voz": [
+            "mismo."
+          ]
+        }
+      ],
+      "voz": "Piensa en un trenecito con pocas vías. Quitas las de atrás y las pones adelante, antes de que llegue. El mapa funciona igual: solo están puestos los pedazos que tienes cerca. Con la gente y los coches, lo mismo."
+    },
+    {
+      "id": 6,
+      "nombre": "La velocidad",
+      "texto": "El disco de una [PS5|pe ese cinco] lee [5.5 GB|cinco gigas y medio] por segundo, unas [100|cien] veces más que el de [PS4|pe ese cuatro]. Es pasar de un popote a una manguera de bomberos.",
+      "piezas": [
+        {
+          "sub": [
+            "El"
+          ],
+          "voz": [
+            "El"
+          ]
+        },
+        {
+          "sub": [
+            "disco"
+          ],
+          "voz": [
+            "disco"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "una"
+          ],
+          "voz": [
+            "una"
+          ]
+        },
+        {
+          "sub": [
+            "PS5"
+          ],
+          "voz": [
+            "pe",
+            "ese",
+            "cinco"
+          ]
+        },
+        {
+          "sub": [
+            "lee"
+          ],
+          "voz": [
+            "lee"
+          ]
+        },
+        {
+          "sub": [
+            "5.5",
+            "GB"
+          ],
+          "voz": [
+            "cinco",
+            "gigas",
+            "y",
+            "medio"
+          ]
+        },
+        {
+          "sub": [
+            "por"
+          ],
+          "voz": [
+            "por"
+          ]
+        },
+        {
+          "sub": [
+            "segundo,"
+          ],
+          "voz": [
+            "segundo,"
+          ]
+        },
+        {
+          "sub": [
+            "unas"
+          ],
+          "voz": [
+            "unas"
+          ]
+        },
+        {
+          "sub": [
+            "100"
+          ],
+          "voz": [
+            "cien"
+          ]
+        },
+        {
+          "sub": [
+            "veces"
+          ],
+          "voz": [
+            "veces"
+          ]
+        },
+        {
+          "sub": [
+            "más"
+          ],
+          "voz": [
+            "más"
+          ]
+        },
+        {
+          "sub": [
+            "que"
+          ],
+          "voz": [
+            "que"
+          ]
+        },
+        {
+          "sub": [
+            "el"
+          ],
+          "voz": [
+            "el"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "PS4."
+          ],
+          "voz": [
+            "pe",
+            "ese",
+            "cuatro."
+          ]
+        },
+        {
+          "sub": [
+            "Es"
+          ],
+          "voz": [
+            "Es"
+          ]
+        },
+        {
+          "sub": [
+            "pasar"
+          ],
+          "voz": [
+            "pasar"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "un"
+          ],
+          "voz": [
+            "un"
+          ]
+        },
+        {
+          "sub": [
+            "popote"
+          ],
+          "voz": [
+            "popote"
+          ]
+        },
+        {
+          "sub": [
+            "a"
+          ],
+          "voz": [
+            "a"
+          ]
+        },
+        {
+          "sub": [
+            "una"
+          ],
+          "voz": [
+            "una"
+          ]
+        },
+        {
+          "sub": [
+            "manguera"
+          ],
+          "voz": [
+            "manguera"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "bomberos."
+          ],
+          "voz": [
+            "bomberos."
+          ]
+        }
+      ],
+      "voz": "El disco de una pe ese cinco lee cinco gigas y medio por segundo, unas cien veces más que el de pe ese cuatro. Es pasar de un popote a una manguera de bomberos."
+    },
+    {
+      "id": 7,
+      "nombre": "La cámara",
+      "texto": "Y tampoco se dibuja todo. Asómate por una ventanita de cartón: esa es tu cámara. Lo que queda fuera, no se pinta. Lo que tapa un edificio, tampoco. Y se recalcula unas [30|treinta] veces por segundo.",
+      "piezas": [
+        {
+          "sub": [
+            "Y"
+          ],
+          "voz": [
+            "Y"
+          ]
+        },
+        {
+          "sub": [
+            "tampoco"
+          ],
+          "voz": [
+            "tampoco"
+          ]
+        },
+        {
+          "sub": [
+            "se"
+          ],
+          "voz": [
+            "se"
+          ]
+        },
+        {
+          "sub": [
+            "dibuja"
+          ],
+          "voz": [
+            "dibuja"
+          ]
+        },
+        {
+          "sub": [
+            "todo."
+          ],
+          "voz": [
+            "todo."
+          ]
+        },
+        {
+          "sub": [
+            "Asómate"
+          ],
+          "voz": [
+            "Asómate"
+          ]
+        },
+        {
+          "sub": [
+            "por"
+          ],
+          "voz": [
+            "por"
+          ]
+        },
+        {
+          "sub": [
+            "una"
+          ],
+          "voz": [
+            "una"
+          ]
+        },
+        {
+          "sub": [
+            "ventanita"
+          ],
+          "voz": [
+            "ventanita"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "cartón:"
+          ],
+          "voz": [
+            "cartón:"
+          ]
+        },
+        {
+          "sub": [
+            "esa"
+          ],
+          "voz": [
+            "esa"
+          ]
+        },
+        {
+          "sub": [
+            "es"
+          ],
+          "voz": [
+            "es"
+          ]
+        },
+        {
+          "sub": [
+            "tu"
+          ],
+          "voz": [
+            "tu"
+          ]
+        },
+        {
+          "sub": [
+            "cámara."
+          ],
+          "voz": [
+            "cámara."
+          ]
+        },
+        {
+          "sub": [
+            "Lo"
+          ],
+          "voz": [
+            "Lo"
+          ]
+        },
+        {
+          "sub": [
+            "que"
+          ],
+          "voz": [
+            "que"
+          ]
+        },
+        {
+          "sub": [
+            "queda"
+          ],
+          "voz": [
+            "queda"
+          ]
+        },
+        {
+          "sub": [
+            "fuera,"
+          ],
+          "voz": [
+            "fuera,"
+          ]
+        },
+        {
+          "sub": [
+            "no"
+          ],
+          "voz": [
+            "no"
+          ]
+        },
+        {
+          "sub": [
+            "se"
+          ],
+          "voz": [
+            "se"
+          ]
+        },
+        {
+          "sub": [
+            "pinta."
+          ],
+          "voz": [
+            "pinta."
+          ]
+        },
+        {
+          "sub": [
+            "Lo"
+          ],
+          "voz": [
+            "Lo"
+          ]
+        },
+        {
+          "sub": [
+            "que"
+          ],
+          "voz": [
+            "que"
+          ]
+        },
+        {
+          "sub": [
+            "tapa"
+          ],
+          "voz": [
+            "tapa"
+          ]
+        },
+        {
+          "sub": [
+            "un"
+          ],
+          "voz": [
+            "un"
+          ]
+        },
+        {
+          "sub": [
+            "edificio,"
+          ],
+          "voz": [
+            "edificio,"
+          ]
+        },
+        {
+          "sub": [
+            "tampoco."
+          ],
+          "voz": [
+            "tampoco."
+          ]
+        },
+        {
+          "sub": [
+            "Y"
+          ],
+          "voz": [
+            "Y"
+          ]
+        },
+        {
+          "sub": [
+            "se"
+          ],
+          "voz": [
+            "se"
+          ]
+        },
+        {
+          "sub": [
+            "recalcula"
+          ],
+          "voz": [
+            "recalcula"
+          ]
+        },
+        {
+          "sub": [
+            "unas"
+          ],
+          "voz": [
+            "unas"
+          ]
+        },
+        {
+          "sub": [
+            "30"
+          ],
+          "voz": [
+            "treinta"
+          ]
+        },
+        {
+          "sub": [
+            "veces"
+          ],
+          "voz": [
+            "veces"
+          ]
+        },
+        {
+          "sub": [
+            "por"
+          ],
+          "voz": [
+            "por"
+          ]
+        },
+        {
+          "sub": [
+            "segundo."
+          ],
+          "voz": [
+            "segundo."
+          ]
+        }
+      ],
+      "voz": "Y tampoco se dibuja todo. Asómate por una ventanita de cartón: esa es tu cámara. Lo que queda fuera, no se pinta. Lo que tapa un edificio, tampoco. Y se recalcula unas treinta veces por segundo."
+    },
+    {
+      "id": 8,
+      "nombre": "Lo lejano",
+      "texto": "¿Y lo lejano? Es como un anuncio de carretera: de lejos, perfecto; de cerca, puros puntitos. Ese edificio es casi un bloque. Te acercas, y lo cambian por el bueno.",
+      "piezas": [
+        {
+          "sub": [
+            "¿Y"
+          ],
+          "voz": [
+            "¿Y"
+          ]
+        },
+        {
+          "sub": [
+            "lo"
+          ],
+          "voz": [
+            "lo"
+          ]
+        },
+        {
+          "sub": [
+            "lejano?"
+          ],
+          "voz": [
+            "lejano?"
+          ]
+        },
+        {
+          "sub": [
+            "Es"
+          ],
+          "voz": [
+            "Es"
+          ]
+        },
+        {
+          "sub": [
+            "como"
+          ],
+          "voz": [
+            "como"
+          ]
+        },
+        {
+          "sub": [
+            "un"
+          ],
+          "voz": [
+            "un"
+          ]
+        },
+        {
+          "sub": [
+            "anuncio"
+          ],
+          "voz": [
+            "anuncio"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "carretera:"
+          ],
+          "voz": [
+            "carretera:"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "lejos,"
+          ],
+          "voz": [
+            "lejos,"
+          ]
+        },
+        {
+          "sub": [
+            "perfecto;"
+          ],
+          "voz": [
+            "perfecto;"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "cerca,"
+          ],
+          "voz": [
+            "cerca,"
+          ]
+        },
+        {
+          "sub": [
+            "puros"
+          ],
+          "voz": [
+            "puros"
+          ]
+        },
+        {
+          "sub": [
+            "puntitos."
+          ],
+          "voz": [
+            "puntitos."
+          ]
+        },
+        {
+          "sub": [
+            "Ese"
+          ],
+          "voz": [
+            "Ese"
+          ]
+        },
+        {
+          "sub": [
+            "edificio"
+          ],
+          "voz": [
+            "edificio"
+          ]
+        },
+        {
+          "sub": [
+            "es"
+          ],
+          "voz": [
+            "es"
+          ]
+        },
+        {
+          "sub": [
+            "casi"
+          ],
+          "voz": [
+            "casi"
+          ]
+        },
+        {
+          "sub": [
+            "un"
+          ],
+          "voz": [
+            "un"
+          ]
+        },
+        {
+          "sub": [
+            "bloque."
+          ],
+          "voz": [
+            "bloque."
+          ]
+        },
+        {
+          "sub": [
+            "Te"
+          ],
+          "voz": [
+            "Te"
+          ]
+        },
+        {
+          "sub": [
+            "acercas,"
+          ],
+          "voz": [
+            "acercas,"
+          ]
+        },
+        {
+          "sub": [
+            "y"
+          ],
+          "voz": [
+            "y"
+          ]
+        },
+        {
+          "sub": [
+            "lo"
+          ],
+          "voz": [
+            "lo"
+          ]
+        },
+        {
+          "sub": [
+            "cambian"
+          ],
+          "voz": [
+            "cambian"
+          ]
+        },
+        {
+          "sub": [
+            "por"
+          ],
+          "voz": [
+            "por"
+          ]
+        },
+        {
+          "sub": [
+            "el"
+          ],
+          "voz": [
+            "el"
+          ]
+        },
+        {
+          "sub": [
+            "bueno."
+          ],
+          "voz": [
+            "bueno."
+          ]
+        }
+      ],
+      "voz": "¿Y lo lejano? Es como un anuncio de carretera: de lejos, perfecto; de cerca, puros puntitos. Ese edificio es casi un bloque. Te acercas, y lo cambian por el bueno."
+    },
+    {
+      "id": 9,
+      "nombre": "Cuando falla",
+      "texto": "¿Y si un árbol sale de la nada? El tren alcanzó al que ponía las vías. Eso es el [pop-in|pop in].",
+      "piezas": [
+        {
+          "sub": [
+            "¿Y"
+          ],
+          "voz": [
+            "¿Y"
+          ]
+        },
+        {
+          "sub": [
+            "si"
+          ],
+          "voz": [
+            "si"
+          ]
+        },
+        {
+          "sub": [
+            "un"
+          ],
+          "voz": [
+            "un"
+          ]
+        },
+        {
+          "sub": [
+            "árbol"
+          ],
+          "voz": [
+            "árbol"
+          ]
+        },
+        {
+          "sub": [
+            "sale"
+          ],
+          "voz": [
+            "sale"
+          ]
+        },
+        {
+          "sub": [
+            "de"
+          ],
+          "voz": [
+            "de"
+          ]
+        },
+        {
+          "sub": [
+            "la"
+          ],
+          "voz": [
+            "la"
+          ]
+        },
+        {
+          "sub": [
+            "nada?"
+          ],
+          "voz": [
+            "nada?"
+          ]
+        },
+        {
+          "sub": [
+            "El"
+          ],
+          "voz": [
+            "El"
+          ]
+        },
+        {
+          "sub": [
+            "tren"
+          ],
+          "voz": [
+            "tren"
+          ]
+        },
+        {
+          "sub": [
+            "alcanzó"
+          ],
+          "voz": [
+            "alcanzó"
+          ]
+        },
+        {
+          "sub": [
+            "al"
+          ],
+          "voz": [
+            "al"
+          ]
+        },
+        {
+          "sub": [
+            "que"
+          ],
+          "voz": [
+            "que"
+          ]
+        },
+        {
+          "sub": [
+            "ponía"
+          ],
+          "voz": [
+            "ponía"
+          ]
+        },
+        {
+          "sub": [
+            "las"
+          ],
+          "voz": [
+            "las"
+          ]
+        },
+        {
+          "sub": [
+            "vías."
+          ],
+          "voz": [
+            "vías."
+          ]
+        },
+        {
+          "sub": [
+            "Eso"
+          ],
+          "voz": [
+            "Eso"
+          ]
+        },
+        {
+          "sub": [
+            "es"
+          ],
+          "voz": [
+            "es"
+          ]
+        },
+        {
+          "sub": [
+            "el"
+          ],
+          "voz": [
+            "el"
+          ]
+        },
+        {
+          "sub": [
+            "pop-in."
+          ],
+          "voz": [
+            "pop",
+            "in."
+          ]
+        }
+      ],
+      "voz": "¿Y si un árbol sale de la nada? El tren alcanzó al que ponía las vías. Eso es el pop in."
+    },
+    {
+      "id": 10,
+      "nombre": "Cierre",
+      "texto": "Así que no recorres una ciudad terminada: te la arman enfrente, pieza por pieza. Sígueme, y te enseño el siguiente truco.",
+      "piezas": [
+        {
+          "sub": [
+            "Así"
+          ],
+          "voz": [
+            "Así"
+          ]
+        },
+        {
+          "sub": [
+            "que"
+          ],
+          "voz": [
+            "que"
+          ]
+        },
+        {
+          "sub": [
+            "no"
+          ],
+          "voz": [
+            "no"
+          ]
+        },
+        {
+          "sub": [
+            "recorres"
+          ],
+          "voz": [
+            "recorres"
+          ]
+        },
+        {
+          "sub": [
+            "una"
+          ],
+          "voz": [
+            "una"
+          ]
+        },
+        {
+          "sub": [
+            "ciudad"
+          ],
+          "voz": [
+            "ciudad"
+          ]
+        },
+        {
+          "sub": [
+            "terminada:"
+          ],
+          "voz": [
+            "terminada:"
+          ]
+        },
+        {
+          "sub": [
+            "te"
+          ],
+          "voz": [
+            "te"
+          ]
+        },
+        {
+          "sub": [
+            "la"
+          ],
+          "voz": [
+            "la"
+          ]
+        },
+        {
+          "sub": [
+            "arman"
+          ],
+          "voz": [
+            "arman"
+          ]
+        },
+        {
+          "sub": [
+            "enfrente,"
+          ],
+          "voz": [
+            "enfrente,"
+          ]
+        },
+        {
+          "sub": [
+            "pieza"
+          ],
+          "voz": [
+            "pieza"
+          ]
+        },
+        {
+          "sub": [
+            "por"
+          ],
+          "voz": [
+            "por"
+          ]
+        },
+        {
+          "sub": [
+            "pieza."
+          ],
+          "voz": [
+            "pieza."
+          ]
+        },
+        {
+          "sub": [
+            "Sígueme,"
+          ],
+          "voz": [
+            "Sígueme,"
+          ]
+        },
+        {
+          "sub": [
+            "y"
+          ],
+          "voz": [
+            "y"
+          ]
+        },
+        {
+          "sub": [
+            "te"
+          ],
+          "voz": [
+            "te"
+          ]
+        },
+        {
+          "sub": [
+            "enseño"
+          ],
+          "voz": [
+            "enseño"
+          ]
+        },
+        {
+          "sub": [
+            "el"
+          ],
+          "voz": [
+            "el"
+          ]
+        },
+        {
+          "sub": [
+            "siguiente"
+          ],
+          "voz": [
+            "siguiente"
+          ]
+        },
+        {
+          "sub": [
+            "truco."
+          ],
+          "voz": [
+            "truco."
+          ]
+        }
+      ],
+      "voz": "Así que no recorres una ciudad terminada: te la arman enfrente, pieza por pieza. Sígueme, y te enseño el siguiente truco."
+    }
+  ]
+}

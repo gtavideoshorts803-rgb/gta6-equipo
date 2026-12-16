@@ -76,4 +76,10 @@ Primero lee `.claude/skills/blender-core/SKILL.md`. Es la entrada a las 32 habil
 - Voz: recorta el silencio con margen (umbral 0.004 y 0.1 s antes) o se come la primera sílaba. Kokoro a veces se come un «En» al inicio de frase: si el transcriptor no lo oye, cambia la frase. La sonoridad se ajusta en dos pasadas sobre la voz; con pico de −1.5 dBTP queda cerca de −15 LUFS.
 
 ## Reglas aprendidas
-(Vacío por ahora. Cada corrección del equipo se agrega aquí, con fecha.)
+Cada corrección del equipo se agrega aquí, con fecha.
+
+- 15 de diciembre de 2026 («La ciudad de cartón»): el dueño rechazó la versión hecha con 3D en el navegador (Remotion con React Three Fiber): «la animación se ve de mala calidad». La imagen siempre sale de Blender con Cycles (luz, sombras y desenfoque reales). Remotion solo arma: tomas, movimiento de cámara, subtítulos, sonido y voz.
+- 15 de diciembre de 2026: tampoco le gustó la voz de Kokoro. La voz va con ElevenLabs. Si no hay créditos, se avisa y se arma con Kokoro solo como prueba.
+- 15 de diciembre de 2026: el dueño pidió subtítulos. Van palabra por palabra, con 4 palabras como máximo y 2 líneas. El texto es crema, sobre una tira de papel rasgado, y la palabra que suena lleva marcador mostaza. Usan Baloo 2 ExtraBold de 64 px o más, entre el 62 y el 74 % de la altura. Llevan acentos y signos de apertura.
+- 15 de diciembre de 2026: la prueba con imágenes fijas y acercamientos «se ve muy sobria» y la voz salió «sin vida». El video va animado de verdad, en stop motion a 12 cuadros por segundo y al ritmo de la voz. La figurita saluda, brinca, señala y reacciona; las cosas brotan, se doblan, giran y caen; la cámara se mueve. Cada movimiento se amarra a una palabra del guion. El motor está en `videos/ciudad-de-carton/blender/anim.py`. La voz de ElevenLabs va con emoción: modelo `eleven_v4` con etiquetas como [excited] o [curious].
+- 15 de diciembre de 2026: la descripción de la publicación no menciona ElevenLabs. Solo dice «Narración con voz de IA».

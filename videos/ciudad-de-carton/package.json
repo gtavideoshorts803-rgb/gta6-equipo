@@ -1,0 +1,22 @@
+{
+  "name": "ciudad-de-carton",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "estudio": "remotion studio",
+    "guion": "node --experimental-strip-types scripts/exportar-guion.ts",
+    "borrador": "remotion render CiudadDeCarton out/borrador.mp4 --scale=0.5 --gl=swangle",
+    "final": "remotion render CiudadDeCarton out/ciudad-de-carton.mp4 --gl=swangle"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "5.3.1",
+    "@remotion/cli": "4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "typescript": "^5.9.0"
+  }
+}
