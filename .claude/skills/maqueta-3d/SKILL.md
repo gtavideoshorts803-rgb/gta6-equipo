@@ -75,5 +75,10 @@ Primero lee `.claude/skills/blender-core/SKILL.md`. Es la entrada a las 32 habil
 - Lo que se aprendió: la cámara va del lado del mar, con las torres atrás, para que no tapen; los números caben en vertical si las pilas están a ±0.85; una mesa grande abajo tapa la franja negra del horizonte. Render final: de 45 a 85 s por toma a 1080×1920 con 32 muestras.
 - Voz: recorta el silencio con margen (umbral 0.004 y 0.1 s antes) o se come la primera sílaba. Kokoro a veces se come un «En» al inicio de frase: si el transcriptor no lo oye, cambia la frase. La sonoridad se ajusta en dos pasadas sobre la voz; con pico de −1.5 dBTP queda cerca de −15 LUFS.
 
+- `ejemplos/videojuego-rascacielos/`: video largo con guion del dueño (106 s, 10 bloques, 30 imágenes), escala real en metros, subtítulos «Texto», contadores, altímetro, música y efectos sintetizados, portada y un segundo gancho. Todo se rehace con `renderizar.sh`.
+
 ## Reglas aprendidas
-(Vacío por ahora. Cada corrección del equipo se agrega aquí, con fecha.)
+- 16 de diciembre de 2026 (pedido del dueño, video «El videojuego más caro que un rascacielos»): cuando el dueño da su propio guion y sus tomas, se respetan tal cual, aunque duren más de 60 s (este, 106 s) o tengan más de 8 tomas. Ese video lleva subtítulos palabra por palabra (máximo 4 en pantalla) con la tipografía de la referencia «Texto» y cifras en dorado; también lleva los textos en español que pidió en pantalla, música original y efectos en las acciones. En los cortes entre tomas no va ningún sonido.
+- Kokoro se come la primera palabra cuando la frase empieza con «A», «Así» o «En». Si la frase empieza con «… » en el texto de la voz, ya no se la come (`voz.py` del ejemplo `videojuego-rascacielos`).
+- Las tareas en segundo plano de la nube se cortan a los 30 minutos si no se les da más tiempo: el render de muchas imágenes se lanza con tiempo largo y salta las que ya están.
+- Después de codificar el audio en AAC, el pico sube casi 1 dB: limita con sobremuestreo (192 kHz) antes de codificar y mide el MP4, no el WAV.
