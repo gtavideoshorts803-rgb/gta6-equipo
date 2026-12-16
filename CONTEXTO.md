@@ -487,3 +487,10 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - La nube sí puede usar Blender 5.3: `bpy` 5.3.1 está en PyPI (pide Python 3.13). `herramientas/preparar-nube.sh` lo instala y `blender-nube.sh` imita el programa para que las 32 habilidades corran. Se probó: cielo y sol de atardecer con `scene_mood`, render en Cycles (unos 11 s por imagen chica en CPU), voz con Kokoro y armado en MP4 vertical.
 - En la nube, cada toma es una imagen fija con movimiento al armar; la animación cuadro por cuadro va en una compu con tarjeta de video. Poly Haven no está en la red de la nube.
 - Sin texto en español quemado, como manda la regla del canal. Si el dueño quiere subtítulos, se cambia en la skill.
+
+## Página de videos publicados (16 de diciembre de 2026)
+- El dueño pidió una página donde todo el equipo vea el enlace de cada video en cada red, con un conteo de lo subido.
+- Es `videos.html` (en el sitio, `/videos.html`, con la clave del equipo; también sale en Más, "Videos publicados"). Arriba cuenta el total y cada red; cada cuadro de red filtra la lista. Abajo, los videos por día, con un enlace por red y "Copiar sus enlaces".
+- Los datos salieron de Metricool (marca de GTA VI HUB 777): la analítica de cada red y el planificador. La analítica va uno o dos días atrás, por eso se juntan los dos.
+- Al 16 de diciembre: 18 videos y 61 publicaciones (TikTok 17, YouTube 17, Instagram 15 y Facebook 12). La foto de presentación de la página de Facebook no cuenta, porque no es video.
+- Para agregar un video nuevo, se agrega una línea a `VIDEOS`, al final de `videos.html`, con el enlace que da cada red. Nunca se inventa un enlace: si un video no está en una red, se deja fuera esa red.

@@ -1491,7 +1491,7 @@ const VIEWS={
   <datalist id="runidad">${['minutos de voz','caracteres','mensajes','horas','vistas','seguidores','pesos'].map(x=>`<option value="${x}">`).join('')}</datalist>
   <div id="reg"><p class="status">Cargando el registro…</p></div>`,
  clips:()=>vistaClips(),
- mas:()=>`${head(chInfo().n,'Más','Lo terminado y las guías de cómo se hace cada parte del trabajo.')}<div class="glist"><a href="#historial"><div><b>Historial</b><span>Lo que ya se terminó, con quién lo hizo y cuándo.</span></div></a></div><h2>Guías</h2><div class="glist">${guia().map(g=>`<a href="#${g.id}"><div><b>${esc(g.nav)}</b><span>${esc(g.d)}</span></div></a>`).join('')}</div>${verTxt()}`,
+ mas:()=>`${head(chInfo().n,'Más','Lo terminado y las guías de cómo se hace cada parte del trabajo.')}<div class="glist"><a href="#historial"><div><b>Historial</b><span>Lo que ya se terminó, con quién lo hizo y cuándo.</span></div></a>${CH==='gta6'?'<a href="/videos.html"><div><b>Videos publicados</b><span>El enlace de cada video en TikTok, YouTube, Instagram y Facebook.</span></div></a>':''}</div><h2>Guías</h2><div class="glist">${guia().map(g=>`<a href="#${g.id}"><div><b>${esc(g.nav)}</b><span>${esc(g.d)}</span></div></a>`).join('')}</div>${verTxt()}`,
  equipo:()=>`${head('El equipo','Quién hace qué','Los archivos van a Drive, a la carpeta "Canal GTA 6". Los avisos van al grupo de WhatsApp "Canal GTA 6". Nada más.')}
   <div class="cards">
    <div class="card p-Fernando"><div class="lbl">Emiliano, Fernando y Hugo</div><p class="t">Todo se escoge</p><p>Las cuentas, la voz, grabar, el clip vertical, el video largo y publicar. Cada quien toma lo suyo en "Tareas".</p></div>

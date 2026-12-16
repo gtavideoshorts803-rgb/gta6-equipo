@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Videos publicados</title>
+<meta name="claude:search" content="Lista de los videos que el canal ya publicó, con el enlace de cada uno en TikTok, YouTube, Instagram y Facebook. Arriba, un contador por red que se toca para ver solo esa red; abajo, los videos por día con sus enlaces y un botón para copiarlos. Fondo oscuro con acento aqua, como un tablero de control.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c1011;--sf:#141a1b;--sf2:#1a2223;--ink:#edf4f3;--mut:#a3b4b2;--soft:#738583;--line:#263032;--line2:#3b4749;--aqua:#7ee8df;--f:'Chakra Petch',system-ui,sans-serif;--tt:#f48fc0;--yt:#ff8f7a;--ig:#c4b5fd;--fb:#8ccfff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 56px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);font:600 13px var(--f);text-transform:uppercase;letter-spacing:.12em;text-underline-offset:4px}
+.brand{margin:8px 0 0;font:700 13px Orbitron,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:var(--aqua)}
+h1{font:600 clamp(32px,7vw,46px)/1.05 var(--f);margin:10px 0 8px}
+.sub{color:var(--mut);margin:0 0 22px;max-width:60ch}
+.lbl{font:600 12.5px var(--f);text-transform:uppercase;letter-spacing:.14em;color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+.conteo{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.conteo{grid-template-columns:minmax(0,1.1fr) minmax(0,2fr)}}
+.tot,.t{background:var(--sf);border:1px solid var(--line2);border-radius:12px;text-align:left;padding:16px}
+.tot{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.tot .n{font:700 clamp(56px,14vw,84px)/1 var(--f);color:var(--ink)}
+.tot small{color:var(--mut);font-size:15px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.t{display:grid;gap:8px;align-content:start;min-height:44px}
+.t .n{font:700 38px/1 var(--f)}
+.t small{color:var(--mut);font-size:13.5px}
+.d{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,var(--soft));margin-right:8px;flex:none}
+.bar{display:block;height:6px;border-radius:3px;background:var(--line)}
+.bar span{display:block;height:100%;width:0;border-radius:3px;background:var(--c);transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+[aria-pressed=true]{border-color:var(--aqua);background:var(--sf2)}
+[aria-pressed=true] .lbl{color:var(--aqua)}
+.tt{--c:var(--tt)}.yt{--c:var(--yt)}.ig{--c:var(--ig)}.fb{--c:var(--fb)}
+.otra{background:none;border:0;padding:0;min-height:44px;color:var(--mut);font:600 13px var(--f);text-transform:uppercase;letter-spacing:.12em;text-decoration:underline;text-underline-offset:4px;align-self:flex-start}
+.buscar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:26px 0 6px}
+.buscar h2{flex:1 1 200px;margin:0;font:600 22px/1.2 var(--f)}
+input[type=search]{width:100%;min-height:48px;border:1px solid var(--line2);border-radius:8px;padding:0 14px;font:500 16px var(--f);background:var(--sf);color:var(--ink);margin:10px 0 0}
+input::placeholder{color:var(--soft)}
+.dia{margin:26px 0 10px;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.v{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 10px}
+.v h3{margin:0;font:600 18px/1.3 var(--f)}
+.m{margin:4px 0 12px;color:var(--mut);font-size:14px}
+.tag{color:var(--ink);font-weight:600}
+.rs{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:720px){.rs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rs.una{grid-template-columns:minmax(0,1fr)}
+.rs a,.rs .no{display:flex;align-items:center;gap:4px;min-height:48px;padding:8px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);text-decoration:none}
+.rs a:hover{border-color:var(--aqua)}
+.rs b{font-weight:600;flex:1}
+.rs a .ab{font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--aqua)}
+.rs .no{border-style:dashed;color:var(--soft)}
+.rs .no .d{background:var(--line2)}
+.rs .no em{font-style:normal;font-size:13px}
+.url{display:block;flex-basis:100%;color:var(--soft);font-size:13px;overflow-wrap:anywhere;padding-left:18px}
+.rs.una a{flex-wrap:wrap}
+.cp{background:none;border:0;padding:0;margin-top:6px;min-height:44px;color:var(--mut);font:600 13px var(--f);text-transform:uppercase;letter-spacing:.12em;text-decoration:underline;text-underline-offset:4px}
+.vacio{color:var(--mut);padding:20px 0}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;color:var(--mut);font-size:14px}
+footer p{margin:0 0 8px}
+footer a{color:var(--ink);text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="/#mas" hidden>Volver al tablero</a>
+<p class="brand">Hex Records</p>
+<h1>Videos publicados</h1>
+<p class="sub">Cada video del canal GTA VI HUB 777, con su enlace en cada red. Toca una red para ver solo sus videos.</p>
+
+<section class="conteo" aria-label="Conteo de lo publicado">
+  <button class="tot" type="button" data-k="todas" aria-pressed="true">
+    <span class="lbl">Publicaciones en total</span>
+    <b class="n" id="nTot">0</b>
+    <small id="sTot">videos distintos en 4 redes</small>
+  </button>
+  <div class="tiles">
+    <button class="t tt" type="button" data-k="tt" aria-pressed="false"><span class="lbl"><i class="d"></i>TikTok</span><b class="n">0</b><span class="bar"><span></span></span><small></small></button>
+    <button class="t yt" type="button" data-k="yt" aria-pressed="false"><span class="lbl"><i class="d"></i>YouTube</span><b class="n">0</b><span class="bar"><span></span></span><small></small></button>
+    <button class="t ig" type="button" data-k="ig" aria-pressed="false"><span class="lbl"><i class="d"></i>Instagram</span><b class="n">0</b><span class="bar"><span></span></span><small></small></button>
+    <button class="t fb" type="button" data-k="fb" aria-pressed="false"><span class="lbl"><i class="d"></i>Facebook</span><b class="n">0</b><span class="bar"><span></span></span><small></small></button>
+  </div>
+</section>
+<button class="otra" type="button" id="recontar">Volver a contar</button>
+
+<div class="buscar">
+  <h2 id="titLista" aria-live="polite">Todos los videos</h2>
+  <button class="cp" type="button" id="cpLista">Copiar los enlaces de la lista</button>
+</div>
+<label class="sr" for="q">Buscar un video por su título</label>
+<input type="search" id="q" placeholder="Buscar por título (oso, huevo, Lori…)" autocomplete="off">
+
+<main id="lista"></main>
+
+<footer>
+  <p>Datos de Metricool al 16 de diciembre de 2026. Las horas son de México. Cada video cuenta una vez por red.</p>
+  <p>Fuera del conteo, porque no es video: la foto de presentación de la página de Facebook (9 de diciembre). <a href="https://facebook.com/122106597171568903/posts/122106596883568903" target="_blank" rel="noopener noreferrer">Abrir</a></p>
+</footer>
+</div>
+
+<script>
+{
+/* Los videos publicados. Fuente: Metricool (analítica de cada red y planificador).
+   Para agregar uno: copia una línea, cambia los datos y deja fuera la red donde no está.
+   f = fecha y h = hora de México (24 h). tipo 'largo' = video largo; si no, es clip. */
+const VIDEOS=[
+ {id:'npc',t:'Los NPC están locos',f:'2026-12-05',h:'14:03',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7715912916662504725',yt:'https://www.youtube.com/watch?v=ea83IjMXjQ4'},
+ {id:'rutina',t:'Rutina GTA VI',f:'2026-12-05',h:'14:16',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7715916295602162952'},
+ {id:'vaca',t:'La vaca parlante',f:'2026-12-05',h:'15:56',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7715942129930980660',yt:'https://www.youtube.com/watch?v=rx889xQyC_U',ig:'https://www.instagram.com/reel/DglSzipo0Td/'},
+ {id:'hulk',t:'Misión HULK',f:'2026-12-05',h:'16:46',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7715955423496424725',yt:'https://www.youtube.com/watch?v=eFKjXYvI2mU',ig:'https://www.instagram.com/reel/DglYldnoPqI/'},
+ {id:'gatito',t:'No era un gatito',f:'2026-12-05',h:'18:27',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7715981150111517973',yt:'https://www.youtube.com/watch?v=Ms5_Mq_amCA',ig:'https://www.instagram.com/reel/DglkKmrImiD/'},
+ {id:'pantano',t:'Misterios del pantano en GTA VI',f:'2026-12-09',h:'13:30',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7717389003162520853',yt:'https://www.youtube.com/watch?v=_-RIXWSjLHM',ig:'https://www.instagram.com/reel/DgvWFTTI0Ax/'},
+ {id:'huevo',t:'El easter egg más literal de GTA 6',f:'2026-12-09',h:'23:12',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7717539115365043457',yt:'https://www.youtube.com/shorts/kF35Fbpoqqc',ig:'https://www.instagram.com/reel/DgwafuxtCW4/',fb:'https://www.facebook.com/reel/29722288584047727/'},
+ {id:'guinos',t:'7 guiños a los GTA clásicos escondidos en GTA 6',f:'2026-12-10',h:'01:20',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7717572057801837832',yt:'https://www.youtube.com/shorts/x4fZp4x6n4M',ig:'https://www.instagram.com/reel/DgwmyJgBnh1/',fb:'https://www.facebook.com/reel/1502460375171269/'},
+ {id:'oso',t:'Liberaron a un oso polar en GTA 6… y salió fatal',f:'2026-12-10',h:'13:27',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7717759417676008722',yt:'https://www.youtube.com/shorts/685DizqJo-U',ig:'https://www.instagram.com/reel/Dgx58yzum-C/',fb:'https://www.facebook.com/reel/1002861272508698/'},
+ {id:'rockstar',t:'¿Por qué Rockstar tardó tanto en crear GTA 6?',f:'2026-12-10',h:'19:20',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7717850403634826517',yt:'https://www.youtube.com/shorts/hVmmfqAyCUI',ig:'https://www.instagram.com/reel/DgyiVKoNm7r/',fb:'https://www.facebook.com/reel/1867762594417754/'},
+ {id:'jason-lucia',t:'Jason y Lucia: la pareja más peligrosa de GTA 6',f:'2026-12-11',h:'09:00',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7718063752846773522',yt:'https://www.youtube.com/shorts/tOyomGBM0mM',ig:'https://www.instagram.com/reel/Dg0BD06s9-f/',fb:'https://www.facebook.com/reel/29572610182380667/'},
+ {id:'empantanado',t:'Misión «Empantanado» completa en español',f:'2026-12-11',h:'20:50',tipo:'largo',nota:'con spoilers de la historia',
+  yt:'https://www.youtube.com/watch?v=j08thXZ2r5M',fb:'https://www.facebook.com/reel/2188231999235589/'},
+ {id:'granja',t:'El trato más turbio de GTA 6',f:'2026-12-13',h:'12:00',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7718850592235425030',yt:'https://www.youtube.com/shorts/LkaJaPiSQSo',ig:'https://www.instagram.com/reel/Dg5egeGTy_k/',fb:'https://www.facebook.com/reel/1840588823808357/'},
+ {id:'helicoptero',t:'Huida en helicóptero bajo fuego en GTA 6',f:'2026-12-13',h:'18:00',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7718943599227849991',yt:'https://www.youtube.com/shorts/7OynmTKrRTM',ig:'https://www.instagram.com/reel/Dg6Hy3EwUwl/',fb:'https://www.facebook.com/reel/1165493732738925/'},
+ {id:'millones',t:'¿Por qué hay gente ganando millones con GTA 6?',f:'2026-12-13',h:'20:00',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7718974298601393426',yt:'https://www.youtube.com/shorts/iQehWt7iTUc',ig:'https://www.instagram.com/reel/Dg6Va08oUB2/',fb:'https://www.facebook.com/reel/2355735161849673/'},
+ {id:'lori',t:'¿Llegarán a tiempo por Lori?',f:'2026-12-14',h:'10:00',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7719192080177728774',yt:'https://www.youtube.com/shorts/UTldudQdW18',ig:'https://www.instagram.com/reel/Dg72Fh1gTTq/',fb:'https://www.facebook.com/reel/2351295558988086/'},
+ {id:'lancha',t:'Saltó a la lancha enemiga en plena persecución',f:'2026-12-14',h:'18:00',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7719314554307595572',yt:'https://www.youtube.com/shorts/UBe7cizjjJQ',ig:'https://www.instagram.com/reel/Dg8skDNiHF0/',fb:'https://www.facebook.com/reel/1437349455048920/'},
+ {id:'ciudad',t:'GTA 6 no te enseña una ciudad terminada: te la arma enfrente',f:'2026-12-15',h:'18:00',
+  tt:'https://www.tiktok.com/@gtavi_hub777/video/7719686618134662452',yt:'https://www.youtube.com/shorts/I9YxHn_UxGY',ig:'https://www.instagram.com/reel/Dg_R4moh41h/',fb:'https://www.facebook.com/reel/1551155606934564/'},
+];
+const REDES=[{k:'tt',n:'TikTok'},{k:'yt',n:'YouTube'},{k:'ig',n:'Instagram'},{k:'fb',n:'Facebook'}];
+const HASH={tiktok:'tt',youtube:'yt',instagram:'ig',facebook:'fb'};
+const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const nombre=k=>REDES.find(r=>r.k===k).n;
+const dia=f=>{const [y,m,d]=f.split('-').map(Number);return `${DIAS[new Date(Date.UTC(y,m-1,d)).getUTCDay()]} ${d} de ${MESES[m-1]}`};
+const hora=h=>{let [H,M]=h.split(':').map(Number);const s=H<12?'a. m.':'p. m.';H=H%12||12;return `${H}:${String(M).padStart(2,'0')} ${s}`};
+const enRedes=v=>REDES.filter(r=>v[r.k]);
+const cuenta=k=>VIDEOS.filter(v=>v[k]).length;
+const TOTAL=REDES.reduce((a,r)=>a+cuenta(r.k),0);
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sel='todas',q='';
+
+function contar(el,n,ms,espera){
+  if(quieto){el.textContent=n;return}
+  const t0=performance.now()+espera;
+  const paso=t=>{const p=Math.min(1,Math.max(0,(t-t0)/ms));el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(paso)};
+  el.textContent='0';requestAnimationFrame(paso);
+}
+function conteo(){
+  const tot=$('.tot');
+  contar($('#nTot'),TOTAL,1400,0);
+  $('#sTot').textContent=`${VIDEOS.length} videos distintos en ${REDES.length} redes`;
+  tot.setAttribute('aria-label',`Publicaciones en total: ${TOTAL}. ${VIDEOS.length} videos distintos. Ver todos`);
+  REDES.forEach((r,i)=>{
+    const b=$(`.t[data-k="${r.k}"]`),n=cuenta(r.k),bar=b.querySelector('.bar span');
+    contar(b.querySelector('.n'),n,1100,250+i*150);
+    b.querySelector('small').textContent=`en ${n} de ${VIDEOS.length} videos`;
+    b.setAttribute('aria-label',`${r.n}: ${n} videos. Ver solo ${r.n}`);
+    bar.style.transition='none';bar.style.width='0';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition='';bar.style.width=(n/VIDEOS.length*100)+'%'}));
+  });
+}
+
+function fila(v,r,conUrl){
+  const u=v[r.k];
+  if(!u)return `<li class="no ${r.k}"><i class="d"></i><b>${r.n}</b><em>No está</em></li>`;
+  return `<li><a class="${r.k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(v.t)} en ${r.n} (abre otra pestaña)"><i class="d"></i><b>${r.n}</b><span class="ab">Abrir</span>${conUrl?`<span class="url">${esc(u.replace(/^https:\/\/(www\.)?/,''))}</span>`:''}</a></li>`;
+}
+function visibles(){
+  const nq=norm(q.trim());
+  return VIDEOS.filter(v=>(sel==='todas'||v[sel])&&(!nq||norm(v.t).includes(nq))).sort((a,b)=>(b.f+b.h).localeCompare(a.f+a.h));
+}
+function lista(){
+  const vs=visibles();
+  const n=vs.length;
+  $('#titLista').textContent=sel==='todas'?`${n} ${n===1?'video':'videos'}`:`${n} ${n===1?'video':'videos'} en ${nombre(sel)}`;
+  $('#cpLista').hidden=!n;
+  if(!n){$('#lista').innerHTML=`<p class="vacio">Ningún video coincide con «${esc(q.trim())}».</p>`;return}
+  let html='',ult='';
+  const porDia={};vs.forEach(v=>porDia[v.f]=(porDia[v.f]||0)+1);
+  for(const v of vs){
+    if(v.f!==ult){ult=v.f;html+=`<h2 class="dia lbl"><span>${dia(v.f)}</span><span>${porDia[v.f]} ${porDia[v.f]===1?'video':'videos'}</span></h2>`}
+    const rs=enRedes(v);
+    const tipo=v.tipo==='largo'?`<span class="tag">Video largo</span>${v.nota?', '+esc(v.nota):''}`:'Clip';
+    const filas=sel==='todas'?REDES.map(r=>fila(v,r,false)).join(''):fila(v,REDES.find(r=>r.k===sel),true);
+    html+=`<article class="v"><h3>${esc(v.t)}</h3><p class="m">${tipo} · ${hora(v.h)} · en ${rs.length} de ${REDES.length} redes</p><ul class="rs${sel==='todas'?'':' una'}">${filas}</ul><button class="cp" type="button" data-id="${esc(v.id)}">${sel==='todas'?'Copiar sus enlaces':'Copiar el enlace'}</button></article>`;
+  }
+  $('#lista').innerHTML=html;
+}
+function texto(v){
+  const rs=sel==='todas'?enRedes(v):REDES.filter(r=>r.k===sel);
+  return `${v.t}\n${rs.map(r=>`${r.n}: ${v[r.k]}`).join('\n')}`;
+}
+async function copiar(txt,btn){
+  const antes=btn.textContent;let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(e){
+    try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){ok=false}
+  }
+  btn.textContent=ok?'Copiado':'No se pudo copiar';
+  setTimeout(()=>{btn.textContent=antes},1600);
+}
+function escoger(k){
+  sel=k;
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
+  const h=Object.keys(HASH).find(x=>HASH[x]===k);
+  try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}
+  lista();
+}
+
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>escoger(sel===b.dataset.k&&b.dataset.k!=='todas'?'todas':b.dataset.k)));
+$('#recontar').addEventListener('click',conteo);
+$('#q').addEventListener('input',e=>{q=e.target.value;lista()});
+$('#lista').addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;const v=VIDEOS.find(x=>x.id===b.dataset.id);if(v)copiar(texto(v),b)});
+$('#cpLista').addEventListener('click',e=>copiar(visibles().map(texto).join('\n\n'),e.currentTarget));
+window.addEventListener('hashchange',()=>escoger(HASH[location.hash.slice(1)]||'todas'));
+if(location.pathname==='/videos.html'||location.pathname==='/videos')$('.back').hidden=false;
+
+sel=HASH[location.hash.slice(1)]||'todas';
+document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===sel)));
+conteo();
+lista();
+}
+</script>
+</body>
+</html>
