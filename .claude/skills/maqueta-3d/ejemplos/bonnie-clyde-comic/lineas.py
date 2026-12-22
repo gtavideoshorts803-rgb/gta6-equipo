@@ -1,0 +1,36 @@
+"""Guion propio (español de México), mismo tema y orden que la referencia, sin copiarla.
+Cada frase: (bloque, texto, pausa después en s)."""
+L = [
+ ("B1", "Bonnie y Clyde están escondidos en GTA seis…", .25),
+ ("B1", "y se pueden enfrentar con Jason y Lucía.", .20),
+ ("B1", "Te digo dónde encontrarlos y quién gana el duelo.", .35),
+ ("B2", "Fueron los ladrones más famosos de Estados Unidos.", .25),
+ ("B2", "En el juego se esconden como Martha y Lyle.", .20),
+ ("B2", "Y dejaron dos pistolas y su carro de escape.", .35),
+ ("B3", "Lleva a Jason y Lucía al noroeste del mapa, al pueblo fantasma de Bonanza.", .25),
+ ("B3", "Busca el garaje viejo y entra por la puerta de un lado.", .20),
+ ("B3", "Ahí está su carro de escape, todo oxidado.", .20),
+ ("B3", "Abre la cajuela: es el revólver de Clyde.", .30),
+ ("B3", "Justo al este hay una casa abandonada. Entra por el sótano.", .20),
+ ("B3", "Revisa la chimenea… y cae la pistola de Bonnie.", .30),
+ ("B3", "Lleva el carro al Pay 'n' Spray, paga mil ochocientos dólares y es tuyo.", .40),
+ ("B4", "Antes del duelo: si quieres saber todo de GTA seis antes que nadie, sígueme. Es gratis.", .40),
+ ("B5", "Rockstar se inspiró en ellos para crear a Jason y Lucía.", .25),
+ ("B5", "¡Frente a frente!", .35),
+ ("R1", "Primer round: los robos.", .20),
+ ("R1", "Bonnie y Clyde asaltaban bancos y gasolineras.", .20),
+ ("R1", "Jason y Lucía van por golpes completos.", .35),
+ ("R2", "Segundo round: el amor.", .20),
+ ("R2", "En el juego, Martha conoció a Lyle apuntándole para quitarle el carro.", .20),
+ ("R2", "Y Jason conoció a Lucía tratando de robarle el suyo.", .35),
+ ("R3", "Tercer round: el final.", .20),
+ ("R3", "En mil novecientos treinta y cuatro, la policía los emboscó.", .15),
+ ("R3", "Su carro quedó con más de cien balazos.", .30),
+ ("R3", "¿Y el final de Jason y Lucía? Ese no te lo cuento: lo decides tú.", .35),
+ ("B6", "¿Quién gana: Bonnie y Clyde, o Jason y Lucía?", .15),
+ ("B6", "Te leo en los comentarios.", 0),
+]
+PRONUNCIA = {"GTA": "ge te a", "Clyde": "Claid", "Bonnie": "Boni", "Lyle": "Lail", "Martha": "Marta",
+             "Jason": "Yéison", "Pay 'n' Spray": "Pei an Esprei", "Rockstar": "Rocstar", "round": "raund"}
+CIFRAS = [("gta seis", "GTA VI"), ("mil ochocientos dolares", "$1,800"),
+          ("mil novecientos treinta y cuatro", "1934"), ("cien", "100"), ("dos", "2")]

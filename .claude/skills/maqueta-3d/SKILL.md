@@ -77,8 +77,12 @@ Primero lee `.claude/skills/blender-core/SKILL.md`. Es la entrada a las 32 habil
 
 - `ejemplos/videojuego-rascacielos/`: video largo con guion del dueño (106 s, 10 bloques, 30 imágenes), escala real en metros, subtítulos «Texto», contadores, altímetro, música y efectos sintetizados, portada y un segundo gancho. Todo se rehace con `renderizar.sh`.
 
+- `ejemplos/bonnie-clyde-comic/`: video en **estilo cómic** (83 s), recreando el tema y el orden de un video de otro canal con guion propio. Escenas 3D con tinta (Freestyle) y filtro de cómic (`comic.py`: bandas de color, trama de puntos, papel), viñetas dibujadas en código (cartel, mapa, siluetas genéricas de las parejas), letreros y onomatopeyas con la letra Bangers (OFL), campana de box y efectos sintetizados. Todo se rehace con `renderizar.sh` (unos 25 min).
+
 ## Reglas aprendidas
 - 16 de diciembre de 2026 (pedido del dueño, video «El videojuego más caro que un rascacielos»): cuando el dueño da su propio guion y sus tomas, se respetan tal cual, aunque duren más de 60 s (este, 106 s) o tengan más de 8 tomas. Ese video lleva subtítulos palabra por palabra (máximo 4 en pantalla) con la tipografía de la referencia «Texto» y cifras en dorado; también lleva los textos en español que pidió en pantalla, música original y efectos en las acciones. En los cortes entre tomas no va ningún sonido.
 - Kokoro se come la primera palabra cuando la frase empieza con «A», «Así» o «En». Si la frase empieza con «… » en el texto de la voz, ya no se la come (`voz.py` del ejemplo `videojuego-rascacielos`).
 - Las tareas en segundo plano de la nube se cortan a los 30 minutos si no se les da más tiempo: el render de muchas imágenes se lanza con tiempo largo y salta las que ya están.
 - Después de codificar el audio en AAC, el pico sube casi 1 dB: limita con sobremuestreo (192 kHz) antes de codificar y mide el MP4, no el WAV.
+- 22 de diciembre de 2026 (pedido del dueño: «recrea este video con otro estilo de animación, pero que sea igual»): si el video de referencia es de otro creador, se copia el tema, los pasos y el orden, pero el guion se escribe con palabras propias y el arte es propio. Los personajes del juego van como siluetas genéricas, sin caras. Lo que sea spoiler de la historia (cuántos finales hay, qué pasa en ellos) se quita aunque la referencia lo diga.
+- Estilo cómic en la nube: Freestyle funciona con Cycles en `bpy` 5.3 (hay que crear el `linestyle` del lineset a mano); a 1188×2112 con 20 muestras, cada escena tarda de 45 a 95 s.
